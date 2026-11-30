@@ -1,0 +1,41 @@
+# Logos para el correo HTML: cada vez que cambia algo en logos/ (o en index.html, de donde salen LOGO_GRIS y el logotipo)
+# y llega a main, se regeneran los PNG de correo/ y, si alguno ha cambiado, se suben en un commit aparte.
+name: Logos del correo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'logos/**'
+      - 'index.html'
+      - 'herramientas/logos_correo.py'
+      - '.github/workflows/logos-correo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: logos-correo
+  cancel-in-progress: false
+
+jobs:
+  png:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Instala Pillow y NumPy
+        run: pip install pillow==12.3.0 numpy==2.5.3
+      - name: Genera los PNG
+        run: python3 herramientas/logos_correo.py
+      - name: Sube los cambios
+        run: |
+          git add -A correo
+          if git diff --cached --quiet; then echo "Sin cambios en correo/"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Logos del correo regenerados"
+          git pull --rebase origin main
+          git push origin HEAD:main
