@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>/* v729 · en el móvil, el fondo verde de la cabecera desde el primer byte, antes del bloque grande de estilos: en el vídeo de las 14:23, al abrir, la pantalla se aclaraba dos fotogramas (1,18–1,20 s), como si se viera el blanco de serie antes de que la página pintara */@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-/meUV2kJzO468hpH26Og9xPkpgsQ3PHdNnjJv8FPnBc=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-XtjftFJm2WfGIBKPC3nOS2wII07CoD2BEZcdMwvE1GM=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v832">
+<link rel="manifest" href="manifest.webmanifest?v833">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v832">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v832">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v832">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v832">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v832">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v833">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v833">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v833">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v833">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v833">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(Math.min(screen.width,screen.height)<=520){ const R=document.documentElement, m=document.getElementById("m-vp"); m.content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"; R.classList.add("m-tel","m-bar-on"); R.style.setProperty("--m-sw",Math.min(screen.width,screen.height)); { R.classList.add("m-app","m-splash"); try{ const s=localStorage.getItem("cartera-snap"); if(s) window.MA_PRE=[...new Set(s.match(/logos\/[\w.-]+\.webp/g)||[])].slice(0,60).map(u=>{ const i=new Image(); i.decoding="async"; i.src=u; return i; }); }catch{} requestAnimationFrame(()=>{ window.MA_SP0=performance.now(); }); let t=null; try{ t=localStorage.getItem("theme"); }catch{} const osc=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches; document.querySelectorAll("meta[name=theme-color]").forEach(x=>{ x.dataset.o=x.content; x.content=osc?"#2B2B29":"#18211C"; }); } } try{ const t=localStorage.getItem("theme"); if(t==="dark"||t==="light") document.documentElement.dataset.theme=t; }catch{}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1889,6 +1889,7 @@ body:has(#dot.busy) :is(.marca-l,.nav-logo) circle:last-child{transform-box:fill
 .zind .h.on{color:var(--ink)}
 .zind .h svg{display:block;flex:none} .zind .h svg path{stroke:var(--ink)} .zind .h.up svg{transform:rotate(180deg)}
 .zind .yo{font-weight:600}
+.zind .zsm{position:absolute;top:0;border-radius:8px;background:color-mix(in srgb,var(--ink) 3.5%,transparent);pointer-events:none}   /* v833 · de «Su máximo» hasta el final */
 .zind .nm{max-width:250px;overflow:hidden;text-overflow:ellipsis}
 .zpf{display:inline-block;width:6px;height:6px;border-radius:3px;background:var(--gx-id);margin:0 6px 0 8px;vertical-align:1px}
 .zpfk{font-size:12px;font-weight:400;color:var(--ink3)}
@@ -3897,7 +3898,7 @@ function trayProj(s){ const T=DATA.tray, h=DATA.horizon, cur=DATA.curYear, until
     const p=out[i-1], ini=p&&isNum(p.val)?p.val:0, g=r.y<=until&&isNum(r.divs)?r.divs:ini*s.dy, k=tax(g), re=s.stop===0||r.y<s.stop, val=ini*(1+s.growth)+s.saving+(re?g*(1-k):0);
     out.push({y:r.y, age:r.age, acc:(p&&isNum(p.acc)?p.acc:0)+s.saving, val, divs:g, net:g/12*(1-k), ti:ini?(val-s.saving)/ini-1:null, re}); });
   return out; }
-const VER="v832";   // la versión publicada, en el pie
+const VER="v833";   // la versión publicada, en el pie
 // supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 let traySup=null, traySup0=null, trayRaf=0, trayArrastre=false, trayPendiente=false;
 // COD-14: mientras arrastras un deslizador, la recarga no lo sustituye; al soltarlo, se pone al día
@@ -5484,8 +5485,14 @@ function zfIndT(mem,t){
   L.forEach((x,n)=>{ const yo=x.ticker===t, s=isNum(x.today)?x.today:x.last, pp=ZF_IND[9][1](x); if(n%2===0) fon.push(`<div class="zz" style="left:0;top:${RH*(n+1)+1}px;width:100%;height:${RH-2}px"></div>`);
     const fila=[[`<span class="nm">${esc(x.name)}</span>${x.inPf?'<span class="zpf"></span><span class="zpfk">en cartera</span>':""}`,""],pz(s),pz(x.m1),pz(x.m3),pz(x.m6),pz(x.ytd),pz(x.y1),pz(x.y3),pn(x.dd),pz(pp),isNum(x.mult)?[multiplo(x.mult),""]:["—","q"],pn(x.req),pn(ZF_IND[12][1](x))];
     fila.forEach(([v,c],j)=>cel.push(`<div class="${[j?"r":"",c,yo?"yo":""].filter(Boolean).join(" ")}" style="height:${RH}px;line-height:${RH}px${j?"":";display:flex;align-items:center"}">${v}</div>`)); });
-  return `<div style="position:relative">${fon.join("")}<div class="zgr" style="position:relative;left:12px;width:calc(100% - 24px);grid-template-columns:repeat(13,max-content)">${cel.join("")}</div></div>`;
+  return `<div style="position:relative">${fon.join("")}<div class="zsm" hidden></div><div class="zgr" style="position:relative;left:12px;width:calc(100% - 24px);grid-template-columns:repeat(13,max-content)">${cel.join("")}</div></div>`;
 }
+/* v833 · Cotización › su industria: de «Su máximo» hasta el final, sombreado de arriba abajo (como la valoración en el Universo), para comparar
+   mejor esas columnas. Las columnas se reparten el ancho (space-between): el sombreado empieza a mitad del hueco anterior a «Su máximo» y llega al borde */
+function zfIndSm(root){ if(!root) return; root.querySelectorAll(".zind").forEach(box=>{ const o=box.firstElementChild, g=o&&o.querySelector(":scope > .zgr"), s=o&&o.querySelector(":scope > .zsm"); if(!g||!s) return;
+  const ro=o.getBoundingClientRect(); if(!ro.width) return; const k=o.offsetWidth/ro.width, N=ZF_IND.length, J=ZF_IND.findIndex(c=>c[0]==="Su máximo"), cs=[...g.children]; let a=Infinity, b=-Infinity;
+  cs.forEach((c,i)=>{ const r=c.getBoundingClientRect(); if(i%N===J) a=Math.min(a,r.left); else if(i%N===J-1) b=Math.max(b,r.right); }); if(!isFinite(a)||!isFinite(b)) return;
+  const x=((a+b)/2-ro.left)*k; s.style.cssText=`left:${x.toFixed(1)}px;width:${(o.offsetWidth-x).toFixed(1)}px;height:${g.offsetHeight}px`; s.hidden=false; }); }
 
 // la opción: el mismo marco, con lo que importa de un contrato (precio de ejercicio, vencimiento, punto de equilibrio y qué valdría al vencer)
 function zfFichaOpcion(t,op,D){
@@ -5545,15 +5552,15 @@ let zfAgT=0;
       if(zfIndT.t!==sheet.t){ zfOrd={k:0,inv:false}; zfIndT.t=sheet.t; }
       try{ $("sheet-b").innerHTML=zfFicha(sheet.t,D); }catch(e){ console.warn("Cartera · ficha:",e); S.classList.remove("gxf","zf-sube"); return _r0(); }   // v627: si falla, no se abre (ya no hay ficha antigua de respaldo)
       S.setAttribute("aria-label",zfNom(sheet.t));
-      S.hidden=false; document.documentElement.classList.add("sh-open","zf-open"); markRows(); zfLogoSym(S); zfAjusta(S.querySelector(".zf-s:not([hidden])"));
+      S.hidden=false; document.documentElement.classList.add("sh-open","zf-open"); markRows(); zfLogoSym(S); zfAjusta(S.querySelector(".zf-s:not([hidden])")); zfIndSm(S);
       // si el calendario aún no ha llegado, «Lo que viene» se rellena en cuanto llegue
       clearTimeout(zfAgT); if(!(typeof ACT!=="undefined"&&ACT&&ACT.ix)){ let n=0; const t0=sheet.t, re=()=>{ if(!sheet||sheet.t!==t0||S.hidden||!S.classList.contains("gxf")) return; if(typeof ACT!=="undefined"&&ACT&&ACT.ix) renderSheet(); else if(++n<30) zfAgT=setTimeout(re,2000); }; zfAgT=setTimeout(re,2000); }
       return; }
     S.classList.remove("gxf","zf-sube"); S.style.removeProperty("--zfz"); _r0(); if(!sheet||!S.classList.contains("gxf")) document.documentElement.classList.remove("zf-open"); }; }
 $("sheet").addEventListener("click",e=>{ const S=$("sheet"); if(!S.classList.contains("gxf")) return; const b=e.target.closest("[data-zf-s]");
-  if(b){ if(b.disabled) return; zfSec=b.dataset.zfS; S.querySelectorAll("[data-zf-s]").forEach(x=>x.toggleAttribute("aria-current",x===b)); S.querySelectorAll("[data-zf-p]").forEach(p=>p.hidden=p.dataset.zfP!==zfSec); zfAjusta(S.querySelector(`[data-zf-p="${zfSec}"]`)); return; }
+  if(b){ if(b.disabled) return; zfSec=b.dataset.zfS; S.querySelectorAll("[data-zf-s]").forEach(x=>x.toggleAttribute("aria-current",x===b)); S.querySelectorAll("[data-zf-p]").forEach(p=>p.hidden=p.dataset.zfP!==zfSec); zfAjusta(S.querySelector(`[data-zf-p="${zfSec}"]`)); zfIndSm(S); return; }
   const o=e.target.closest("[data-zf-ord]"); if(o){ const k=+o.dataset.zfOrd, box=o.closest("[data-zf-ind]"); zfOrd=zfOrd.k===k?{k,inv:!zfOrd.inv}:{k,inv:false};
-    const tk=box&&box.dataset.zfInd, R=DATA.pre.find(x=>x.ticker===tk); if(R){ const st=box.scrollTop; box.innerHTML=zfIndT(DATA.pre.filter(x=>x.ind===R.ind),tk); box.scrollTop=st; } return; }
+    const tk=box&&box.dataset.zfInd, R=DATA.pre.find(x=>x.ticker===tk); if(R){ const st=box.scrollTop; box.innerHTML=zfIndT(DATA.pre.filter(x=>x.ind===R.ind),tk); box.scrollTop=st; zfIndSm(box.parentElement); } return; }
   const a=e.target.closest("[data-zf]"); if(!a) return; e.preventDefault(); const k=a.dataset.zf; if(k==="cerrar") closeSheet(); else if(k==="prev") stepSheet(-1); else if(k==="next") stepSheet(1); });
 document.addEventListener("click",e=>{ const S=$("sheet"); if(!S.classList.contains("gxf")||S.hidden) return; if(e.target.closest(".sheet-bg")) closeSheet(); },true);
 { let zfT=0; addEventListener("resize",()=>{ clearTimeout(zfT); zfT=setTimeout(()=>{ const S=$("sheet"); if(sheet&&(zfVale(sheet.t)||sheet.t==="__cq"||String(sheet.t).startsWith("__mv:"))) renderSheet(); },120); }); }
