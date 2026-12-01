@@ -5,7 +5,7 @@
   listas de la web en modo claro:
     · normal: filter: brightness(0) opacity(.82)  → negro con el 82 % de su opacidad (index.html, html.lmono … .lgb img)
     · de dos tonos (algún ticker suyo en LOGO_GRIS): filter: grayscale(1) brightness(.8)  (… .lgb.gr img)
-  Lienzo transparente de 144 × 84 px (48 × 28 a 3x), logo centrado y sin salirse de la caja, conservando la proporción.
+  Lienzo transparente de 288 × 168 px (96 × 56 a 3x), logo centrado y sin salirse de la caja, conservando la proporción.
 - correo/cartera.png: el logotipo «Cartera.» de la barra del PC (crema con el punto menta), a 3x de 76 × 20 px
   (228 × 60), sacado de las dos capas en PNG del CSS de .zf-logo (la palabra y el punto).
 
@@ -19,7 +19,7 @@ from PIL import Image
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGOS, CORREO = os.path.join(RAIZ, 'logos'), os.path.join(RAIZ, 'correo')
-CAJA = (144, 84)         # 48 × 28 px a 3x
+CAJA = (288, 168)        # 96 × 56 px a 3x
 OPACIDAD = 0.82          # brightness(0) opacity(.82)
 BRILLO_GRIS = 0.8        # grayscale(1) brightness(.8)
 
