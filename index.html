@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>/* v729 · en el móvil, el fondo verde de la cabecera desde el primer byte, antes del bloque grande de estilos: en el vídeo de las 14:23, al abrir, la pantalla se aclaraba dos fotogramas (1,18–1,20 s), como si se viera el blanco de serie antes de que la página pintara */@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-XtjftFJm2WfGIBKPC3nOS2wII07CoD2BEZcdMwvE1GM=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-D4NIA+iDOWklD1eWB40MWqTrHm6xL8WAif5G9lpQZfk=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v833">
+<link rel="manifest" href="manifest.webmanifest?v834">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v833">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v833">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v833">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v833">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v833">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v834">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v834">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v834">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v834">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v834">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(Math.min(screen.width,screen.height)<=520){ const R=document.documentElement, m=document.getElementById("m-vp"); m.content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"; R.classList.add("m-tel","m-bar-on"); R.style.setProperty("--m-sw",Math.min(screen.width,screen.height)); { R.classList.add("m-app","m-splash"); try{ const s=localStorage.getItem("cartera-snap"); if(s) window.MA_PRE=[...new Set(s.match(/logos\/[\w.-]+\.webp/g)||[])].slice(0,60).map(u=>{ const i=new Image(); i.decoding="async"; i.src=u; return i; }); }catch{} requestAnimationFrame(()=>{ window.MA_SP0=performance.now(); }); let t=null; try{ t=localStorage.getItem("theme"); }catch{} const osc=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches; document.querySelectorAll("meta[name=theme-color]").forEach(x=>{ x.dataset.o=x.content; x.content=osc?"#2B2B29":"#18211C"; }); } } try{ const t=localStorage.getItem("theme"); if(t==="dark"||t==="light") document.documentElement.dataset.theme=t; }catch{}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3898,7 +3898,7 @@ function trayProj(s){ const T=DATA.tray, h=DATA.horizon, cur=DATA.curYear, until
     const p=out[i-1], ini=p&&isNum(p.val)?p.val:0, g=r.y<=until&&isNum(r.divs)?r.divs:ini*s.dy, k=tax(g), re=s.stop===0||r.y<s.stop, val=ini*(1+s.growth)+s.saving+(re?g*(1-k):0);
     out.push({y:r.y, age:r.age, acc:(p&&isNum(p.acc)?p.acc:0)+s.saving, val, divs:g, net:g/12*(1-k), ti:ini?(val-s.saving)/ini-1:null, re}); });
   return out; }
-const VER="v833";   // la versión publicada, en el pie
+const VER="v834";   // la versión publicada, en el pie
 // supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 let traySup=null, traySup0=null, trayRaf=0, trayArrastre=false, trayPendiente=false;
 // COD-14: mientras arrastras un deslizador, la recarga no lo sustituye; al soltarlo, se pone al día
@@ -5312,9 +5312,22 @@ function zfFicha(t,D){
       const xh=xs(hoy); g+=zL(xh,AY,xh,AY+6,"li",'stroke-width="1.5"')+zTx(xh,AY+24,"hoy","k1",'text-anchor="middle" font-size="12"');
       const yh=ys(price), ya=P&&isNum(P.avg)?ys(P.avg):null; g+=zL(X0,yh,X1,yh,"l3",'stroke-opacity=".55"');
       if(ya!=null) g+=zL(X0,ya,X1,ya,"l3",'stroke-width="1.2" stroke-dasharray="4 4"');
-      const [hy,ay]=ya!=null&&ya>yh?[yh-9,ya+21]:[yh+21,(ya??0)-9];
-      g+=zTx(X1,hy,`Hoy ${PX(price)}`,"k3",'text-anchor="end" font-size="12.5"'); if(ya!=null) g+=zTx(X1,ay,`Tu precio medio ${PX(P.avg)}`,"k3",'text-anchor="end" font-size="12"');
       const mxN=Math.max(...TX.map(x=>x.shares||1));
+      /* v834 · las etiquetas «Hoy» y «Tu precio medio» ya no pisan las bolas (una compra reciente caía encima de «Hoy»): cada una va en su lado
+         de siempre si allí no choca con ninguna bola, ni con la otra etiqueta, ni con la otra raya; si no, al otro lado de su raya; y si tampoco,
+         en su lado de siempre, corrida a la izquierda de las bolas con las que choca */
+      { const bolas=[]; TX.forEach(x=>{ const gr=!(x.bp>0); bolas.push([xs(x.bd),gr||x.bp<lo2?AY:ys(x.bp),4+Math.sqrt((x.shares||1)/mxN)*6]); });
+        TX.forEach(x=>{ if(x.sd instanceof Date&&x.sp>0) bolas.push([xs(x.sd),x.sp<lo2?AY:ys(x.sp),4+Math.sqrt((x.shares||1)/mxN)*6]); });
+        const cv=zfIndSm.cv||(zfIndSm.cv=document.createElement("canvas").getContext("2d")), ancho=(s,fs)=>{ cv.font=`${fs}px Inter, system-ui, sans-serif`; return cv.measureText(zfTx(s)).width; };
+        const caja=(xe,y,w,fs)=>[xe-w-2,y-fs*.78,xe+2,y+fs*.24], toca=(c,[x0,y0,x1,y1])=>{ const dx=Math.max(x0-c[0],0,c[0]-x1), dy=Math.max(y0-c[1],0,c[1]-y1); return dx*dx+dy*dy<(c[2]+3)**2; };
+        const cruza=(A,B)=>A&&B&&A[0]<B[2]&&B[0]<A[2]&&A[1]<B[3]&&B[1]<A[3], raya=(r,y)=>y!=null&&r[1]<y+1&&r[3]>y-1;
+        const pon=(txt,fs,yl,abajo,otra,yo)=>{ const w=ancho(txt,fs), sit=[abajo?yl+fs+8.5:yl-9,abajo?yl-9:yl+fs+8.5];
+          for(const y of sit){ const r=caja(X1,y,w,fs); if(!bolas.some(c=>toca(c,r))&&!cruza(r,otra)&&!raya(r,yo)) return [X1,y,r]; }
+          let xe=X1; const y=sit[0]; for(let n=0;n<12;n++){ const r=caja(xe,y,w,fs), c=bolas.filter(c=>toca(c,r)); if(!c.length&&!cruza(r,otra)) return [xe,y,r]; xe=Math.min(...(c.length?c:[[xe+6,0,0]]).map(c=>c[0]-c[2]-6)); if(xe-w<X0) break; }
+          return [X1,y,caja(X1,y,w,fs)]; };
+        const tH=`Hoy ${PX(price)}`, tA=ya!=null?`Tu precio medio ${PX(P.avg)}`:"", hAb=!(ya!=null&&ya>yh);
+        const H=pon(tH,12.5,yh,hAb,null,ya), A=ya!=null?pon(tA,12,ya,!hAb,H[2],yh):null;
+        g+=zTx(H[0],H[1],tH,"k3",'text-anchor="end" font-size="12.5"'); if(A) g+=zTx(A[0],A[1],tA,"k3",'text-anchor="end" font-size="12"'); }
       /* v801 · las acciones que llegan sin coste (dividendo en acciones, a 0 €) se salían por debajo del gráfico (la escala empieza en el precio
          más bajo que pagaste): van sobre el eje de abajo, sin ser su precio exacto, y su aviso lo dice */
       TX.forEach(x=>{ const v=x.sd instanceof Date, rr=4+Math.sqrt((x.shares||1)/mxN)*6, gr=!(x.bp>0), tip=`${zfFecha(x.bd)}${v?` · vendida el ${zfFecha(x.sd)}`:""}\n${shares(x.shares)} ${x.shares===1?"acción":"acciones"} ${gr?"del dividendo en acciones, sin coste":`a ${zfTx(money(x.bp,x.cur||cur))}`}`;
