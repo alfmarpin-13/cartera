@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>/* v729 · en el móvil, el fondo verde de la cabecera desde el primer byte, antes del bloque grande de estilos: en el vídeo de las 14:23, al abrir, la pantalla se aclaraba dos fotogramas (1,18–1,20 s), como si se viera el blanco de serie antes de que la página pintara */@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-hcRAXjPm4MLOTuGAdZB+fdlFG36sc5Zzf/GQbkJL+l8=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-HtF4QtiF2Ze6PyqDFyeQ+CUcr5nPu/Ykw38zNNEKni8=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v845">
+<link rel="manifest" href="manifest.webmanifest?v846">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v845">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v845">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v845">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v845">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v845">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v846">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v846">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v846">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v846">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v846">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(Math.min(screen.width,screen.height)<=520){ const R=document.documentElement, m=document.getElementById("m-vp"); m.content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"; R.classList.add("m-tel","m-bar-on"); R.style.setProperty("--m-sw",Math.min(screen.width,screen.height)); { R.classList.add("m-app","m-splash"); try{ const s=localStorage.getItem("cartera-snap"); if(s) window.MA_PRE=[...new Set(s.match(/logos\/[\w.-]+\.webp/g)||[])].slice(0,60).map(u=>{ const i=new Image(); i.decoding="async"; i.src=u; return i; }); }catch{} requestAnimationFrame(()=>{ window.MA_SP0=performance.now(); }); let t=null; try{ t=localStorage.getItem("theme"); }catch{} const osc=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches; document.querySelectorAll("meta[name=theme-color]").forEach(x=>{ x.dataset.o=x.content; x.content=osc?"#2B2B29":"#18211C"; }); } } try{ const t=localStorage.getItem("theme"); if(t==="dark"||t==="light") document.documentElement.dataset.theme=t; }catch{}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3668,8 +3668,19 @@ function dataChecks(d,pos,cash){
       return n("Fechas de movimientos",d.tx.length+d.ap.length-badTx.length-badAp.length,d.tx.length+d.ap.length+ns,[badTx.length||badAp.length?`Fecha vacía, futura o venta antes de la compra: ${names([...badTx.map(r=>r.name||r.ticker),...badAp.map(()=>"Aportaciones")])}`:"",t?`${t} con fecha no válida (no cuentan)`:""].filter(Boolean).join(" · ")); })(),
     n("Movimientos sin repetir",d.tx.length+d.dv.length-dTx.length-dDv.length,d.tx.length+d.dv.length,`Repetidos: ${names([...dTx,...dDv].map(r=>r.name||r.ticker))}`),
     n("Posiciones en Preselección",pos.filter(p=>!p.isOption).length-np.length,pos.filter(p=>!p.isOption).length,`Faltan en Preselección: ${names(np.map(p=>p.name))}`),
-    cqImportes(d), cqSaldos(cash) ];
+    cqImportes(d), cqSaldos(cash), cqAccPrev(d,pos) ];
 }
+/* v846 · los dividendos que tienes apuntados para más adelante, con las mismas acciones que tienes hoy en cartera: si cambias las acciones de una
+   empresa (compras o vendes) y no corriges sus cobros previstos, avisa. Se suman los brókeres de un mismo cobro (misma empresa, fecha y tipo) */
+function cqAccPrev(d,pos){ const tk=new Map(pos.filter(p=>!p.isOption).map(p=>[p.ticker,p])), g=new Map();
+  d.dv.filter(r=>!d.isPaid(r)&&isNum(r.shares)).forEach(r=>{ const k=[r.ticker,+day(r.d),r.type||""].join("|"); let x=g.get(k); if(!x){ x={r,acc:0}; g.set(k,x); } x.acc+=r.shares; });
+  const nAcc=v=>`${nf(v%1?2:0).format(v)} ${v===1?"acción":"acciones"}`, mal=[...g.values()].map(x=>({...x,p:tk.get(x.r.ticker)})).map(x=>({...x,c:x.p?x.p.shares||0:0}))
+    .filter(x=>Math.abs(x.acc-x.c)>1e-6).sort((a,b)=>a.r.d-b.r.d);
+  const una=x=>`${(x.p&&x.p.name)||x.r.name||x.r.ticker}, cobro del ${cqF(x.r.d)}: apuntadas ${nAcc(x.acc)}, pero ${x.c?`en cartera tienes ${nAcc(x.c)}`:"ya no tienes ninguna en cartera"}`;
+  const note=mal.length?mal.slice(0,3).map(una).join(" · ")+(mal.length>3?` (y ${mal.length-3} más)`:"")+".":"";
+  const emp=[...new Set(mal.map(x=>(x.p&&x.p.name)||x.r.name||x.r.ticker))];
+  return {l:"Acciones de cobros previstos",a:g.size-mal.length,b:g.size,kind:"n",data:1,ok:g.size?!mal.length:null,note,
+    causa:emp.length?`las acciones de los dividendos previstos de ${emp.length>1?emp.slice(0,-1).join(", ")+" y "+emp[emp.length-1]:emp[0]}`:""}; }
 /* v826 · dos comprobaciones nuevas del cuadre, explicadas con palabras: compras y ventas cuyo total no sale de acciones × precio (× cambio) ± comisión
    (una fórmula sin arrastrar, un total escrito a mano…), y brókeres con saldo negativo (una cuenta no puede quedar en negativo) */
 const cqF=x=>x instanceof Date?x.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"}):"";
@@ -3909,7 +3920,7 @@ function trayProj(s){ const T=DATA.tray, h=DATA.horizon, cur=DATA.curYear, until
     const p=out[i-1], ini=p&&isNum(p.val)?p.val:0, g=r.y<=until&&isNum(r.divs)?r.divs:ini*s.dy, k=tax(g), re=s.stop===0||r.y<s.stop, val=ini*(1+s.growth)+s.saving+(re?g*(1-k):0);
     out.push({y:r.y, age:r.age, acc:(p&&isNum(p.acc)?p.acc:0)+s.saving, val, divs:g, net:g/12*(1-k), ti:ini?(val-s.saving)/ini-1:null, re}); });
   return out; }
-const VER="v845";   // la versión publicada, en el pie
+const VER="v846";   // la versión publicada, en el pie
 // supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 let traySup=null, traySup0=null, trayRaf=0, trayArrastre=false, trayPendiente=false;
 // COD-14: mientras arrastras un deslizador, la recarga no lo sustituye; al soltarlo, se pone al día
