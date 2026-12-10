@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>/* v729 · en el móvil, el fondo verde de la cabecera desde el primer byte, antes del bloque grande de estilos: en el vídeo de las 14:23, al abrir, la pantalla se aclaraba dos fotogramas (1,18–1,20 s), como si se viera el blanco de serie antes de que la página pintara */@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-RbjilhJn/RMMvsx0F/PCnB1qikF1/22Gp7rWFc1gaAA=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-j0S0OGmKCI1AtNswZKyUtt8w6aIDw6VPS0SYvx9Z5/I=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v842">
+<link rel="manifest" href="manifest.webmanifest?v843">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v842">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v842">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v842">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v842">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v842">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v843">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v843">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v843">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v843">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v843">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(Math.min(screen.width,screen.height)<=520){ const R=document.documentElement, m=document.getElementById("m-vp"); m.content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"; R.classList.add("m-tel","m-bar-on"); R.style.setProperty("--m-sw",Math.min(screen.width,screen.height)); { R.classList.add("m-app","m-splash"); try{ const s=localStorage.getItem("cartera-snap"); if(s) window.MA_PRE=[...new Set(s.match(/logos\/[\w.-]+\.webp/g)||[])].slice(0,60).map(u=>{ const i=new Image(); i.decoding="async"; i.src=u; return i; }); }catch{} requestAnimationFrame(()=>{ window.MA_SP0=performance.now(); }); let t=null; try{ t=localStorage.getItem("theme"); }catch{} const osc=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches; document.querySelectorAll("meta[name=theme-color]").forEach(x=>{ x.dataset.o=x.content; x.content=osc?"#2B2B29":"#18211C"; }); } } try{ const t=localStorage.getItem("theme"); if(t==="dark"||t==="light") document.documentElement.dataset.theme=t; }catch{}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3909,7 +3909,7 @@ function trayProj(s){ const T=DATA.tray, h=DATA.horizon, cur=DATA.curYear, until
     const p=out[i-1], ini=p&&isNum(p.val)?p.val:0, g=r.y<=until&&isNum(r.divs)?r.divs:ini*s.dy, k=tax(g), re=s.stop===0||r.y<s.stop, val=ini*(1+s.growth)+s.saving+(re?g*(1-k):0);
     out.push({y:r.y, age:r.age, acc:(p&&isNum(p.acc)?p.acc:0)+s.saving, val, divs:g, net:g/12*(1-k), ti:ini?(val-s.saving)/ini-1:null, re}); });
   return out; }
-const VER="v842";   // la versión publicada, en el pie
+const VER="v843";   // la versión publicada, en el pie
 // supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 let traySup=null, traySup0=null, trayRaf=0, trayArrastre=false, trayPendiente=false;
 // COD-14: mientras arrastras un deslizador, la recarga no lo sustituye; al soltarlo, se pone al día
@@ -4658,20 +4658,35 @@ const gxPS=(v,d=1)=>{ const s=nf(d).format(Math.abs(v)*100); return (/[1-9]/.tes
 const GX_MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], GX_MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const GX_DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const gxCv=document.createElement("canvas").getContext("2d"), gxAncho=(t,f)=>{ gxCv.font=f; return gxCv.measureText(t).width; };
-// los logos que son una forma rellena (un cuadrado de color con letras dentro) no se pueden pasar a silueta: van en gris
+// los logos que son una forma rellena (un cuadrado de color con letras dentro) no se pueden pasar a silueta tal cual (saldría una mancha)
+// v843 · TODOS LOS LOGOS DE LOS MOSAICOS CON EL MISMO CRITERIO: el color del texto de su casilla. Los macizos (Lotus, Mastercard, Spotify…) iban
+//   aparte: en el PC, en negro (o blanco en oscuro) y en el móvil, con su color de marca. Ahora de cada uno se saca una plantilla de tinta (el relleno
+//   es tinta y las letras claras, hueco; en los de relleno claro, al revés: lo mismo que se veía en negro) y se pinta como los demás
+const gxSolC=new Map(); let gxSolN=0;
+function gxSolK(src,im,so){ try{ const R=im.naturalWidth/im.naturalHeight||1, w=Math.max(1,Math.min(480,im.naturalWidth||480)), h=Math.max(1,Math.round(w/R));
+  const c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"); x.drawImage(im,0,0,w,h); const g=x.getImageData(0,0,w,h), d=g.data;
+  for(let q=0;q<d.length;q+=4){ const l=(.2126*d[q]+.7152*d[q+1]+.0722*d[q+2])/255, v=Math.min(1,Math.max(0,(l-.5)*8+.5)), k=so==="d"?1-v:v;   // el mismo corte que el filtro de antes (contraste × 8)
+    d[q]=d[q+1]=d[q+2]=0; d[q+3]=Math.round(d[q+3]*k); }
+  x.putImageData(g,0,0); const u=c.toDataURL("image/png"), cl="gxk"+(++gxSolN);
+  let st=document.getElementById("gx-k"); if(!st){ st=document.createElement("style"); st.id="gx-k"; document.head.appendChild(st); }
+  st.appendChild(document.createTextNode(`span.gxsil.${cl}{-webkit-mask-image:url(${u});mask-image:url(${u})}\n`)); gxSolC.set(src,cl); }catch(e){} }
+// la silueta de un logo (del color del texto de donde esté); si es macizo, con su plantilla de tinta. Solo si no se pudo hacer la plantilla, como antes
+function gxSilH(src,t,W,H){ const so=gxSol(src,t), k=so&&gxSolC.get(src);
+  if(so&&!k) return `<img class="gxsol sol-${so}" src="${src}" alt="" style="width:${W}px;height:${H}px">`;
+  return k?`<span class="gxsil ${k}" style="width:${W}px;height:${H}px"></span>`:`<span class="gxsil" style="width:${W}px;height:${H}px;-webkit-mask-image:url('${src}');mask-image:url('${src}')"></span>`; }
 const gxSolM=new Map(); let gxSolT=0; const GX_SIL=new Set(["NYSE:BN","NYSE:BAM"]);   // v485: logos que van siempre como silueta (la barra de Brookfield)
 function gxSol(src,t){ if(!src||GX_SIL.has(t)) return false; if(gxSolM.has(src)) return gxSolM.get(src); gxSolM.set(src,false); const im=new Image();
   im.onload=()=>{ try{ const c=document.createElement("canvas"), w=c.width=48, h=c.height=48, x=c.getContext("2d"); x.drawImage(im,0,0,w,h); const d=x.getImageData(0,0,w,h).data;
     let x0=w,x1=-1,y0=h,y1=-1; for(let y=0;y<h;y++) for(let i=0;i<w;i++) if(d[(y*w+i)*4+3]>40){ if(i<x0)x0=i; if(i>x1)x1=i; if(y<y0)y0=y; if(y>y1)y1=y; }
     let op=0,tot=0,lum=0; for(let y=y0;y<=y1;y++) for(let i=x0;i<=x1;i++){ tot++; const q=(y*w+i)*4; if(d[q+3]>40){ op++; lum+=(.2126*d[q]+.7152*d[q+1]+.0722*d[q+2])/255; } }
-    if(tot&&op/tot>0.62){ gxSolM.set(src,lum/op<.45?"d":"l");   // v481: relleno oscuro o claro
- clearTimeout(gxSolT); gxSolT=setTimeout(()=>gxPinta(),80); } }catch(e){} }; im.src=src; return false; }
+    if(tot&&op/tot>0.62){ const so=lum/op<.45?"d":"l"; gxSolK(src,im,so); gxSolM.set(src,so);   // v481: relleno oscuro o claro
+ clearTimeout(gxSolT); gxSolT=setTimeout(()=>{ gxPinta(); try{ zfMapa(); }catch(_){} try{ maMapa(); }catch(_){} },80); } /* v843: también los mosaicos del día (PC y móvil) */ }catch(e){} }; im.src=src; return false; }
 function gxLogo(t,w,h,{ancho=false,cls="",sinF=false}={}){ const wide=ancho&&LOGO_ANCHO[t], src=wide||gxSrc(t); if(!src) return "";
   const lf=wide||sinF?1:gxF(t); const so=gxSol(src,t); return `<span class="gxl ${so?"sol sol-"+so:""} ${cls}" style="width:${w}px;height:${h}px"><img src="${src}" alt="" style="transform:scale(${lf})"></span>`; }
 function gxSil(t,w,h,mw,mh){ const src=gxSrc(t); if(!src) return ""; const lf=gxF(t);   // el logo en el color del texto de su casilla, como en el mapa de Resumen
   // v500: la corrección óptica de cada logo entra en su tamaño y nunca pasa del hueco que le queda (antes se aplicaba después y podía salirse)
   let W=w*lf, H=h*lf; const k=Math.min(1,mw?mw/W:1,mh?mh/H:1); W=Math.round(W*k); H=Math.round(H*k);
-  const so=gxSol(src,t); return so?`<img class="gxsol sol-${so}" src="${src}" alt="" style="width:${W}px;height:${H}px">`:`<span class="gxsil" style="width:${W}px;height:${H}px;-webkit-mask-image:url('${src}');mask-image:url('${src}')"></span>`; }
+  return gxSilH(src,t,W,H); }
 /* v798 · cuánta tinta tiene cada logo ancho (la parte de su recuadro que no es transparente), medida una vez al cargarlo: con la misma
    altura, uno macizo de mayúsculas gruesas (Diageo, 45 %) pesa tres veces más que uno fino (Pernod Ricard, 15 %) */
 const gxTintaM=new Map(Object.entries(LOGO_TI)); let gxTintaT=0;
@@ -4687,7 +4702,7 @@ function gxSilW(t,mw,mh,piso){ const aw=GX_NEG[t]?null:LOGO_ANCHO[t], R=aw&&+LOG
   const hc=Math.min(mh||26,R<2.5?34:26); let W=Math.min(mw,hc*R), H=W/R;
   const d=gxTinta(aw,R), mn=d>.3||(piso&&d==null)?8:11; { let f=d>0?Math.min(1,Math.max(.72,Math.sqrt(.26/d))):1; if(piso&&H>=mn) f=Math.max(f,mn/H); W*=f; H*=f; }   /* v810 · piso (el diario): la reducción de los macizos no lo baja del mínimo, y mientras no se sabe su tinta, el mínimo es el de los macizos (Brookfield salía con la «B»). v798: los macizos, más pequeños, para que pesen como los demás (con un 26 % de tinta o menos, igual; como mucho, un 28 % menos) */
   if(H<mn-.01) return ""; W=Math.round(W); H=Math.round(H);   /* más bajo no se lee (los macizos se leen hasta 8 px; los finos, hasta 11): el pequeño */
-  const so=gxSol(aw,t); return so?`<img class="gxsol sol-${so}" src="${aw}" alt="" style="width:${W}px;height:${H}px">`:`<span class="gxsil" style="width:${W}px;height:${H}px;-webkit-mask-image:url('${aw}');mask-image:url('${aw}')"></span>`; }
+  return gxSilH(aw,t,W,H); }
 function gxSilA(t,w,h,mw,mh,cw,ch,pq){ return (cw&&gxSilW(t,Math.min(cw-20,150),Math.max(12,ch-(pq?40:56))))||gxSil(t,w,h,mw,mh); }
 function gxKw(id,txt,ops){ return `<span class="kwr"><button type="button" class="kw" data-kw="${id}" aria-haspopup="menu" aria-expanded="false">${txt}<i aria-hidden="true"></i></button><span class="kw-m" role="menu" hidden>${ops.map(o=>`<button type="button" role="menuitemradio" data-kw="${id}" data-o="${o.k}" aria-checked="${!!o.on}"${o.dis?" disabled":""}>${o.t}<em>${o.n??""}</em></button>`).join("")}</span></span>`; }
 const gxH=(l1,l2)=>`<h2 class="gx-t"><span class="l1">${l1}</span><span class="l2">${l2}</span></h2>`;   // v479: siempre dos líneas
