@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>/* v729 · en el móvil, el fondo verde de la cabecera desde el primer byte, antes del bloque grande de estilos: en el vídeo de las 14:23, al abrir, la pantalla se aclaraba dos fotogramas (1,18–1,20 s), como si se viera el blanco de serie antes de que la página pintara */@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-DNRtrQX/5Ibg0CnBFJ4n5nxCghW+6K6/suVZF6zCZVE=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5FPkHb8uV3rCn70yz41d9qAUuUmCfMG/KE9ZoIxeXZI=' 'sha256-9mYXStDz+mw6z/XlUle6pXUdp3FVD3dK63/mLLkR5y4=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -822,7 +822,7 @@ kbd{font:500 11px/1 var(--f-sans);line-height:1;line-height:round(nearest,calc(1
 .kx-t b{font-size:var(--fs-13);font-weight:500;color:var(--ink)}.kx-t small{font-size:var(--fs-12);color:var(--ink3)}
 .kx-m{display:flex;align-items:center;gap:8px;font-size:var(--fs-13);color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .kx-m .tag{font-size:var(--fs-11)}.kx-m .kx-k{color:var(--ink3);font-size:var(--fs-12)}
-/* v839 · buscador: cada empresa con su cotización arriba, a la altura del nombre; debajo, en pequeño, si la tienes (y su valor) o (v851) lo que ha cambiado hoy */
+/* v839 · buscador: cada empresa con su cotización arriba, a la altura del nombre; debajo, en pequeño, si la tienes (y su valor) o (v851) lo que ha cambiado hoy, solo la cifra */
 .kx-m.kx-m2{flex-direction:column;align-items:flex-end;gap:0;line-height:var(--lh-19);--lhp:var(--lh-19)}
 .kx-m2>b{font-weight:400;color:var(--ink)}
 .kx-m2>span{display:flex;align-items:center;gap:6px;font-size:var(--fs-12);color:var(--ink3)}
@@ -4603,7 +4603,7 @@ document.addEventListener("click",e=>{ if(e.target.id==="act-allow") loadAct(tru
       const emp=[...DATA.pos.filter(p=>p.isOption),...DATA.pre].filter(r=>{ if(seen.has(r.ticker)) return false; seen.add(r.ticker); return hit(r.name,Q)||fo(String(r.ticker).split(":").pop()).startsWith(Q); })
         .sort((a,b)=>(pos.has(b.ticker)-pos.has(a.ticker))||a.name.localeCompare(b.name,"es")).slice(0,5);
       emp.forEach(r=>{ const p=pos.get(r.ticker), m=r.meta||r, tk=String(r.ticker), tks=tk.split(":").pop(), sub=[tk===tks?esc(tk):`<span class="kx-lg">${esc(tk)}</span><span class="kx-sh">${esc(tks)}</span>`,esc(ctryN(m.country)||"")].filter(Boolean).join(" · ");
-        add("Empresas",`${logoBare(r.name,r.ticker)}<span class="kx-t"><b>${esc(r.name)}</b><small>${sub}</small></span><span class="kx-m kx-m2">${!r.isOption&&isNum(r.price)?`<b>${precioVisible(r.price,r.cur)}</b>`:""}<span>${p?`<span class="tag">En cartera</span>${eur(p.value)}`:!r.isOption&&isNum(r.today)?`<span class="${zfCol(r.today)}">${pct(r.today,1,true)||"0,0\u202F%"}</span>${sesion().closed?"en la última sesión":"hoy"}`:""}</span></span>`,
+        add("Empresas",`${logoBare(r.name,r.ticker)}<span class="kx-t"><b>${esc(r.name)}</b><small>${sub}</small></span><span class="kx-m kx-m2">${!r.isOption&&isNum(r.price)?`<b>${precioVisible(r.price,r.cur)}</b>`:""}<span>${p?`<span class="tag">En cartera</span>${eur(p.value)}`:!r.isOption&&isNum(r.today)?`<span class="${zfCol(r.today)}">${pct(r.today,1,true)||"0,0\u202F%"}</span>`:""}</span></span>`,
           ()=>{ const inP=!!p; openSheet(inP?"pos":"pre",r.ticker,emp.map(x=>x.ticker)); }); });
       const ts=new Set(emp.map(r=>r.ticker));
       movAll().filter(e=>e.ticker&&ts.has(e.ticker)).slice(0,3).forEach(e=>add("Movimientos",`${logoBare(e.name,e.ticker)}<span class="kx-t"><b>${esc(e.ty)} · ${esc(e.name)}</b><small>${sdate(e.d)} · ${esc(e.det)}</small></span><span class="kx-m">${e.amt}</span>`,
