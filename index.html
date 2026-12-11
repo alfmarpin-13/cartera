@@ -1606,6 +1606,10 @@ body:has(#dot.busy) :is(.marca-l,.nav-logo) circle:last-child{transform-box:fill
   .gx-tip[hidden]{display:none}
   .gx-tip span{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:17px}
   .gx-tip b{font-weight:600;color:var(--ink)} .gx-tip em{font-style:normal;color:var(--ink3);font-variant-numeric:tabular-nums}
+  /* v849 · el cartel de cada año de la proyección: nombre a la izquierda, cifra a la derecha */
+  .gxtr-tip > span{gap:3px;min-width:210px} .gxtr-tip > span > b{margin-bottom:4px} .gxtr-tip .pv{display:inline}
+  .gxtr-tip .gxtr-f{display:flex;justify-content:space-between;gap:20px} .gxtr-tip .gxtr-f i{font-style:normal} .gxtr-tip .gxtr-f b{font-weight:500}
+  .gxtr-tip .gxtr-p{font-style:normal;font-weight:400;color:var(--ink3)}
   /* la palabra que hace de selector */
   .kwr{position:relative;display:inline}
   .kw{font:inherit;line-height:inherit;vertical-align:baseline;height:auto;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;white-space:nowrap;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--sel)}   /* v486: subrayado con el verde del logo; v713: verde oscuro sobre claro */
@@ -5083,11 +5087,12 @@ function gxTray(){ if(!DATA||!DATA.tray||!DATA.tray.length||typeof traySup==="un
   let cwP=WP/n, cwF=WP/n; if(F>0&&cwP<needP){ cwP=Math.min(needP,WP/(P+F*.4)); cwF=(WP-P*cwP)/F; }
   const xL=i=>PL+(i<P?i*cwP:P*cwP+(i-P)*cwF), cwi=i=>i<P?cwP:cwF;
   const larF=Math.max(0,...t.slice(P).map(lab)); let pasoF=1; while(F>0&&larF>pasoF*cwF-10&&pasoF<F) pasoF++;
-  const ve=i=>i<P||(n-1-i)%pasoF===0;
+  const ve=i=>i<P||(n-1-i)%pasoF===0, HIT=[];
   let g=`<line x1="${PL}" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line)"/>`;
   t.forEach((r,i)=>{ const x=xL(i)+cwi(i)/2, bw=Math.min(26,cwi(i)*.56), fu=r.y>cur, ha=yh(Math.min(r.acc,r.val)), hc=yh(r.val-r.acc);
     const CA=fu?"color-mix(in srgb,var(--gx-in) 16%,var(--panel))":"var(--gx-in)", CC=fu?"color-mix(in srgb,var(--gx-id) 55%,var(--panel))":"var(--gx-id)";
     g+=gxBarra(x-bw/2,H-ha,bw,ha,hc>0?0:2,CA)+gxBarra(x-bw/2,H-ha-hc,bw,hc+(ha>0&&hc>0?.6:0),2,CC);
+    HIT.push(`<rect class="gxtr-h" data-i="${i}" x="${xL(i).toFixed(1)}" y="-4" width="${cwi(i).toFixed(1)}" height="${H+4}" fill="transparent"/>`);
     if(!ve(i)) return;
     g+=`<text x="${x.toFixed(1)}" y="${YA}" text-anchor="middle" font-size="12" fill="var(--ink3)">${r.y}</text>`;
     g+=`<text x="${x.toFixed(1)}" y="${YV}" text-anchor="middle" font-size="13" fill="var(--ink)">${gxSv(gxMil((r.val||0)/1000))}</text>`;
@@ -5098,7 +5103,23 @@ function gxTray(){ if(!DATA||!DATA.tray||!DATA.tray.length||typeof traySup==="un
   const xi=t.findIndex(r=>r.y>cur), xs=t.findIndex(r=>r.y>cur&&r.re===false), raya=(k,txt,dy=0)=>{ const X=xL(k); return `<line x1="${X}" x2="${X}" y1="-4" y2="${H}" stroke="var(--ink)" stroke-dasharray="2 3" stroke-opacity=".5"/><text x="${X+8}" y="${6+dy}" font-size="12" fill="var(--ink3)">${txt}</text>`; };
   // v581: si «hoy» y «sin reinvertir» caen en el mismo año, una sola raya con los dos rótulos seguidos; si caen muy cerca, el segundo rótulo, una línea más abajo (antes se montaban)
   if(xi>0&&xs===xi) g+=raya(xi,"hoy · sin reinvertir"); else { if(xi>0) g+=raya(xi,"hoy"); if(xs>0) g+=raya(xs,"sin reinvertir",xi>0&&xL(xs)-xL(xi)<40?18:0); }
-  C.innerHTML=`<svg width="${W}" height="${HB+4}" viewBox="0 0 ${W} ${HB+4}" role="img" aria-label="Patrimonio y renta de cada año">${g}</svg>`; }
+  C.style.position="relative";
+  C.innerHTML=`<svg width="${W}" height="${HB+4}" viewBox="0 0 ${W} ${HB+4}" role="img" aria-label="Patrimonio y renta de cada año">${g}<rect class="gxtr-on" x="0" y="-4" width="0" height="${H+4}" rx="4" fill="var(--ink)" fill-opacity=".05" visibility="hidden"/>${HIT.join("")}</svg><span class="gx-tip gxtr-tip" hidden></span>`;
+  /* v849: al pasar el ratón por un año, su cartel (como en otros gráficos de la web): total, aportado, ganado, renta al mes, dividendos y, en los años pasados, la TIR */
+  const sv=C.querySelector("svg"), tip=C.querySelector(".gxtr-tip"), on=sv.querySelector(".gxtr-on"); let ya=-1;
+  const fila=(k,v,c)=>`<em class="gxtr-f"><i>${k}</i><b${c?` style="color:${c}"`:""}>${v}</b></em>`;
+  sv.onmousemove=e=>{ const h=e.target.closest(".gxtr-h"); if(!h){ tip.hidden=true; on.setAttribute("visibility","hidden"); ya=-1; return; } const i=+h.dataset.i; if(i===ya) return; ya=i;
+    const r=t[i], fu=r.y>cur, gan=(r.val||0)-(r.acc||0);
+    tip.innerHTML=`<span><b>${r.y}${isNum(r.age)?` · a los ${r.age}`:""}${fu?' <i class="gxtr-p">· previsto</i>':""}</b>`
+      +fila("Total",gxE(r.val||0))+fila("Aportado",gxE(r.acc||0))+fila(gan>=0?"Ganado":"Perdido",gxE(Math.abs(gan)),gan<0?"var(--neg)":"")
+      +(isNum(r.net)?fila(fu&&r.re===false?"Renta al mes · sin reinvertir":"Renta al mes",gxE(r.net)):"")
+      +(isNum(r.divs)&&r.divs>0?fila("Dividendos del año",gxE(r.divs)):"")
+      +(!fu&&isNum(r.tir)?fila(r.y===cur?"TIR (en curso)":"TIR",pct(r.tir,1),r.tir<0?"var(--neg)":"var(--pos)"):"")+`</span>`;
+    tip.hidden=false; on.setAttribute("x",h.getAttribute("x")); on.setAttribute("width",h.getAttribute("width")); on.setAttribute("visibility","visible");
+    const xc=xL(i)+cwi(i)/2, tw=tip.offsetWidth, th=tip.offsetHeight, top=H-Math.max(yh(r.val||0),yh(r.acc||0));
+    if(top-th-14>=0){ tip.style.left=Math.min(Math.max(0,xc-tw/2),W-tw)+"px"; tip.style.top=(top-th-14)+"px"; }   // encima de la barra si cabe; si no, a su lado, dentro del gráfico
+    else { const iz=xL(i)-tw-10; tip.style.left=(iz>=0?iz:Math.min(xL(i)+cwi(i)+10,W-tw))+"px"; tip.style.top="0px"; } };
+  sv.onmouseleave=()=>{ tip.hidden=true; on.setAttribute("visibility","hidden"); ya=-1; }; }
 function gxAnaDet(){ [gxDivs,gxRet,gxTray].forEach(f=>{ try{ f(); }catch(e){ console.warn("Cartera · Análisis:",e); } }); }
 
 // v506 · Universo (PC): la calculadora y la lista de empresas, cada una en su bloque con un titular de dos líneas que cuenta lo que hay
