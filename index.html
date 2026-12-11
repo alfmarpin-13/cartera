@@ -1607,9 +1607,13 @@ body:has(#dot.busy) :is(.marca-l,.nav-logo) circle:last-child{transform-box:fill
   .gx-tip span{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:17px}
   .gx-tip b{font-weight:600;color:var(--ink)} .gx-tip em{font-style:normal;color:var(--ink3);font-variant-numeric:tabular-nums}
   /* v849 · el cartel de cada año de la proyección: nombre a la izquierda, cifra a la derecha */
-  .gxtr-tip > span{gap:3px;min-width:210px} .gxtr-tip > span > b{margin-bottom:4px} .gxtr-tip .pv{display:inline}
-  .gxtr-tip .gxtr-f{display:flex;justify-content:space-between;gap:20px} .gxtr-tip .gxtr-f i{font-style:normal} .gxtr-tip .gxtr-f b{font-weight:500}
-  .gxtr-tip .gxtr-p{font-style:normal;font-weight:400;color:var(--ink3)}
+  .gxtr-tip > span{gap:0;min-width:200px} .gxtr-tip .pv{display:inline;font-size:inherit;line-height:inherit}
+  .gxtr-tip .gxtr-y{font-style:normal;font-size:12px;color:var(--ink3)}
+  .gxtr-tip .gxtr-t{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.01em;margin:2px 0 8px}
+  .gxtr-tip .gxtr-b{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-bottom:8px;background:var(--line)} .gxtr-tip .gxtr-b s{display:block;height:100%}
+  .gxtr-tip .gxtr-l{display:block;color:var(--ink2)} .gxtr-tip .gxtr-l i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:0}
+  .gxtr-tip .gxtr-r,.gxtr-tip .gxtr-x{color:var(--ink2);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)} .gxtr-tip .gxtr-x{margin-top:4px;padding-top:0;border-top:0}
+  .gxtr-tip .gxtr-r b,.gxtr-tip .gxtr-x b{font-weight:600}
   /* la palabra que hace de selector */
   .kwr{position:relative;display:inline}
   .kw{font:inherit;line-height:inherit;vertical-align:baseline;height:auto;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;white-space:nowrap;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--sel)}   /* v486: subrayado con el verde del logo; v713: verde oscuro sobre claro */
@@ -5107,14 +5111,16 @@ function gxTray(){ if(!DATA||!DATA.tray||!DATA.tray.length||typeof traySup==="un
   C.innerHTML=`<svg width="${W}" height="${HB+4}" viewBox="0 0 ${W} ${HB+4}" role="img" aria-label="Patrimonio y renta de cada año">${g}<rect class="gxtr-on" x="0" y="-4" width="0" height="${H+4}" rx="4" fill="var(--ink)" fill-opacity=".05" visibility="hidden"/>${HIT.join("")}</svg><span class="gx-tip gxtr-tip" hidden></span>`;
   /* v849: al pasar el ratón por un año, su cartel (como en otros gráficos de la web): total, aportado, ganado, renta al mes, dividendos y, en los años pasados, la TIR */
   const sv=C.querySelector("svg"), tip=C.querySelector(".gxtr-tip"), on=sv.querySelector(".gxtr-on"); let ya=-1;
-  const fila=(k,v,c)=>`<em class="gxtr-f"><i>${k}</i><b${c?` style="color:${c}"`:""}>${v}</b></em>`;
   sv.onmousemove=e=>{ const h=e.target.closest(".gxtr-h"); if(!h){ tip.hidden=true; on.setAttribute("visibility","hidden"); ya=-1; return; } const i=+h.dataset.i; if(i===ya) return; ya=i;
-    const r=t[i], fu=r.y>cur, gan=(r.val||0)-(r.acc||0);
-    tip.innerHTML=`<span><b>${r.y}${isNum(r.age)?` · a los ${r.age}`:""}${fu?' <i class="gxtr-p">· previsto</i>':""}</b>`
-      +fila("Total",gxE(r.val||0))+fila("Aportado",gxE(r.acc||0))+fila(gan>=0?"Ganado":"Perdido",gxE(Math.abs(gan)),gan<0?"var(--neg)":"")
-      +(isNum(r.net)?fila(fu&&r.re===false?"Renta al mes · sin reinvertir":"Renta al mes",gxE(r.net)):"")
-      +(isNum(r.divs)&&r.divs>0?fila("Dividendos del año",gxE(r.divs)):"")
-      +(!fu&&isNum(r.tir)?fila(r.y===cur?"TIR (en curso)":"TIR",pct(r.tir,1),r.tir<0?"var(--neg)":"var(--pos)"):"")+`</span>`;
+    const r=t[i], fu=r.y>cur, val=r.val||0, acc=r.acc||0, gan=val-acc, CA=fu?"color-mix(in srgb,var(--gx-in) 16%,var(--panel))":"var(--gx-in)", CC=fu?"color-mix(in srgb,var(--gx-id) 55%,var(--panel))":"var(--gx-id)";
+    const pa=val>0?Math.min(100,acc/Math.max(val,acc)*100):100;   // la barrita: lo aportado y, encima, lo ganado, con los colores de su barra
+    tip.innerHTML=`<span><i class="gxtr-y">${r.y}${isNum(r.age)?` · a los ${r.age}`:""}${fu?" · previsto":""}</i>`
+      +`<b class="gxtr-t">${gxE(val)}</b>`
+      +`<i class="gxtr-b"><s style="width:${pa.toFixed(1)}%;background:${CA}"></s>${gan>0?`<s style="width:${(100-pa).toFixed(1)}%;background:${CC}"></s>`:""}</i>`
+      +`<em class="gxtr-l"><i style="background:${CA}"></i>${gxE(acc)} aportados</em>`
+      +(gan>=0?`<em class="gxtr-l"><i style="background:${CC}"></i>${gxE(gan)} ganados</em>`:`<em class="gxtr-l" style="color:var(--neg)"><i style="background:var(--neg)"></i>${gxE(-gan)} perdidos</em>`)
+      +(isNum(r.net)?`<em class="gxtr-r"><b>${gxE(r.net)}</b> al mes de renta${fu&&r.re===false?", sin reinvertir":""}</em>`:"")
+      +(!fu&&isNum(r.tir)?`<em class="gxtr-x">TIR${r.y===cur?" (en curso)":""} <b style="color:${r.tir<0?"var(--neg)":"var(--pos)"}">${pct(r.tir,1)}</b></em>`:"")+`</span>`;
     tip.hidden=false; on.setAttribute("x",h.getAttribute("x")); on.setAttribute("width",h.getAttribute("width")); on.setAttribute("visibility","visible");
     const xc=xL(i)+cwi(i)/2, tw=tip.offsetWidth, th=tip.offsetHeight, top=H-Math.max(yh(r.val||0),yh(r.acc||0));
     if(top-th-14>=0){ tip.style.left=Math.min(Math.max(0,xc-tw/2),W-tw)+"px"; tip.style.top=(top-th-14)+"px"; }   // encima de la barra si cabe; si no, a su lado, dentro del gráfico
