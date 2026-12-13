@@ -3224,8 +3224,10 @@ html.m-app.m-ios.m-ptrtop #ma>[id^="m-pg-"]:not([data-off]),html.m-app.m-ios.m-p
 .gx-pop.kw-m{left:50%;transform:translateX(-50%);top:calc(100% + 8px);min-width:220px}
 .gx-d:has(.gx-pop:not([hidden])){z-index:5;opacity:1}
 /* Modo privado: en los titulares, los puntos ocupan su ancho y no el de la cifra escondida (no queda hueco antes de la coma o el paréntesis) */
-.priv :is(.gx-t,.gxan-t) .pv{display:inline-block;width:2.05em;white-space:nowrap}
-.priv :is(.gx-t,.gxan-t) .pv::after{text-align:left}
+.priv :is(.gx-t,.gxan-t,.zfr) .pv{display:inline-block;width:2.05em;white-space:nowrap}
+.priv :is(.gx-t,.gxan-t,.zfr) .pv::after{text-align:left}
+/* Modo privado: el gráfico de barras de Movimientos (y sus hitos de lo aportado), difuminado como el de Resumen */
+.priv #v-movimientos .gx-mb{filter:blur(6px)}
 /* Ficha › Valor razonable: la casilla de hoy cabe en su celda */
 .zmc.on b{font-size:14px;letter-spacing:-.01em}
 .zmc.on span{font-size:12px}
@@ -5398,15 +5400,17 @@ function zfFicha(t,D){
     h+=zC(LX0,T1,LW,H1,"Precio")+(isNum(price)?zT(LX0+28,T1+64,PX(price),"zcot")+(isNum(dHoy)?zT(LX0+28,T1+110,`<b class="${zfCol(R.today)}">${Math.abs(dHoy)<.005?"":dHoy>0?"+":"−"}${PX(Math.abs(dHoy))} (${pct(R.today,2,true)||"0,00\u202F%"})</b> ${sesion().closed?"en la última sesión":"hoy"}`,"zcotd"):""):zVac(LX0,T1,"Sin precio"));
     if(P){ const m=Math.round((hoy-(P.first instanceof Date?P.first:hoy))/(30.44*DIA_MS)), dd=Math.round((hoy-(P.first instanceof Date?P.first:hoy))/DIA_MS);
       const tiempo=dd<1?"hoy":m<1?`hace ${dd} ${dd===1?"día":"días"}`:m===1?"hace un mes":m<24?`hace ${m} meses`:(a=>`hace ${Math.floor(a)} años${a%1?" y medio":""}`)(Math.round(m/6)/2);
-      l1=`Tienes ${shares(P.shares)} ${P.shares===1?"acción":"acciones"} de ${nom} ${dd<1?"desde hoy":`desde ${tiempo}`}, y hoy valen ${PV(eur(P.value))}.`;
-      const sube=`Tus acciones han ${cas.rv>=0?"subido":"bajado"} ${PV(eur(Math.abs(cas.rv)))}`;
+      const sinP=!!P.atCost;   // sin precio de hoy (Google no lo da): se dice, y se cuenta a lo que pagaste
+      l1=sinP?`Tienes ${shares(P.shares)} ${P.shares===1?"acción":"acciones"} de ${nom} ${dd<1?"desde hoy":`desde ${tiempo}`}, pero no tengo su precio de hoy.`
+        :`Tienes ${shares(P.shares)} ${P.shares===1?"acción":"acciones"} de ${nom} ${dd<1?"desde hoy":`desde ${tiempo}`}, y hoy valen ${PV(eur(P.value))}.`;
+      const sube=sinP?`La cuento a lo que pagaste (${PV(eur(P.value))})`:`Tus acciones han ${cas.rv>=0?"subido":"bajado"} ${PV(eur(Math.abs(cas.rv)))}`;
       l2=cas.pd>=.5?`${sube} y te han pagado ${PV(eur(cas.pd))} en dividendos${P.annual>=.5?`; el año que viene, otros ${PV(eur(P.annual))}`:""}.`:P.annual>=.5?`${sube}; el año que viene te pagarán ${PV(eur(P.annual))} en dividendos.`:`${sube}.`;
       const yI=media("y1");
       h+=zC(RX0,T1,RW,H1,"Tu posición")+zfFilas(RX0,T1,RW,[
-        ["Valor actual",PV(eur(P.value)),"",`${shares(P.shares)} ${P.shares===1?"acción":"acciones"} a ${PX(price)}`],
+        ["Valor actual",PV(eur(P.value)),"",sinP?`${shares(P.shares)} ${P.shares===1?"acción":"acciones"}, a lo que pagaste (sin precio de hoy)`:`${shares(P.shares)} ${P.shares===1?"acción":"acciones"} a ${PX(price)}`],
         [P.totalEur>=0?"Llevas ganado":"Llevas perdido",PV(eur(Math.abs(P.totalEur))),zfCol(P.totalEur),`${pct(P.totalPct,1,true)||"0,0 %"}${cas.pd>=.5?", dividendos incluidos":" sobre lo invertido"}`],
         ["Dividendos al año",P.annual>=.5?PV(eur(P.annual)):"","",!pagos?(dvs.length?"sin cobros previstos":"no reparte dividendos"):pagos.n===1?`en un solo pago, en ${zfMesL(pagos.d0.d)}`:`en ${pagos.n} pagos: ${zfY(pagos.ms)}`],
-        ["Rentabilidad por dividendo",isNum(P.yov)&&P.yov>0?pct(P.yov,1):"","",isNum(P.yoc)&&P.yoc>0?`${pct(P.yoc,1)} sobre tu precio de compra`:""],
+        ["Rentabilidad por dividendo",!sinP&&isNum(P.yov)&&P.yov>0?pct(P.yov,1):"","",isNum(P.yoc)&&P.yoc>0?`${pct(P.yoc,1)} sobre tu precio de compra`:""],
         ["La acción en un año",R&&isNum(R.y1)?pct(R.y1,1,true):"",R?zfCol(R.y1):"",isNum(yI)?`su industria, ${pct(yI,1,true)}`:""]]);
       h+=zC(LX0,Y2,CW2,H2,"Cómo se ha formado el resultado"); g+=zfCascada(LX0,Y2,cas.pasos,PVs); }
     else { const yI=media("y1"), mg=isNum(irrE)&&isNum(req)?irrE-req:null;
@@ -5429,7 +5433,7 @@ function zfFicha(t,D){
     const tr=[...grupos.entries()].map(([k,ts])=>{ const ab=k==="a", ini=new Date(Math.min(...ts.map(x=>+x.bd))), fn=ab?hoy:new Date(k); let res=ab?P.value-(P.invested||0):sum(ts,x=>isNum(x.pnl)?x.pnl:0);
       res+=sum(cob.filter(d=>d.d>=ini&&d.d<=fn),d=>d.gross); return {ini,fin:fn,ab,res}; }).sort((a,b)=>a.ini-b.ini);
     const abT=tr.find(o=>o.ab), desde=abT?abT.ini:(P&&P.first instanceof Date?P.first:null), ORD=["","primera","segunda","tercera","cuarta","quinta","sexta","séptima","octava","novena","décima"];
-    const l1=!P?`Ya no tienes acciones de ${nom}.`:`Tienes ${shares(P.shares)} ${P.shares===1?"acción":"acciones"} de ${nom} que hoy valen ${PV(eur(P.value))}; ${P.totalEur>=0?"ganas":"pierdes"} ${PV(eur(Math.abs(P.totalEur)))}, un ${pct(Math.abs(P.totalPct),1)||"0,0 %"}.`;   // v605 · G-02: el «desde» pasa a la segunda línea para que el titular quepa a 28 px
+    const l1=!P?`Ya no tienes acciones de ${nom}.`:P.atCost?`Tienes ${shares(P.shares)} ${P.shares===1?"acción":"acciones"} de ${nom}; sin su precio de hoy, las cuento a lo que pagaste (${PV(eur(P.value))}).`:`Tienes ${shares(P.shares)} ${P.shares===1?"acción":"acciones"} de ${nom} que hoy valen ${PV(eur(P.value))}; ${P.totalEur>=0?"ganas":"pierdes"} ${PV(eur(Math.abs(P.totalEur)))}, un ${pct(Math.abs(P.totalPct),1)||"0,0 %"}.`;   // v605 · G-02: el «desde» pasa a la segunda línea para que el titular quepa a 28 px
     const cuando=desde?`${zfMesL(desde)}${desde.getFullYear()!==hoy.getFullYear()?` de ${desde.getFullYear()}`:""}`:"";
     const vez=tr.length>1?`Es tu ${ORD[tr.length]||`${tr.length}.ª`} vez${cuando?`; volviste en ${cuando}`:""}.`:cuando&&P?(P.shares===1?`La compraste en ${cuando}.`:`Compraste las primeras en ${cuando}.`):"";
     const mA=d=>`${zfMesL(d)} de ${d.getFullYear()}`, rT=cas?cas.rv:0, dT=cas?cas.pd:0, gan=v=>`${v>=0?"ganaste":"perdiste"} ${PV(eur(Math.abs(v)))}`;   /* v802: si ya no la tienes, cuándo la tuviste y cómo te fue */
@@ -5464,7 +5468,7 @@ function zfFicha(t,D){
           for(const y of sit){ const r=caja(X1,y,w,fs); if(!bolas.some(c=>toca(c,r))&&!cruza(r,otra)&&!raya(r,yo)) return [X1,y,r]; }
           let xe=X1; const y=sit[0]; for(let n=0;n<12;n++){ const r=caja(xe,y,w,fs), c=bolas.filter(c=>toca(c,r)); if(!c.length&&!cruza(r,otra)) return [xe,y,r]; xe=Math.min(...(c.length?c:[[xe+6,0,0]]).map(c=>c[0]-c[2]-6)); if(xe-w<X0) break; }
           return [X1,y,caja(X1,y,w,fs)]; };
-        const tH=`Hoy ${PX(price)}`, tA=ya!=null?`Tu precio medio ${PX(P.avg)}`:"", hAb=!(ya!=null&&ya>yh);
+        const tH=`Hoy ${PX(price)}`, tA=ya!=null?`Tu precio medio ${PVs(PX(P.avg))}`:"", hAb=!(ya!=null&&ya>yh);
         const H=pon(tH,12.5,yh,hAb,null,ya), A=ya!=null?pon(tA,12,ya,!hAb,H[2],yh):null;
         g+=zTx(H[0],H[1],tH,"k3",'text-anchor="end" font-size="12.5"'); if(A) g+=zTx(A[0],A[1],tA,"k3",'text-anchor="end" font-size="12"'); }
       /* v801 · las acciones que llegan sin coste (dividendo en acciones, a 0 €) se salían por debajo del gráfico (la escala empieza en el precio
@@ -5495,10 +5499,10 @@ function zfFicha(t,D){
       while(alto()>disp&&rh>28) rh--; while(alto()>disp&&nV>0) nV--; while(alto()>disp&&nA>1) nA--;
       const cel=[], fon=[]; let y=T1+66; const fila=(vals,cls,zeb)=>{ if(zeb) fon.push(`<div class="zz" style="left:${RX0+16}px;top:${y+1}px;width:${RW-32}px;height:${rh-2}px"></div>`); vals.forEach((v,k)=>cel.push(`<div class="${cls}${k?" r":""}" style="height:${rh}px;line-height:${rh}px">${v}</div>`)); y+=rh; };
       cel.push(...["Fecha","Acciones",`Precio (${sym})`,"Importe (€)"].map((v,k)=>`<div class="h${k?" r":""}" style="height:42px;line-height:42px">${v}</div>`)); y+=42;
-      ab.slice(-nA).forEach((x,n)=>fila([zfFecha(x.bd),shares(x.shares),nf(2).format(x.bp),x.bt?PV(nf(2).format(x.bt)):"—"],"",n%2===0));
+      ab.slice(-nA).forEach((x,n)=>fila([zfFecha(x.bd),PV(shares(x.shares)),PV(nf(2).format(x.bp)),x.bt?PV(nf(2).format(x.bt)):"—"],"",n%2===0));   // modo privado: acciones y precio de compra, ocultos como en el móvil
       if(P){ fon.push(`<div class="zsep" style="left:${RX0+16}px;top:${y+2}px;width:${RW-32}px"></div>`); y+=4; cel.push('<div style="grid-column:1/-1;height:4px"></div>');
-      fila(["En cartera",shares(P.shares),isNum(P.avg)?nf(2).format(P.avg):"—",PV(nf(2).format(P.invested||0))],"b",false); }   /* v802: sin «En cartera» si ya no la tienes */
-      if(nV){ if(P){ cel.push('<div class="h b" style="grid-column:1/-1;height:52px;line-height:22px;padding-top:24px">Vendidas</div>'); y+=52; } vd.slice(-nV).forEach((x,n)=>fila([zfFecha(x.bd),shares(x.shares),nf(2).format(x.bp),x.bt?PV(nf(2).format(x.bt)):"—"],"q",n%2===0)); }
+      fila(["En cartera",PV(shares(P.shares)),isNum(P.avg)?PV(nf(2).format(P.avg)):"—",PV(nf(2).format(P.invested||0))],"b",false); }   /* v802: sin «En cartera» si ya no la tienes */
+      if(nV){ if(P){ cel.push('<div class="h b" style="grid-column:1/-1;height:52px;line-height:22px;padding-top:24px">Vendidas</div>'); y+=52; } vd.slice(-nV).forEach((x,n)=>fila([zfFecha(x.bd),PV(shares(x.shares)),PV(nf(2).format(x.bp)),x.bt?PV(nf(2).format(x.bt)):"—"],"q",n%2===0)); }
       h+=fon.join("")+`<div class="zgr" style="left:${RX0+28}px;top:${T1+66}px;width:${RW-56}px;grid-template-columns:repeat(4,max-content)">${cel.join("")}</div>`; }
     else h+=zVac(RX0,T1,"Sin compras");
     S.pos=zFr(l1,l2)+h+zSvg(g); }
@@ -6202,7 +6206,9 @@ function zfR1Frase(){ const S=document.querySelector("#v-resumen > section.gx3")
   const all=DATA.pos.filter(p=>!p.isOption&&p.shares>0&&p.value>0), cot=all.filter(p=>isNum(p.today)), up=cot.filter(p=>p.today>0).length, dn=cot.filter(p=>p.today<0).length, N=all.length;
   const cerr=lastSession().closed;   // con la bolsa cerrada, la frase habla de la última sesión
   const pd=(pct(DATA.kpi.todayPct,1,true)||"").trim(), neg=/^[−-]/.test(pd), sinS=pd.replace(/^[+−-]\s*/,""), cero=!pd||/^0(,0+)?\s*%$/.test(sinS);
-  const de=cot.length===N?`de tus ${N} empresas`:`de las ${cot.length} empresas que ya cotizan`;
+  const sinP=all.filter(p=>p.atCost), nP=N-sinP.length, yl=a=>a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:a[0]||"";   // una empresa sin precio (Google no lo da): se dice, en vez de contarla como si no hubiera abierto
+  const de=cot.length===N?`de tus ${N} empresas`:sinP.length&&cot.length===nP?`de tus ${nP} empresas con precio`:`de las ${cot.length} empresas que ya cotizan`;
+  const falta=sinP.length?`A ${yl(sinP.map(p=>p.name||p.ticker))} ${sinP.length>1?"les":"le"} falta el precio de hoy; ${sinP.length>1?"las":"la"} cuento a lo que pagaste.`:"";
   const vb=cerr?["subieron","bajaron"]:["suben","bajan"];
   const mov=dn>up?`${vb[1]} ${dn}`:up>dn?`${vb[0]} ${up}`:`${vb[0]} ${up} y ${vb[1]} ${dn}`;
   const car=cero?(cerr?"la cartera se quedó igual":"la cartera se queda igual"):neg?(cerr?`la cartera bajó un ${sinS}`:`la cartera baja un ${sinS}`):(cerr?`la cartera subió un ${sinS}`:`la cartera sube un ${sinS}`);   // v607: «sube» y «baja» (antes «gana» y «cede»)
@@ -6210,7 +6216,7 @@ function zfR1Frase(){ const S=document.querySelector("#v-resumen > section.gx3")
   const l1=zfSinDia()?(wd===0||wd===6?"Las bolsas no abren hasta el lunes.":cerr?"Las bolsas aún no han abierto.":`Aún no cotiza ninguna de tus ${N} empresas.`):`${cerr?"En la última sesión":"Hoy"} ${mov} ${de} y ${car}.`;
   const rt=(R1("hk-ret").textContent||"").trim(), rneg=/^[−-]/.test(rt), rabs=rt.replace(/^[+−-]\s*/,""), rp=((R1("hk-ret-s").querySelector("span")||{}).textContent||"").trim().replace(/^[+−-]\s*/,"");
   const l2=!rt?"":rneg?`Desde el inicio llevas perdido <span class="pv">${esc(rabs)}</span>, un ${esc(rp)} menos de lo que has aportado.`:`Desde el inicio llevas ganado <span class="pv">${esc(rabs)}</span>, un ${esc(rp)} sobre lo que has aportado.`;
-  const html=`<span class="l1">${esc(l1)}</span>${l2?`<span class="l2">${l2}</span>`:""}`; if(h.innerHTML!==html) h.innerHTML=html; }
+  const html=`<span class="l1">${esc(l1)}</span>${falta?`<span class="l2">${esc(falta)}</span>`:l2?`<span class="l2">${l2}</span>`:""}`; if(h.innerHTML!==html) h.innerHTML=html; }   // sin precio, la segunda línea lo dice (es lo que cambia las cifras)
 
 // v603 · ¿hay algún cambio del día? Si ninguna empresa trae una variación distinta de cero, no hay datos (antes de las 9 la hoja pone «-» en «Hoy»)
 function zfSinDia(){ if(!DATA) return false; return !DATA.pos.some(p=>!p.isOption&&p.shares>0&&p.value>0&&isNum(p.today)&&p.today!==0); }
