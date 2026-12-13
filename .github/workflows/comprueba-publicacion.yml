@@ -1,0 +1,20 @@
+# Comprobación antes de publicar: en cada PR y en cada push a main, mira que la versión esté lista.
+# Si version.txt, const VER y los ?vNNN no dicen lo mismo, o si falta en la CSP la huella de algún <script> (lo que dejaría
+# la web en blanco), el PR sale en rojo. No cambia nada: solo avisa. Para preparar una versión: python3 herramientas/sube_version.py
+name: Comprueba la publicación
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  comprueba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versión, huellas de la CSP, SRI y logos
+        run: python3 herramientas/comprueba_publicacion.py .
