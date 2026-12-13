@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>/* v729 · en el móvil, el fondo verde de la cabecera desde el primer byte, antes del bloque grande de estilos: en el vídeo de las 14:23, al abrir, la pantalla se aclaraba dos fotogramas (1,18–1,20 s), como si se viera el blanco de serie antes de que la página pintara */@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6l3TT854e3SVYiV0jSOoLw26QuUwiPstiYsCvloNmqs=' 'sha256-RjjHZUWD/qHv5U9XJTUBqQSbYGhnImO/BzSkgy91nP0=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6l3TT854e3SVYiV0jSOoLw26QuUwiPstiYsCvloNmqs=' 'sha256-j1xv68eS7UC5JaJNwG34pDaTvhRwpP33j4MtfY9aKoE=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3250,6 +3250,13 @@ html.m-app #cq-av{display:none}
 .more-m>#mm-otro,.more-m>#mm-con{display:flex;align-items:center}
 .more-m>#mm-otro[hidden],.more-m>#mm-con[hidden]{display:none}
 /* Móvil: con un archivo abierto el punto va en gris (no está en directo) */
+/* Móvil · Trayectoria (F-02): una línea por año, año · valor · TIR o renta al mes */
+#ma .m-row.m-tr1{grid-template-columns:1fr auto 104px;height:44px;gap:0 12px}
+#ma .m-tr1 .m-n{font-size:13px;font-weight:500}
+#ma .m-tr1 .m-n small{font-weight:400;color:var(--m-ink3)}
+#ma .m-tr1>b.num{font-size:13px;font-weight:500;text-align:right}
+#ma .m-tr1>span{font-size:12px;text-align:right;white-space:nowrap}
+#ma .m-tr1>span .cu,#ma .m-tr1>span.cu{color:var(--m-ink3)}
 #ma .m-dot.off{background:var(--m-tabi);box-shadow:none}
 </style>
 
@@ -6819,10 +6826,14 @@ function maAnaRet(){ const A=DATA.anat; if(!A) return; const C=(A.comps||[]).fil
   $("m-a-ret").innerHTML=C.map(x=>`<div class="m-r2"><span>${maEsc(MA_NOMC[x.k]||x.l)}</span>${maBarra(Math.abs(x.v)/mx*100,x.v<0?"n":"")}<b class="${x.v<0?"m-neg":"m-pos"}">${maEurS(x.v)}</b></div>`).join("")
     +`<div class="m-r2 tot"><span>Resultado</span><span></span><b class="${A.ret<0?"m-neg":""}">${isNum(A.ret)?maEurS(A.ret):"—"}</b></div>`; }
 function maAnaTra(){ const T=DATA.tray||[], H=DATA.horizon||{}; if(!T.length){ $("m-a-tra").innerHTML=`<div class="m-vacio">Sin datos.</div>`; return; }
-  const y0=new Date().getFullYear(), fin=T[T.length-1].y, P=T.filter(r=>r.y===y0||r.y===fin||(r.y>y0&&r.y%5===0));
-  $("m-a-tt").textContent=H.age?`hasta ${fin}, a los ${H.age} años`:`hasta ${fin}`;
-  $("m-a-tra").innerHTML=P.map(r=>`<div class="m-row nl"><span class="m-cu"><span class="m-f1"><b class="m-n">${r.y}${r.y===y0?" · hoy":""}</b><b class="num">${maEur(r.val)}</b></span><span class="m-f2"><small class="num">a los ${r.age} años · aportado ${maEur(r.acc)}</small><span class="m-l2 num"><span class="cu">${maEur(r.net)} al mes</span></span></span></span></div>`).join("");
-  $("m-a-ts").textContent=isNum(H.saving)?`Con ${maEur(H.saving)} de ahorro al año, ${maP(H.growth)} de crecimiento y ${maP(H.dy)} de dividendo${H.stop?`; sin reinvertir desde ${H.stop}`:H.stop===0?"; reinvirtiendo siempre":""}. «Al mes»: la renta neta de dividendos.`:""; }
+  /* v853 · F-02: la misma cuenta que el PC (trayProj: con impuestos y con tus supuestos), no la copia de la pestaña «Trayectoria» de la hoja.
+     Todos los años pasados con su TIR (norma de Alfonso) y los futuros de 5 en 5, con el último; una línea por año */
+  const cur=DATA.curYear, sup=(typeof traySup!=="undefined"&&traySup)||{saving:H.saving||0,growth:H.growth||0,dy:H.dy||0,stop:H.stop==null?cur+1:H.stop};
+  const Q=trayProj(sup), fin=Q[Q.length-1].y, P=Q.filter(r=>r.y<=cur||r.y===fin||r.y%5===0), L=Q[Q.length-1];
+  $("m-a-tt").textContent=isNum(L.age)?`hasta ${fin}, a los ${L.age} años`:`hasta ${fin}`;
+  const der=r=>r.y<=cur&&isNum(r.tir)?`<span class="num ${r.tir<0?"m-neg":"m-pos"}"><span class="cu">TIR </span>${maP(r.tir)}</span>`:`<span class="num cu">${maEur(r.net)} al mes</span>`;
+  $("m-a-tra").innerHTML=P.map(r=>`<div class="m-row m-tr1"><b class="m-n">${r.y}${r.y===cur?"<small> · hoy</small>":""}</b><b class="num">${maEur(r.val)}</b>${der(r)}</div>`).join("");
+  $("m-a-ts").textContent=`Con ${maEur(sup.saving)} de ahorro al año, ${maP(sup.growth)} de crecimiento y ${maP(sup.dy)} de dividendo${sup.stop?`; sin reinvertir desde ${sup.stop}`:"; reinvirtiendo siempre"}. Hasta hoy, lo que valía tu cartera y su TIR de cada año; después, la renta neta de dividendos al mes.`; }
 $("m-pg-ana").addEventListener("click",e=>{ const b=e.target.closest(".m-sel[data-g] button"); if(!b||!DATA) return; const g=b.parentNode.dataset.g, v=b.dataset.o;
   if(g==="arep"){ MA.aRep=v; maAnaRep(); } else if(g==="adiv"){ MA.aDiv=v; maAnaDiv(); } });
 
