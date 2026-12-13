@@ -3234,6 +3234,17 @@ html.m-app.m-ios.m-ptrtop #ma>[id^="m-pg-"]:not([data-off]),html.m-app.m-ios.m-p
 /* Ficha del PC: con la ficha abierta no asoman medio cortados el logotipo, las pestañas y los iconos de la barra; el velo cubre también la barra */
 html.zf-open header.top > *{opacity:0;transition:opacity .16s}
 html.zf-open #sheet-bg{top:0}
+/* Aviso del cuadre bajo la barra (PC): una línea discreta, con el paso al cuadre */
+#cq-av{width:100%;max-width:1440px;margin:12px auto 0;padding:0;box-sizing:border-box}
+#cq-av[hidden]{display:none}
+html.m-app #cq-av{display:none}
+#cq-av{display:flex;align-items:center;gap:12px}
+#cq-av p{flex:1;margin:0;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--warn,#A8802E) 12%,var(--panel));color:var(--ink);font-size:14px;line-height:20px}
+#cq-av p span{color:var(--ink2)}
+#cq-av button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+#cq-av button:hover{background:color-mix(in srgb,var(--ink) 5%,var(--panel))}
+#cq-av .cq-x{padding:8px;line-height:0}
+#cq-av .cq-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 </style>
 
 <div id="m-sp" aria-hidden="true"><img class="sp-c" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' preserveAspectRatio='none'%3E%3Crect width='4' height='4' fill='%2318211C'/%3E%3C/svg%3E"><img class="sp-o" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' preserveAspectRatio='none'%3E%3Crect width='4' height='4' fill='%232B2B29'/%3E%3C/svg%3E"></div>
@@ -3265,7 +3276,7 @@ html.zf-open #sheet-bg{top:0}
     <div class="chart-head"><h2 class="st">Evolución</h2></div>
     <div class="r1-k"><div class="f"><div class="r1-lab">Resultado total</div><div class="r1-num" data-c="hk-ret"></div><div class="r1-sub" data-c="hk-ret-s"></div></div><div class="f"><div class="r1-lab">TIR</div><div class="r1-num" data-c="hk-tir"></div><div class="r1-sub" data-c="hk-tir-s"></div></div></div>
     <div class="chartbox evo-c evo-one"><canvas id="c-evo" role="img" aria-label="Evolución del valor de la cartera"></canvas></div>
-    <div class="legend evo-leg"><span style="--c:var(--pos-deep)"><i></i>Valor de cartera</span><span style="--c:var(--g3)"><i class="dash"></i>Aportado</span><span style="--c:var(--evo-msci)"><i class="dash2"></i>MSCI World</span><span><i class="area"></i>Resultado</span></div>
+    <div class="legend evo-leg"><span style="--c:var(--pos-deep)"><i></i>Valor con liquidez</span><span style="--c:var(--g3)"><i class="dash"></i>Aportado</span><span style="--c:var(--evo-msci)"><i class="dash2"></i>MSCI World</span><span><i class="area"></i>Resultado</span></div>
   </section>
   </div>
   </section>
@@ -3861,7 +3872,7 @@ function model(d){
   const sk=S.kpi, sw=S.wf, opt=pos.filter(p=>p.isOption);
   const optNote=opt.length?`Sin ${opt.map(p=>p.name).join(", ")}, que la hoja no incluye`:"";
   d.check=[
-    {l:"Valor de cartera",a:valueQ,b:sk.value,note:optNote},
+    {l:"Valor de cartera",a:valueQ,b:sk.value,note:[optNote,d.noPx&&d.noPx.length?`Sin precio de hoy: ${d.noPx.map(p=>p.name||p.ticker).join(", ")} (a lo que pagaste)`:""].filter(Boolean).join(" · ")},
     {l:"Liquidez",a:liq,b:sk.liquidez}, {l:"Aportaciones",a:aport,b:sk.aport},
     {l:"Retorno total",a:retQ,b:sk.ret,note:optNote}, {l:"TIR anualizada",a:tirQ,b:sk.tir,kind:"pct",note:optNote},
     {l:"Frente al MSCI World",a:isNum(tirQ)&&isNum(idxTir)?tirQ-idxTir:null,b:isNum(sk.vsIdx)?sk.vsIdx/100:null,kind:"pp"},
@@ -3948,7 +3959,7 @@ function drawEvo(){
           x.save(); x.beginPath(); x.arc(XX,Y,5,0,Math.PI*2); x.fillStyle=varCss("--pos"); x.fill(); x.lineWidth=3; x.strokeStyle=varCss("--pos-bg"); x.stroke(); x.restore(); } } } };
   o.animation=false;   // MV-03: Evolución no se mueve al redibujarse; solo se traza la primera vez de cada visita
   make("c-evo",{type:"line",data:{datasets:[
-    {label:"Valor de cartera",data:rows.map((r,i)=>({x:xs[i],y:r.v})),borderColor:varCss("--pos-deep"),borderWidth:2.2,pointRadius:last.map(r=>r?5:0),pointBackgroundColor:varCss("--pos"),pointBorderColor:varCss("--pos-bg"),pointBorderWidth:last.map(r=>r?3:0),clip:8,pointHoverRadius:4,tension:.3,
+    {label:"Valor con liquidez",data:rows.map((r,i)=>({x:xs[i],y:r.v})),borderColor:varCss("--pos-deep"),borderWidth:2.2,pointRadius:last.map(r=>r?5:0),pointBackgroundColor:varCss("--pos"),pointBorderColor:varCss("--pos-bg"),pointBorderWidth:last.map(r=>r?3:0),clip:8,pointHoverRadius:4,tension:.3,
       fill:{target:1,above:hexTok("--pos")+"2A",below:hexTok("--neg")+"2A"}},
     {label:"Aportado",data:rows.map((r,i)=>({x:xs[i],y:r.a})),borderColor:varCss("--g3"),borderDash:[5,4],borderWidth:1.5,pointRadius:0,tension:0,fill:false},
     {label:"MSCI World",data:rows.map((r,i)=>({x:xs[i],y:r.i})),borderColor:varCss("--evo-msci"),borderDash:[2,3],borderWidth:1.5,pointRadius:0,tension:.3,fill:false}]},options:o,plugins:[crosshair,evoX]});
@@ -4092,6 +4103,7 @@ function render(d){
   // cuadre
   const bad=d.check.filter(c=>c.ok===false);
   $("chk-tag").className="tag "+(bad.length?"warn":""); $("chk-tag").textContent=bad.length?`${bad.length} ${bad.length>1?"diferencias":"diferencia"}`:"✓ Todo cuadra";
+  cqAviso(bad);   // y una línea a la vista bajo la barra: antes, la única pista era un puntito en el menú
   $("s-check").hidden=true;   // HI-01: el Cuadre ya no va en la portada; se abre desde Opciones o desde «Ver el cuadre»
   $("more").classList.toggle("aviso",bad.length>0); $("more").title=bad.length?`El cuadre tiene ${bad.length} ${bad.length>1?"diferencias":"diferencia"}`:""; { const mt=$("mm-chk-t"); mt.className=$("chk-tag").className; mt.textContent=$("chk-tag").textContent; }
   $("foot").innerHTML=`<span class="f-l">Datos de tu hoja<span id="f-h"></span> · versión ${VER.replace(/^v/,"")}<span class="f-op"> · <button type="button" class="foot-b foot-m${bad.length?" aviso":""}" id="f-more" aria-haspopup="menu" aria-expanded="${$("more").getAttribute("aria-expanded")||"false"}">Opciones</button></span></span>`; footHora();   // v475 · SI-06 
@@ -4490,6 +4502,15 @@ function renderSheet(){ const el0=$("sheet"), clave=sheet?sheet.t+"|"+sheet.tab:
   if(misma&&sheet){
     if(fa&&!fa.isConnected){ const n=fid&&document.getElementById(fid); (n||el0).focus({preventScroll:true}); } } }
 // HI-01 · el Cuadre en el panel lateral: su título, su etiqueta y la misma tabla que se pinta en la portada (oculta)
+// si la hoja y la web no cuadran, una línea discreta bajo la barra con lo que no cuadra y el paso al cuadre; se puede cerrar
+// (no vuelve a salir hasta que cambien las diferencias)
+function cqAviso(bad){ let A=$("cq-av"); if(!A){ A=document.createElement("div"); A.id="cq-av"; A.hidden=true; const n=$("notice"); if(!n) return; n.after(A);
+    A.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.cq==="ver") abreCuadre(); else { try{ sessionStorage.setItem("cartera-cqav",A.dataset.k||""); }catch{} A.hidden=true; } }); }
+  const k=bad.map(c=>c.l).join("|"); A.dataset.k=k; let cerrado=""; try{ cerrado=sessionStorage.getItem("cartera-cqav")||""; }catch{}
+  if(!bad.length||cerrado===k){ A.hidden=true; A.innerHTML=""; return; }
+  const n=bad.length, qu=bad.slice(0,3).map(c=>c.l.charAt(0).toLowerCase()+c.l.slice(1)), lista=n>3?qu.join(", ")+` y ${n-3} más`:qu.length>1?qu.slice(0,-1).join(", ")+" y "+qu[qu.length-1]:qu[0];
+  A.innerHTML=`<p><b>Tu hoja y la web no cuadran en ${n} ${n===1?"cosa":"cosas"}</b><span>: ${esc(lista)}.</span></p><button type="button" data-cq="ver">Ver el cuadre</button><button type="button" class="cq-x" data-cq="x" aria-label="Cerrar el aviso"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>`;
+  A.hidden=false; }
 const abreCuadre=()=>{ if(!DATA) return; $("more-m").hidden=true; $("more").setAttribute("aria-expanded","false"); openSheet("cq","__cq",[]); };
 function renderSheet0(){ sheet=null; $("sheet").hidden=true; document.documentElement.classList.remove("sh-open"); markRows(); }   // v627: la ficha del PC (zf-7) pinta todas las fichas
 // lista de la que vienes (para ‹ ›): las filas tal como se ven en esa tabla o lista
@@ -4829,7 +4850,7 @@ function gxMov(){ const s=gxSec("v-movimientos"), hoy=new Date(), divs=DATA.dv.f
   const ops=[{k:"todo",t:"Movimientos",n:nf(0).format(nMov),on:modo==="todo"},{k:"transacciones",t:"Transacciones",n:nf(0).format(nC+nV),on:modo==="tx"},{k:"dividendos",t:"Dividendos",n:nf(0).format(divs.length),on:modo==="dv"},{k:"aportaciones",t:"Aportaciones",n:nf(0).format(DATA.ap.length),on:modo==="ap"},{k:"ajustes",t:"Ajustes",n:nf(0).format(DATA.aj.length),on:modo==="aj"}];
   // v489: detrás de la palabra que despliega el menú nunca va un signo (ni coma, ni dos puntos, ni punto)
   const kw=w=>gxKw("mov",w,ops); let t="", t2="", notas=[];
-  if(modo==="todo"){ t=`${nf(0).format(nMov)} ${kw("movimientos")} en ${nf(1).format(anos)} años.`; t2=`Has aportado ${gxE(apTot)} y hoy la cartera vale ${gxE(DATA.kpi.value)}.`;
+  if(modo==="todo"){ t=`${nf(0).format(nMov)} ${kw("movimientos")} en ${nf(1).format(anos)} años.`; t2=`Has aportado ${gxE(apTot)} y hoy tienes ${gxE((DATA.kpi.value||0)+(DATA.kpi.liquidez||0))} con la liquidez.`;   // lo aportado, frente a todo lo que tienes (acciones y liquidez), para que la resta dé el resultado de Resumen
     notas.push({i:0,t:"Primer movimiento",s:lbl(0)}); let acc=0; const h2=new Set(); DATA.ap.filter(r=>r.d instanceof Date).slice().sort((a,b)=>a.d-b.d).forEach(r=>{ const a0=acc; acc+=r.amt||0; [25e3,5e4,75e3,1e5,15e4,2e5].forEach(m=>{ if(a0<m&&acc>=m&&!h2.has(m)){ h2.add(m); notas.push({i:mi(r.d),t:`${nf(0).format(m/1000)} mil aportados`,s:lbl(mi(r.d)),hito:1}); } }); }); }
   if(modo==="tx"){ const pnl=sum([...ventas.values()],o=>o.pnl);
     t=`${nf(0).format(nC+nV)} ${kw("transacciones")} en ${nf(1).format(anos)} años, ${nf(0).format(nC)} compras y ${nf(0).format(nV)} ventas.`; t2=`Las ventas dejaron un resultado de ${pnl>=0?"+":""}${gxE(pnl)}.`;
