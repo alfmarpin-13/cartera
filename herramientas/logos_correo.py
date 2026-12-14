@@ -26,8 +26,12 @@ BRILLO_GRIS = 0.8        # grayscale(1) brightness(.8)
 
 def lee_web():
     t = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
-    ancho = json.loads(re.search(r'LOGO_ANCHO=(\{[^}]*\})', t).group(1))           # ticker → logos/xxx-ancho.webp
-    gris = set(json.loads('[' + re.search(r'LOGO_GRIS=new Set\(\[([^\]]*)\]\)', t).group(1) + ']'))
+    m_ancho = re.search(r'LOGO_ANCHO=(\{[^}]*\})', t)                                # ticker → logos/xxx-ancho.webp
+    if not m_ancho: sys.exit('No encuentro LOGO_ANCHO={…} en index.html')
+    ancho = json.loads(m_ancho.group(1))
+    m_gris = re.search(r'LOGO_GRIS=new Set\(\[([^\]]*)\]\)', t)
+    if not m_gris: sys.exit('No encuentro LOGO_GRIS=new Set([…]) en index.html')
+    gris = set(json.loads('[' + m_gris.group(1) + ']'))
     archivos_gris = {os.path.basename(f) for tk, f in ancho.items() if tk in gris}
     capas = []
     for pat in (r'\.zf-logo\{[^}]*?url\(data:image/png;base64,([A-Za-z0-9+/=]+)\) 3x',      # la palabra «Cartera»
