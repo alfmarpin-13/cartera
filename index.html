@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iePbAMIoQzEGVq6vr43L1lr1O6rzFn5yZsMCl/3qrws=' 'sha256-xJeaHUFHit30QR0RQ44KHSvCdfyVCTJM18QaqzAcA2I=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iePbAMIoQzEGVq6vr43L1lr1O6rzFn5yZsMCl/3qrws=' 'sha256-1O3zLrdgrv/mTECOZ3CxQO58VqsCgQtZSqqapnMBatM=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v858">
+<link rel="manifest" href="manifest.webmanifest?v859">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v858">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v858">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v858">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v858">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v858">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v859">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v859">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v859">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v859">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v859">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(window.top!==window.self) document.documentElement.style.display="none";   /* dentro de un marco de otra web, no se enseña */
   /* el tema queda SIEMPRE escrito en data-theme («dark» o «light»): el que eligió la persona o, si no eligió, el del sistema (y lo sigue si cambia).
@@ -2627,6 +2627,20 @@ html.m-app #kx .kx-in kbd,html.m-app #kx .kx-f{display:none}
 /* el bloque negro, de 71 px exactos en las siete pantallas, y la tercera fila (subtítulo y segunda línea de la derecha) a la altura de «Liquidez» y «Total» de Resumen (y 98–114) */
 #ma :is(#m-pg-res,#m-pg-ana,#m-pg-mov,#m-pg-cal,#m-pg-uni,#m-pg-calc,#m-pg-cq) .m-dark{height:71px;min-height:0;box-sizing:border-box;overflow:hidden}
 #ma :is(#m-pg-res,#m-pg-ana,#m-pg-mov,#m-pg-cal,#m-pg-uni,#m-pg-calc,#m-pg-cq) .m-blk{height:63px;min-height:0}
+/* Resumen, con la evolución en la zona negra: crece lo que mide la gráfica */
+#ma #m-pg-res .m-dark:has(#m-evo){height:auto;padding-bottom:12px}
+#m-evo{margin:10px 0 0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#m-evo svg{display:block;overflow:visible}
+#m-evo .mevo-x{display:flex;justify-content:space-between;font-size:12px;line-height:16px;color:var(--m-tfg2);margin-top:4px}
+#m-evo.on .mevo-x{visibility:hidden}
+#ma .m-tp.mevo-no{display:none}
+.priv #m-evo svg{filter:blur(6px)}
+#ma #m-pg-res .m-dark.mevo-on .m-hero *{font-feature-settings:"cv11","tnum"}   /* mientras se arrastra, las cifras de ancho fijo: no bailan */
+/* tipografía: los párrafos sin una palabra suelta en la última línea, los títulos que se parten, en líneas parejas,
+   y las cifras de Resumen que cambian (al contar o al deslizar por Evolución), de ancho fijo */
+p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+#v-resumen .r1-k :is(.r1-num,.r1-sub){font-variant-numeric:tabular-nums}
 #ma :is(#m-pg-ana,#m-pg-mov,#m-pg-cal,#m-pg-uni,#m-pg-calc,#m-pg-cq) :is(.m-st2,.m-pila>:nth-child(3),.m-pila>:nth-child(4)){position:relative;top:1px}
 
 /* CALENDARIO DEL IPHONE CON LOGOS EN LA REJILLA (como el PC): cada día mide 50 × 60 px para el número (26 px)
@@ -2846,6 +2860,47 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 .gx-d.pas > *{opacity:.65}
 /* el número del día pasado, menos atenuado que el resto para que se lea bien (contraste ≥ 4,5:1 entre semana) */
 .gx-d.pas > .n{opacity:.9}
+/* Calculadora: aviso de la regla de los dos meses, debajo de la venta */
+.zcp .zc-av{grid-column:1/-1;margin:12px 0 0;padding:10px 12px;border-radius:var(--r-8);background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink);font-size:12px;line-height:17px;white-space:normal}
+.zcp .zc-av b{font-weight:600}
+#ma .m-kav{margin:0;padding:10px 14px 12px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--m-ink);font-size:12px;line-height:17px;border-top:1px solid var(--m-line)}
+#ma .m-kav b{font-weight:600}
+/* Análisis (móvil) · mes a mes y caída desde máximos */
+#ma .m-r2.m-r3{grid-template-columns:minmax(0,1fr) auto}
+#ma .m-r2 b.m-pos{color:var(--m-pos)}
+#ma .m-hm{display:grid;grid-template-columns:34px repeat(12,minmax(0,1fr)) 50px;gap:3px;align-items:center;padding:12px 14px 4px;border-top:1px solid var(--m-line)}
+#ma .m-hm i{font-style:normal;font-size:10px;line-height:14px;text-align:center;color:var(--m-ink3)}
+#ma .m-hm i.an,#ma .m-hm em{text-align:right}
+#ma .m-hm b{font-size:11px;font-weight:600;color:var(--m-ink2);font-feature-settings:"tnum"}
+#ma .m-hm em{font-style:normal;font-size:11px;font-weight:600;font-feature-settings:"tnum";white-space:nowrap}
+#ma .m-hm button{height:20px;border:0;padding:0;border-radius:var(--r-3);cursor:pointer}
+#ma .m-hm button.on{box-shadow:0 0 0 2px var(--m-ink)}
+#ma .m-hm-t{padding:8px 14px 12px;font-size:12px;line-height:16px;color:var(--m-ink3)}
+#ma .m-hm-t b{color:var(--m-ink);font-weight:600}
+#ma .m-hm-mas{display:block;width:calc(100% - 28px);margin:0 14px 12px;height:34px;border:1px solid var(--m-line);border-radius:var(--r-999);background:none;color:var(--m-ink);font:inherit;font-size:13px;font-weight:600}
+#ma .m-cai{padding:12px 14px 10px}
+#ma .m-cai p{margin:0 0 12px;font-size:13px;line-height:18px;color:var(--m-ink)}
+#ma .m-cai svg{display:block;width:100%;height:auto;overflow:visible}
+/* Análisis (PC) · mes a mes: la rentabilidad de tus acciones y, debajo, el mapa de meses (5 años y un botón para ver todos) */
+#gxmes .gxtw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin:0 0 40px}
+#gxmes .gxtw small{display:block;font-size:13px;line-height:16px;color:var(--ink3);margin-bottom:6px}
+#gxmes .gxtw b{display:block;font-size:34px;line-height:40px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+#gxmes .gxtw b.pos{color:var(--pos)}
+#gxmes .gxtw p{grid-column:1/-1;margin:14px 0 0;font-size:15px;line-height:20px;color:var(--ink2)}
+#gxmes .gxhm{display:grid;grid-template-columns:52px repeat(12,minmax(0,1fr)) 84px;gap:4px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+#gxmes .gxhm i{font-style:normal;text-align:center;color:var(--ink3);font-size:12px;line-height:16px;padding-bottom:4px}
+#gxmes .gxhm i.an,#gxmes .gxhm em{text-align:right}
+#gxmes .gxhm b{font-weight:600;color:var(--ink2)}
+#gxmes .gxhm span{height:32px;line-height:32px;text-align:center;border-radius:var(--r-5);color:var(--ink)}
+#gxmes .gxhm span.lp1{background:var(--lp1);color:var(--lp1t)}#gxmes .gxhm span.lp2{background:var(--lp2);color:var(--lp2t)}#gxmes .gxhm span.lp3{background:var(--lp3);color:var(--lp3t)}#gxmes .gxhm span.lp4{background:var(--lp4);color:var(--lp4t)}#gxmes .gxhm span.lp5{background:var(--lp5);color:var(--lp5t)}#gxmes .gxhm span.ln1{background:var(--ln1);color:var(--ln1t)}#gxmes .gxhm span.ln2{background:var(--ln2);color:var(--ln2t)}#gxmes .gxhm span.ln3{background:var(--ln3);color:var(--ln3t)}#gxmes .gxhm span.ln4{background:var(--ln4);color:var(--ln4t)}#gxmes .gxhm span.ln5{background:var(--ln5);color:var(--ln5t)}
+#gxmes .gxhm span.lv0{background:var(--lv0);color:var(--ink2)}
+#gxmes .gxhm span.vac{background:none}
+#gxmes .gxhm em{font-style:normal;font-weight:600}
+#gxmes .gxhm em.pos{color:var(--pos)} #gxmes .gxhm em.neg{color:var(--neg)}
+#gxmes .gxhm-mas{display:block;margin:20px auto 0;border:1px solid var(--line);background:none;color:var(--ink);border-radius:var(--r-999);padding:8px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#gxmes .gxhm-mas:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+/* Análisis (PC) · caída desde máximos: franja blanca de lado a lado, como la Anatomía del retorno */
+@media (min-width:761px){#v-analisis > #gxcaida{background:var(--gx-bg);border-radius:0;padding:72px 0 80px;margin:32px 0 48px;box-shadow:0 0 0 100vmax var(--gx-bg);clip-path:inset(0 -100vmax)}}
 </style>
 
 <div id="m-sp" aria-hidden="true"><img class="sp-c" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' preserveAspectRatio='none'%3E%3Crect width='4' height='4' fill='%2318211C'/%3E%3C/svg%3E"><img class="sp-o" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' preserveAspectRatio='none'%3E%3Crect width='4' height='4' fill='%232B2B29'/%3E%3C/svg%3E"></div>
@@ -3009,6 +3064,10 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
  <div class="m-list" id="m-a-div"></div>
  <div class="m-sec m2"><h2>Resultado</h2><span class="m-der num" id="m-a-rt"></span></div>
  <div class="m-list" id="m-a-ret"></div>
+ <div class="m-sec m2"><h2>Mes a mes</h2></div>
+ <div class="m-list" id="m-a-mes"></div>
+ <div class="m-sec m2"><h2>Caída desde máximos</h2></div>
+ <div class="m-list" id="m-a-cai"></div>
  <div class="m-sec m2"><h2>Trayectoria</h2><span class="m-der num" id="m-a-tt"></span></div>
  <div class="m-list" id="m-a-tra"></div>
  <div class="m-sub" id="m-a-ts"></div>
@@ -4685,8 +4744,51 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		if (!(L.d instanceof Date) || day(L.d).getFullYear() !== now.getFullYear() || day(L.d).getMonth() !== now.getMonth() || !isNum(k.value)) return e;
 		return [...e.slice(0, -1), { ...L, v: k.value + (k.liquidez || 0), a: isNum(k.aport) ? k.aport : L.a }];
 	}
+	// Evolución (PC): deslizar por la gráfica. Con el ratón encima de un mes, «Resultado» y «TIR» pasan a contar ese mes; al salir, vuelven
+	let evoScrub = -1;
+	function evoDesliza(i, rows) {
+		const r = rows[i];
+		if (i === rows.length - 1 || !r || !isNum(r.v) || !isNum(r.a)) i = -1;
+		if (i === evoScrub) return;
+		evoScrub = i;
+		const rt = R1("hk-ret"),
+			ti = R1("hk-tir");
+		if (!rt || !ti) return;
+		if (i < 0) return evoPeriodo();
+		const t = day(r.d),
+			v = Math.round(r.v),
+			a = Math.round(r.a),
+			res = v - a,
+			dif = isNum(r.i) ? v - Math.round(r.i) : null;
+		rt.previousElementSibling.textContent = `Resultado en ${t.getDate() === 1 ? MESES[t.getMonth()] + " de " + t.getFullYear() : fechaCorta(t)}`;
+		r1Signo(rt, res);
+		rt.textContent = seur(res);
+		R1("hk-ret-s").innerHTML = a > 0 ? `<span>${pct(res / a, 1, true)}</span> sobre ${eur(a)} aportados` : "";
+		ti.previousElementSibling.textContent = "Valor de cartera";
+		r1Signo(ti, 0);
+		ti.classList.remove("mute");
+		ti.textContent = eur(v);
+		R1("hk-tir-s").innerHTML = isNum(dif) && Math.abs(dif) >= 1 ? `<b>${eur(Math.abs(dif))}</b> ${dif > 0 ? "por encima" : "por debajo"} del MSCI World` : isNum(dif) ? "Igual que el MSCI World" : "";
+	}
+	// lo que viene después del mes elegido, apagado con el color del panel
+	const evoVelo = {
+		id: "evoVelo",
+		afterDatasetsDraw(c) {
+			if (evoScrub < 0) return;
+			const p = c.getDatasetMeta(0).data[evoScrub],
+				a = c.chartArea;
+			if (!p) return;
+			const g = c.ctx;
+			g.save();
+			g.globalAlpha = 0.65;
+			g.fillStyle = getComputedStyle(c.canvas.closest(".panel") || c.canvas).backgroundColor;
+			g.fillRect(p.x + 1, a.top - 8, a.right + 10 - p.x, a.bottom - a.top + 8);
+			g.restore();
+		}
+	};
 	function drawEvo() {
 		if (!DATA || !DATA.evo.length) return;
+		evoScrub = -1;
 		const all = evoRows();
 		let rows = all;
 		if (evoN) {
@@ -4856,6 +4958,9 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				}
 			}
 		};
+		// sin cartel: al pasar el ratón, las cifras de arriba cuentan cómo estabas ese mes y lo que viene después se apaga
+		o.plugins.tooltip.enabled = false;
+		o.onHover = (e, els) => evoDesliza(e.type === "mouseout" || !els.length ? -1 : els[0].index, rows);
 		o.animation = false; // Evolución no se mueve al redibujarse; solo se traza la primera vez de cada visita
 		make("c-evo", {
 			type: "line",
@@ -4898,9 +5003,17 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				]
 			},
 			options: o,
-			plugins: [crosshair, evoX]
+			plugins: [crosshair, evoX, evoVelo]
 		});
 		const ch = charts["c-evo"];
+		if (ch && !ch.canvas.dataset.sale) {
+			ch.canvas.dataset.sale = 1;
+			ch.canvas.addEventListener("mouseleave", () => {
+				evoDesliza(-1, []);
+				const c = charts["c-evo"];
+				if (c) c.draw();
+			});
+		}
 		if (ch && !evoTrazada) {
 			if (matchMedia("(prefers-reduced-motion: reduce)").matches) evoTrazada = true;
 			else {
@@ -4990,7 +5103,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		});
 		return out;
 	}
-	const VER = "v858"; // la versión publicada, en el pie
+	const VER = "v859"; // la versión publicada, en el pie
 	// supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 	let traySup = null,
 		traySup0 = null,
@@ -9357,8 +9470,146 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 			ya = -1;
 		};
 	}
+	// rentabilidad de cada mes sin contar lo que aportaste: la aportación del mes cuenta la mitad (método de Dietz).
+	// Con ella salen la rentabilidad de tus acciones (TWR), el mapa de meses y la caída desde máximos
+	function rentMes() {
+		const E = (DATA && DATA.evo) || [];
+		if (rentMes.de === E) return rentMes.r;
+		const M = [];
+		for (let k = 1; k < E.length; k++) {
+			const a = E[k - 1],
+				b = E[k],
+				d = day(a.d);
+			if (!d || !isNum(a.v) || !isNum(b.v) || !(a.v > 0)) continue;
+			const C = isNum(a.a) && isNum(b.a) ? b.a - a.a : 0,
+				base = a.v + C / 2;
+			if (!(base > 0)) continue;
+			const bi = isNum(a.i) && isNum(b.i) && a.i > 0 ? a.i + C / 2 : 0;
+			M.push({ y: d.getFullYear(), m: d.getMonth(), r: (b.v - a.v - C) / base, ri: bi > 0 ? (b.i - a.i - C) / bi : null });
+		}
+		const anual = rs => (rs.length ? Math.pow(rs.reduce((p, r) => p * (1 + r), 1), 12 / rs.length) - 1 : null);
+		let I = 1,
+			pico = 1,
+			kp = -1,
+			peor = { dd: 0 };
+		const caida = M.map((x, k) => {
+			I *= 1 + x.r;
+			if (I >= pico) {
+				pico = I;
+				kp = k;
+			}
+			const dd = I / pico - 1;
+			if (dd < peor.dd) peor = { dd, k, kp };
+			return dd;
+		});
+		if (peor.k != null) {
+			/* lo que tardó en volver al máximo de antes, contado desde lo más bajo */
+			const v = caida.findIndex((dd, k) => k > peor.k && dd >= -1e-9);
+			peor.meses = v < 0 ? null : v - peor.k;
+		}
+		const r = {
+			M,
+			twr: anual(M.map(x => x.r)),
+			twrI: M.length && M.every(x => isNum(x.ri)) ? anual(M.map(x => x.ri)) : null,
+			caida,
+			peor,
+			kPico: kp
+		};
+		rentMes.de = E;
+		rentMes.r = r;
+		return r;
+	}
+	const mesNom = x => `${MESES[x.m]} de ${x.y}`;
+	// casillas del mapa de meses: salvia o rojo en 5 escalones (1 / 2,5 / 5 / 8 % al mes), como los mosaicos
+	const nivelMes = r => {
+		if (!isNum(r) || Math.abs(r) < QUIETO) return "lv0";
+		return (r > 0 ? "lp" : "ln") + Math.min(5, 1 + [0.01, 0.025, 0.05, 0.08].filter(t => Math.abs(r) >= t).length);
+	};
+	const pMes = (r, d = 1) => (Math.abs(r) < QUIETO ? "0,0" : (r > 0 ? "+" : "−") + nf(d).format(Math.abs(r * 100)));
+	// Análisis (PC): mes a mes, con la rentabilidad de tus acciones arriba; se ven los 5 últimos años y el resto con un botón
+	let gxMesTodos = false;
+	function gxMes() {
+		const R = rentMes(),
+			k = (DATA && DATA.kpi) || {};
+		if (R.M.length < 2) {
+			const s = $("gxmes");
+			if (s) s.remove();
+			return;
+		}
+		const s = gxDetSec("gxmes", "s-tray"),
+			Y = [...new Set(R.M.map(x => x.y))].sort((a, b) => a - b),
+			mej = R.M.reduce((a, x) => (x.r > a.r ? x : a), R.M[0]),
+			ver = gxMesTodos ? Y : Y.slice(-5),
+			tirI = isNum(k.tir) && isNum(k.vsIdx) ? k.tir - k.vsIdx : null;
+		const fila = y => {
+			const ms = R.M.filter(x => x.y === y),
+				tot = ms.reduce((p, x) => p * (1 + x.r), 1) - 1;
+			let c = "";
+			for (let m = 0; m < 12; m++) {
+				const x = ms.find(x => x.m === m);
+				c += x
+					? `<span class="${nivelMes(x.r)}" title="${MESES[m][0].toUpperCase() + MESES[m].slice(1)} de ${y}: ${pMes(x.r)} %${isNum(x.ri) ? `; el MSCI World, ${pMes(x.ri)} %` : ""}">${pMes(x.r)}</span>`
+					: `<span class="vac"></span>`;
+			}
+			return `<b>${y}</b>${c}<em class="${tot < 0 ? "neg" : "pos"}">${pMes(tot)} %</em>`;
+		};
+		const fig = (l, v, cl = "") => `<div><small>${l}</small><b class="${cl}">${isNum(v) ? gxP(v, 1) : "—"}</b></div>`;
+		const porque =
+			isNum(k.tir) && isNum(R.twr) && Math.abs(k.tir - R.twr) >= 0.002
+				? k.tir < R.twr
+					? "Tú ganas algo menos porque aportaste más en meses caros."
+					: "Tú ganas algo más porque aportaste más en meses baratos."
+				: "";
+		s.innerHTML = `<h2 class="gxan-t"><span>Tu mejor mes fue ${mesNom(mej)}: ${pMes(mej.r)} %.</span><span>Cada casilla es lo que ganó o perdió la cartera ese mes, sin contar lo que aportaste.</span></h2>
+<div class="gxtw">${fig("Lo que has ganado tú · TIR", k.tir)}${fig("Lo que han hecho tus acciones", R.twr, "pos")}${fig("MSCI World", R.twrI)}${porque ? `<p>${porque}</p>` : ""}</div>
+<div class="gxhm" role="table" aria-label="Rentabilidad de cada mes"><i></i>${MESES3.map(m => `<i>${m}</i>`).join("")}<i class="an">Año</i>${ver.map(fila).join("")}</div>${
+			Y.length > 5 ? `<button type="button" class="gxhm-mas" aria-expanded="${gxMesTodos}">${gxMesTodos ? "Ver solo los 5 últimos años ▴" : `Ver los ${Y.length} años ▾`}</button>` : ""
+		}`;
+		const b = s.querySelector(".gxhm-mas");
+		if (b)
+			b.onclick = () => {
+				gxMesTodos = !gxMesTodos;
+				gxMes();
+			};
+	}
+	// Análisis (PC): caída desde máximos, un «submarino» en rojo bajo el cero
+	function gxCaida() {
+		const R = rentMes(),
+			P = R.peor;
+		if (R.M.length < 2 || !(P.dd < -QUIETO)) {
+			const s = $("gxcaida");
+			if (s) s.remove();
+			return;
+		}
+		const s = gxDetSec("gxcaida", "s-tray"),
+			hoy = R.caida[R.caida.length - 1],
+			ult = R.M[R.M.length - 1],
+			tarda = P.meses == null ? "y aún no ha vuelto a su máximo" : `y tardó ${P.meses === 1 ? "un mes" : `${P.meses} meses`} en volver a su máximo`;
+		const ahora = hoy > -QUIETO ? `Al cierre de ${MESES[ult.m]} estabas en máximos.` : `Al cierre de ${MESES[ult.m]} estabas un ${nf(1).format(-hoy * 100)} % por debajo del máximo de ${mesNom(R.M[R.kPico])}.`;
+		s.innerHTML = `<h2 class="gxan-t"><span>Tu peor caída fue del ${nf(1).format(-P.dd * 100)} %, en ${mesNom(R.M[P.k])}, ${tarda}.</span><span>${ahora}</span></h2><div class="gxan-c" id="gxcaida-c"></div>`;
+		const W = s.querySelector("#gxcaida-c").clientWidth,
+			H = 160,
+			n = R.caida.length,
+			fondo = Math.min(P.dd, -0.05) * 1.08,
+			X = i => (n > 1 ? (i / (n - 1)) * W : 0),
+			Yv = dd => (dd / fondo) * H;
+		const lin = R.caida.map((dd, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Yv(dd).toFixed(1)}`).join("");
+		let g = `<path d="${lin}L${W},0L0,0Z" fill="color-mix(in srgb,var(--neg) 20%,transparent)"/><path d="${lin}" fill="none" stroke="var(--neg)" stroke-width="1.5" stroke-linejoin="round"/><line x1="0" x2="${W}" y1="0" y2="0" stroke="var(--ink3)" stroke-opacity=".5"/>`;
+		/* los años, debajo, en su enero */
+		R.M.forEach((x, i) => {
+			if (x.m === 0 || i === 0) g += `<text x="${X(i).toFixed(1)}" y="${H + 24}" text-anchor="${i === 0 ? "start" : "middle"}" font-size="12" fill="var(--ink3)">${x.y}</text>`;
+		});
+		{
+			const x = X(P.k),
+				dcha = x < W - 90;
+			g += `<circle cx="${x.toFixed(1)}" cy="${Yv(P.dd).toFixed(1)}" r="3.5" fill="var(--neg)"/><text x="${(x + (dcha ? 8 : -8)).toFixed(1)}" y="${(Yv(P.dd) + 4).toFixed(1)}" text-anchor="${dcha ? "start" : "end"}" font-size="13" font-weight="600" fill="var(--ink)">−${nf(1).format(-P.dd * 100)} %</text>`;
+		}
+		g += `<text x="${W}" y="-8" text-anchor="end" font-size="12" fill="var(--ink3)">máximo</text>`;
+		s.querySelector("#gxcaida-c").innerHTML =
+			`<svg width="${W}" height="${H + 52}" role="img" aria-label="Caída desde máximos de la cartera, mes a mes"><g transform="translate(0,20)">${g}</g></svg>`;
+	}
 	function gxAnaDet() {
-		[gxDivs, gxRet, gxTray].forEach(f => {
+		[gxDivs, gxRet, gxMes, gxCaida, gxTray].forEach(f => {
 			try {
 				f();
 			} catch (e) {
@@ -11837,7 +12088,49 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 			x.w0 = tot ? x.val / tot : null;
 			x.w1 = x.cost || x.inc ? (after > 0 ? Math.max(x.val + same, 0) / after : null) : null;
 		});
+		/* regla de los dos meses: si vendes con pérdidas algo que también compraste en los dos meses de antes (o que vuelves a comprar en
+		   esta misma lista), Hacienda no deja restar esa pérdida hasta que vendas también esas acciones */
+		const hoy = new Date();
+		rows.forEach(x => {
+			if (!x.r || !x.o.sell || !(x.sh > 0)) return;
+			const p = DATA.pos.find(y => y.ticker === x.o.t && !y.isOption),
+				ls = (p ? p.buys || [] : []).filter(b => !b.sold && b.n > 0 && b.d instanceof Date).sort((a, b) => a.d - b.d);
+			let v = x.sh,
+				coste = 0;
+			const quedan = []; /* lo que sigue en cartera después de vender, lote a lote (se vende primero lo más antiguo) */
+			for (const l of ls) {
+				const q = Math.min(l.n, Math.max(v, 0));
+				coste += q * (l.pr || 0);
+				v -= q;
+				if (l.n - q > 0) quedan.push(l);
+			}
+			const rate = (DATA.fx || {})[x.r.cur] || 0,
+				res = (x.r.price * x.sh - coste) * rate - (x.fee || 0);
+			if (!(res < -0.5) || v > 0) return;
+			const lim = new Date(hoy);
+			lim.setMonth(lim.getMonth() - 2);
+			const ult = quedan.filter(b => b.d >= lim).pop(),
+				recompra = rows.some(y => y.r && !y.o.sell && y.o.t === x.o.t && y.sh > 0);
+			if (!ult && !recompra) return;
+			let desde = null;
+			if (ult) {
+				desde = new Date(ult.d);
+				desde.setMonth(desde.getMonth() + 2);
+				desde.setDate(desde.getDate() + 1);
+			}
+			x.regla = { perd: -res, ult: ult ? ult.d : null, desde, recompra };
+		});
 		return { rows, liq, buys, sells, fees, left };
+	}
+	// el aviso de la regla de los dos meses, en una frase (sin el importe si están ocultos)
+	const diaMes = d => `${d.getDate()} de ${MESES[d.getMonth()]}`;
+	function reglaDosMeses(x, pv) {
+		const g = x.regla;
+		if (!g) return "";
+		const cuanto = pv ? "con pérdidas" : `con pérdidas (−${nf(0).format(g.perd)} €)`;
+		return g.ult
+			? `<b>Ojo con la regla de los dos meses.</b> Venderías ${cuanto} y compraste el ${diaMes(g.ult)}: Hacienda no te dejará restar esa pérdida hasta que vendas también esas acciones. Si esperas al ${diaMes(g.desde)}, sí podrás.`
+			: `<b>Ojo con la regla de los dos meses.</b> Venderías ${cuanto} y en esta lista vuelves a comprar: si recompras en los dos meses siguientes, Hacienda no te dejará restar esa pérdida todavía.`;
 	}
 	// los importes, con punto de miles mientras no se escriben; al entrar en la casilla, la cifra tal cual (con coma decimal)
 	const zcFmt = v => (isNum(v) ? nf(v % 1 ? 2 : 0).format(v) : ""),
@@ -11948,6 +12241,16 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 						: x.w0 > QUIETO
 							? dos(`<span class="zc-g">${wp(x.w0)}</span>`, "")
 							: "";
+			{
+				let av = R.querySelector(".zc-av");
+				const t = reglaDosMeses(x, pv);
+				if (t && !av) {
+					av = document.createElement("p");
+					av.className = "zc-av";
+					R.appendChild(av);
+				}
+				if (av) t ? (av.innerHTML = t) : av.remove();
+			}
 			const one = plan.rows.length === 1;
 			R.querySelector(".zc-x").hidden = one && !(o.t || isNum(o.amt) || isNum(o.n));
 		});
@@ -12266,11 +12569,17 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				return { p, v: p.value, ch: hoy ? p.today : null, sin: !hoy };
 			}); // las que aún no cotizan, como antes (casilla neutra, sin cifra)
 		if (!all.length) return;
-		const nivel = v => {
-			if (!isNum(v) || Math.abs(v) < QUIETO) return "lv0";
-			const m = Math.abs(v) * 100,
-				n = 1 + [0.5, 1, 2.5, 5].filter(t => m >= t).length;
-			return (v > 0 ? "lp" : "ln") + Math.min(5, n);
+		// el color, continuo: entre dos escalones (0, 0,5, 1, 2,5 y 5 %) se mezcla en proporción; los extremos, los de siempre. La clase, la del escalón más cercano (su texto y su logo)
+		const ESC = [0, 0.5, 1, 2.5, 5];
+		const tono = v => {
+			if (!isNum(v) || Math.abs(v) < QUIETO) return { c: "lv0", s: "" };
+			const m = Math.min(Math.abs(v) * 100, 5),
+				g = v > 0 ? "lp" : "ln";
+			let i = ESC.findIndex((x, k) => k < 4 && m >= x && m <= ESC[k + 1]);
+			if (i < 0) i = 3;
+			const f = (m - ESC[i]) / (ESC[i + 1] - ESC[i]),
+				c0 = i ? `var(--${g}${i})` : "var(--lv0)";
+			return { c: g + (f > 0.5 ? i + 1 : Math.max(i, 1)), s: `;background:color-mix(in srgb,var(--${g}${i + 1}) ${Math.round(f * 100)}%,${c0})` };
 		};
 		const P1 = v =>
 			isNum(v)
@@ -12327,8 +12636,9 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 					h = z.h - G,
 					pq = h < 100,
 					c = P1(z.ch);
-				const st = `left:${(z.x + G / 2).toFixed(1)}px;top:${(z.y + G / 2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px${pq ? ";gap:4px" : ""}`,
-					clase = `gx-t2 ${nivel(z.ch)}`;
+				const tn = tono(z.ch),
+					st = `left:${(z.x + G / 2).toFixed(1)}px;top:${(z.y + G / 2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px${pq ? ";gap:4px" : ""}${tn.s}`,
+					clase = `gx-t2 ${tn.c}`;
 				if (z.otras) {
 					const nom = z.otras.map(o => o.p.name).join(", ");
 					return `<button type="button" class="${clase} zr-ot" style="${st}" title="${esc(nom)} · ${(((z.a0 ?? z.v) / tot) * 100).toFixed(1).replace(".", ",")} % de la cartera" aria-label="Otras ${z.otras.length}: ${esc(nom)}"><span>Otras ${z.otras.length}</span>${c ? `<b>${c}</b>` : ""}</button>`;
@@ -13907,6 +14217,103 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		$("m-l3").innerHTML = op.slice().sort(maAZ).map(maFila).join("");
 		maLogos();
 	}
+	// Resumen (móvil): la evolución, pequeña y sin ejes, en la zona negra. Al arrastrar el dedo, las cifras de arriba cuentan cómo estabas ese mes; al soltar, vuelven a hoy
+	const MEVO_H = 76;
+	function maEvo() {
+		const D = document.querySelector("#m-pg-res .m-dark"),
+			E = DATA && DATA.evo && DATA.evo.length > 1 ? evoRows().filter(r => isNum(r.v) && isNum(r.a)) : [];
+		let w = $("m-evo");
+		if (E.length < 2 || !D) {
+			if (w) w.remove();
+			return;
+		}
+		if (!w) {
+			w = document.createElement("div");
+			w.id = "m-evo";
+			D.appendChild(w);
+		}
+		const W = Math.max(100, ($("ma") || D).clientWidth - 32),
+			H = MEVO_H,
+			pd = 4,
+			max = Math.max(...E.map(r => Math.max(r.v, r.a))) || 1,
+			X = i => (i / (E.length - 1)) * W,
+			Y = v => pd + (H - 2 * pd) * (1 - Math.max(0, v) / max),
+			linea = k => E.map((r, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[k]).toFixed(1)).join(" "),
+			ul = E[E.length - 1];
+		w.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del valor de la cartera; arrastra el dedo para ver cada mes">
+<defs><linearGradient id="mevo-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m-gid)" stop-opacity=".32"/><stop offset="1" stop-color="var(--m-gid)" stop-opacity="0"/></linearGradient><clipPath id="mevo-c"><rect id="mevo-cr" x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>
+<path d="${linea("v")} L${W} ${H} L0 ${H}Z" fill="url(#mevo-g)"/>
+<path d="${linea("a")}" fill="none" stroke="var(--m-tfg2)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/>
+<path d="${linea("v")}" fill="none" stroke="var(--m-tfg2)" stroke-width="1.8" opacity=".5"/>
+<path d="${linea("v")}" fill="none" stroke="var(--m-gid)" stroke-width="1.8" clip-path="url(#mevo-c)"/>
+<line id="mevo-l" x1="0" x2="0" y1="0" y2="${H}" stroke="var(--m-tfg2)" stroke-width="1" opacity="0"/>
+<circle id="mevo-p" r="4" cx="${W}" cy="${Y(ul.v).toFixed(1)}" fill="var(--m-gid)" stroke="var(--m-top)" stroke-width="2"/></svg>
+<div class="mevo-x"><span>${day(E[0].d).getFullYear()}</span><span>hoy</span></div>`;
+		const sv = w.firstElementChild,
+			cab = D.querySelector(".m-col .m-cab"),
+			lab = D.querySelector(".m-pila .m-lab");
+		let antes = null,
+			de = null;
+		const pon = i => {
+			const r = E[i],
+				v = Math.round(r.v),
+				a = Math.round(r.a),
+				res = v - a,
+				t = day(r.d);
+			if (!antes) {
+				antes = [cab, lab, $("m-val"), $("m-liq"), $("m-i1"), $("m-p1"), $("m-i2"), $("m-p2")].map(e => [e, e.innerHTML, e.className]);
+				de = DATA;
+			}
+			cab.textContent = i === E.length - 1 ? "Valor hoy" : `Valor en ${t.getDate() === 1 ? MESES[t.getMonth()] + " de " + t.getFullYear() : fechaCorta(t)}`;
+			$("m-val").textContent = maEur(v);
+			$("m-liq").innerHTML = isNum(r.i) ? `MSCI World <b>${maEur(r.i)}</b>` : "";
+			lab.textContent = "Aportado";
+			$("m-i1").textContent = maEur(a);
+			$("m-i1").className = "m-v";
+			$("m-p1").className = "m-tp mevo-no";
+			$("m-i2").textContent = maEurS(res);
+			$("m-i2").className = "m-v " + (res < 0 ? "m-neg-t" : "m-pos-t");
+			$("m-p2").className = "m-tp " + (res < 0 ? "n" : "p");
+			$("m-p2").firstChild.textContent = a > 0 ? maPct(res / a) : "—";
+			const x = X(i).toFixed(1),
+				l = sv.querySelector("#mevo-l"),
+				p = sv.querySelector("#mevo-p");
+			sv.querySelector("#mevo-cr").setAttribute("width", x);
+			l.setAttribute("x1", x);
+			l.setAttribute("x2", x);
+			l.setAttribute("opacity", 1);
+			p.setAttribute("cx", x);
+			p.setAttribute("cy", Y(r.v).toFixed(1));
+			w.classList.add("on");
+			D.classList.add("mevo-on");
+		};
+		const quita = () => {
+			if (!antes) return;
+			if (de === DATA) antes.forEach(([e, h, c]) => ((e.innerHTML = h), (e.className = c)));
+			antes = null;
+			D.classList.remove("mevo-on");
+			if (de !== DATA) return maPinta();
+			sv.querySelector("#mevo-cr").setAttribute("width", W);
+			sv.querySelector("#mevo-l").setAttribute("opacity", 0);
+			const p = sv.querySelector("#mevo-p");
+			p.setAttribute("cx", W);
+			p.setAttribute("cy", Y(ul.v).toFixed(1));
+			w.classList.remove("on");
+			D.classList.remove("mevo-on");
+		};
+		const idx = ev => Math.max(0, Math.min(E.length - 1, Math.round(((ev.clientX - sv.getBoundingClientRect().left) / W) * (E.length - 1))));
+		sv.addEventListener("pointerdown", e => {
+			sv.setPointerCapture(e.pointerId);
+			pon(idx(e));
+		});
+		sv.addEventListener("pointermove", e => {
+			if (sv.hasPointerCapture(e.pointerId)) pon(idx(e));
+		});
+		["pointerup", "pointercancel", "lostpointercapture"].forEach(t => sv.addEventListener(t, quita));
+	}
+	alRedimensionar(() => {
+		if (DATA && $("m-evo")) maEvo();
+	});
 	function maPinta() {
 		if (!DATA || !$("ma")) return;
 		const k = DATA.kpi || {},
@@ -13935,6 +14342,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		$("m-i2").className = "m-v " + (k.ret < 0 ? "m-neg-t" : "m-pos-t");
 		$("m-p2").className = "m-tp " + cl(k.ret);
 		$("m-p2").firstChild.textContent = ok(k.ret) && k.aport ? maPct(k.ret / k.aport) : "—";
+		maEvo();
 		maHora();
 		maPrecarga();
 		maMapa();
@@ -15039,7 +15447,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 			"touchstart",
 			e => {
 				if (sujeta) return; // mientras se actualiza, la página sigue bajada aunque se toque
-				if (e.touches.length !== 1 || scrollY > 0 || !puede() || e.target.closest("#ma-tabs,#m-fi,#m-opm")) {
+				if (e.touches.length !== 1 || scrollY > 0 || !puede() || e.target.closest("#ma-tabs,#m-fi,#m-opm,#m-evo")) {
 					if (on) MA.ptrRecoge();
 					return;
 				}
@@ -15690,6 +16098,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		maAnaRep();
 		maAnaDiv();
 		maAnaRet();
+		maAnaMes();
 		maAnaTra();
 	}
 	const maBarra = (w, clase = "") =>
@@ -15789,6 +16198,79 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 					`<div class="m-r2"><span>${maEsc(MA_NOMC[x.k] || x.l)}</span>${maBarra((Math.abs(x.v) / mx) * 100, x.v < 0 ? "n" : "")}<b class="${x.v < 0 ? "m-neg" : "m-pos"}">${maEurS(x.v)}</b></div>`
 			).join("") +
 			`<div class="m-r2 tot"><span>Resultado</span><span></span><b class="${A.ret < 0 ? "m-neg" : ""}">${isNum(A.ret) ? maEurS(A.ret) : "—"}</b></div>`;
+	}
+	/* mes a mes (móvil): la rentabilidad de tus acciones, el mapa de meses en casillas de color (al tocar una, su cifra) y la caída desde máximos */
+	let maMesTodos = false,
+		maMesSel = null;
+	function maAnaMes() {
+		const R = rentMes(),
+			k = DATA.kpi || {},
+			E = $("m-a-mes"),
+			C = $("m-a-cai");
+		if (R.M.length < 2) {
+			E.innerHTML = C.innerHTML = `<div class="m-vacio">Sin datos.</div>`;
+			return;
+		}
+		const Y = [...new Set(R.M.map(x => x.y))].sort((a, b) => a - b),
+			ver = maMesTodos ? Y : Y.slice(-5),
+			mej = R.M.reduce((a, x) => (x.r > a.r ? x : a), R.M[0]),
+			sel = (maMesSel && R.M.find(x => x.y === maMesSel.y && x.m === maMesSel.m)) || mej,
+			fig = (l, v, cl = "") => `<div class="m-r2 m-r3"><span>${l}</span><b class="${cl}">${isNum(v) ? maP(v) : "—"}</b></div>`;
+		const frase = x =>
+			`${MESES[x.m][0].toUpperCase() + MESES[x.m].slice(1)} de ${x.y}: <b>${pMes(x.r)} %</b>${isNum(x.ri) ? `. El MSCI World, ${pMes(x.ri)} %` : ""}${x === mej ? ". Tu mejor mes" : ""}.`;
+		E.innerHTML =
+			fig("Lo que has ganado tú · TIR", k.tir) +
+			fig("Lo que han hecho tus acciones", R.twr, "m-pos") +
+			fig("MSCI World", R.twrI) +
+			`<div class="m-hm" role="img" aria-label="Rentabilidad de cada mes"><i></i>${MESES3.map(m => `<i>${m[0].toUpperCase()}</i>`).join("")}<i class="an">Año</i>${ver
+				.map(y => {
+					const ms = R.M.filter(x => x.y === y),
+						tot = ms.reduce((p, x) => p * (1 + x.r), 1) - 1;
+					let c = "";
+					for (let m = 0; m < 12; m++) {
+						const x = ms.find(x => x.m === m);
+						c += x ? `<button type="button" class="${nivelMes(x.r)}${x === sel ? " on" : ""}" data-y="${y}" data-m="${m}" aria-label="${MESES[m]} de ${y}: ${pMes(x.r)} %"></button>` : `<span></span>`;
+					}
+					return `<b>${y}</b>${c}<em class="${tot < 0 ? "m-neg" : "m-pos"}">${pMes(tot)} %</em>`;
+				})
+				.join("")}</div><div class="m-hm-t">${frase(sel)}</div>${
+				Y.length > 5 ? `<button type="button" class="m-hm-mas">${maMesTodos ? "Ver solo los 5 últimos años" : `Ver los ${Y.length} años`}</button>` : ""
+			}`;
+		E.querySelectorAll(".m-hm button").forEach(b => {
+			b.onclick = () => {
+				maMesSel = { y: +b.dataset.y, m: +b.dataset.m };
+				maAnaMes();
+			};
+		});
+		const mas = E.querySelector(".m-hm-mas");
+		if (mas)
+			mas.onclick = () => {
+				maMesTodos = !maMesTodos;
+				maAnaMes();
+			};
+		/* caída desde máximos: la frase y el «submarino» en rojo */
+		const P = R.peor;
+		if (!(P.dd < -QUIETO)) {
+			C.innerHTML = `<div class="m-nota" style="border-top:0">Tu cartera no ha tenido caídas desde su máximo.</div>`;
+			return;
+		}
+		const hoy = R.caida[R.caida.length - 1],
+			ult = R.M[R.M.length - 1],
+			W = 340,
+			H = 72,
+			n = R.caida.length,
+			fondo = Math.min(P.dd, -0.05) * 1.08,
+			X = i => (i / (n - 1)) * W,
+			Yv = dd => (dd / fondo) * H,
+			lin = R.caida.map((dd, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Yv(dd).toFixed(1)}`).join("");
+		let g = `<path d="${lin}L${W},0L0,0Z" fill="color-mix(in srgb,var(--m-neg) 20%,transparent)"/><path d="${lin}" fill="none" stroke="var(--m-neg)" stroke-width="1.2" stroke-linejoin="round"/><line x1="0" x2="${W}" y1="0" y2="0" stroke="var(--m-ink3)" stroke-opacity=".5"/>`;
+		R.M.forEach((x, i) => {
+			if (x.m === 0 && i > 0) g += `<text x="${X(i).toFixed(1)}" y="${H + 16}" text-anchor="middle" font-size="10" fill="var(--m-ink3)">${String(x.y).slice(2)}</text>`;
+		});
+		const tarda = P.meses == null ? "y aún no ha vuelto a su máximo" : `y tardó ${P.meses === 1 ? "un mes" : `${P.meses} meses`} en volver a su máximo`;
+		C.innerHTML = `<div class="m-cai"><p>Tu peor caída fue del <b>${nf(1).format(-P.dd * 100)} %</b>, en ${mesNom(R.M[P.k])}, ${tarda}. ${
+			hoy > -QUIETO ? `Al cierre de ${MESES[ult.m]} estabas en máximos.` : `Al cierre de ${MESES[ult.m]} estabas un ${nf(1).format(-hoy * 100)} % por debajo del máximo.`
+		}</p><svg viewBox="0 -4 ${W} ${H + 24}" role="img" aria-label="Caída desde máximos, mes a mes">${g}</svg></div>`;
 	}
 	function maAnaTra() {
 		const T = DATA.tray || [],
@@ -17299,6 +17781,17 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 						]
 							.filter(Boolean)
 							.join('<span class="cu"> · </span>');
+			{
+				let av = P.querySelector(`.m-kav[data-i="${i}"]`);
+				const t = reglaDosMeses(x, maPriv());
+				if (t && !av) {
+					av = document.createElement("p");
+					av.className = "m-kav";
+					av.dataset.i = i;
+					R.after(av);
+				}
+				if (av) t ? (av.innerHTML = t) : av.remove();
+			}
 			R.querySelector(".m-kx").hidden = plan.rows.length === 1 && !(o.t || isNum(o.amt) || isNum(o.n));
 		});
 		const lleno = plRow0() == null && plan.rows.length >= ZC_MAX,
@@ -19083,7 +19576,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 	// modo sin conexión: sin cobertura, la app abre con la última copia guardada (sw.js; con cobertura, siempre la versión nueva)
 	if ("serviceWorker" in navigator && location.protocol === "https:")
 		addEventListener("load", () => {
-			navigator.serviceWorker.register("sw.js?v858").catch(e => console.warn("Cartera · modo sin conexión:", e));
+			navigator.serviceWorker.register("sw.js?v859").catch(e => console.warn("Cartera · modo sin conexión:", e));
 		});
 })();
 </script>
