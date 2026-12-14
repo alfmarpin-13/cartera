@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qTNsHzajkZ9NpvxUQMTBB3aYqqrzMWsQOc2m6T/fhes=' 'sha256-Wh0RcvJ1emjy88ObeFfpKfwDSiSelLJLDW/gB28Tpts=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qTNsHzajkZ9NpvxUQMTBB3aYqqrzMWsQOc2m6T/fhes=' 'sha256-seJNdZv2pnmjBsjtntwSz3nJVmyU8YciJ35xgDGOGoE=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v861">
+<link rel="manifest" href="manifest.webmanifest?v862">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v861">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v861">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v861">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v861">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v861">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v862">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v862">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v862">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v862">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v862">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(window.top!==window.self) document.documentElement.style.display="none";   /* dentro de un marco de otra web, no se enseña */
   /* el tema queda SIEMPRE escrito en data-theme («dark» o «light»): el que eligió la persona o, si no eligió, el del sistema (y lo sigue si cambia).
@@ -2645,35 +2645,6 @@ h1,h2,h3{text-wrap:balance}
 /* modo zen: Resumen sin nada del día (ni el mosaico ni «Hoy»); la Evolución, a todo el ancho */
 .zen #v-resumen #s-today{display:none}
 .zen #v-resumen .zr .duo{grid-template-columns:minmax(0,1fr)!important}
-/* el bento de Resumen (PC): cuatro baldosas en las líneas de las dos tarjetas de arriba (5:5:7:7); la Evolución, sin sus dos cifras, gana alto */
-@media (min-width:701px){
-  #v-resumen .zr .duo>.bento{grid-column:1/-1;display:grid;gap:24px}
-  #v-resumen .zr .duo>.bento[hidden]{display:none}
-  #v-resumen .zr .duo:has(>.bento:not([hidden])) #s-evo>.r1-k{display:none}
-  #v-resumen .zr .duo:has(>.bento:not([hidden])) #s-evo .chartbox{height:520px!important}
-  #v-resumen .zr .bt{padding:32px;border-radius:20px!important;display:flex;flex-direction:column;min-height:236px;margin:0;background:var(--gx-tile)!important;box-sizing:border-box}
-}
-  #v-resumen .zr .bento>.bt-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-@media (min-width:701px) and (max-width:1199.98px){ #v-resumen .zr .duo>.bento{grid-template-columns:minmax(0,1fr)} }
-@media (min-width:1200px){ #v-resumen .zr .duo>.bento{grid-template-columns:minmax(0,5fr) minmax(0,7fr)} }
-.bt-lgs img{filter:grayscale(1) brightness(0);opacity:.85}
-:root[data-theme="dark"] .bt-lgs img{filter:grayscale(1) brightness(0) invert(1)}
-.bt-t{margin:0;font-size:13px;line-height:18px;font-weight:400;color:var(--ink3)}
-.bt-n{margin-top:10px;font:600 28px/32px Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.bt .pos{color:var(--pos)} .bt .neg{color:var(--neg)} .bt-n.bt-0{color:var(--ink3)}
-.bt-f{margin:8px 0 0;font-size:13px;line-height:19px;color:var(--ink2)}
-.bt-f b{font-weight:600}
-.bt-lgs{margin-top:auto;padding-top:16px;display:flex;gap:12px;flex-wrap:nowrap;height:20px;align-items:center;color:var(--ink)}
-.bt-lgs .lgb{height:20px;width:auto}
-.bt-lgs .lgb img{max-height:20px;max-width:56px;width:auto;height:auto}
-.bt-mas{font-size:12px;line-height:20px;color:var(--ink3)}
-.bt-bar{margin-top:auto;height:8px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--ink) 10%,transparent)}
-.bt-bar i{display:block;height:100%;border-radius:4px 0 0 4px;background:var(--pos)}
-#bt-res .bt-bar{background:var(--pos)} #bt-res .bt-bar i{background:var(--g3)}
-.bt-leg{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;line-height:16px;color:var(--ink3)}
-.bt-h{margin-top:auto;display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;font-size:12px;line-height:16px;color:var(--ink3);font-variant-numeric:tabular-nums}
-.bt-h i{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.bt-h b{display:block;height:100%;border-radius:4px;background:var(--pos)} .bt-h b.g{background:var(--g3)}
 /* la ficha del móvil, a media pantalla: con las esquinas de arriba redondeadas, como una hoja */
 #ma>#m-fi[data-media]{border-radius:16px 16px 0 0}
 /* cifras que ruedan: todas las piezas, cajas de 1em alineadas arriba (la cifra no sube ni baja al empezar a rodar) */
@@ -2977,7 +2948,6 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
     <div class="chartbox evo-c evo-one"><canvas id="c-evo" role="img" aria-label="Evolución del valor de la cartera"></canvas></div>
     <div class="legend evo-leg"><span style="--c:var(--pos-deep)"><i></i>Valor con liquidez</span><span style="--c:var(--g3)"><i class="dash"></i>Aportado</span><span style="--c:var(--evo-msci)"><i class="dash2"></i>MSCI World</span><span><i class="area"></i>Resultado</span></div>
   </section>
-  <div class="bento" id="bento" hidden></div>
   </div>
   </section>
 
@@ -4789,86 +4759,6 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		if (!(L.d instanceof Date) || day(L.d).getFullYear() !== now.getFullYear() || day(L.d).getMonth() !== now.getMonth() || !isNum(k.value)) return e;
 		return [...e.slice(0, -1), { ...L, v: k.value + (k.liquidez || 0), a: isNum(k.aport) ? k.aport : L.a }];
 	}
-	// Resumen (PC): debajo del mosaico y la Evolución, cuatro baldosas que responden con una cifra y una frase: el próximo cobro, lo ganado desde el inicio,
-	// la TIR contra el MSCI World y los dividendos del año. Comparten las líneas verticales de las dos tarjetas de arriba
-	function btPinta() {
-		const B = $("bento");
-		if (!B || !DATA || !DATA.kpi) return;
-		const k = DATA.kpi,
-			d = DATA,
-			hoy = new Date(),
-			dkey = x => {
-				const t = day(x);
-				return t.getFullYear() * 1e4 + (t.getMonth() + 1) * 100 + t.getDate();
-			},
-			hk = dkey(hoy);
-		// el próximo día de cobro (hoy incluido, si aún no ha llegado)
-		const fut = d.dv.filter(r => !d.isPaid(r) && r.d instanceof Date && dkey(r.d) >= hk).sort((a, b) => a.d - b.d);
-		let cobro;
-		if (fut.length) {
-			const k0 = dkey(fut[0].d),
-				dia = fut.filter(r => dkey(r.d) === k0),
-				sm = sum(dia, r => r.gross || 0),
-				tks = [...new Set(dia.map(r => r.ticker))],
-				t0 = day(fut[0].d),
-				n = Math.round((new Date(t0.getFullYear(), t0.getMonth(), t0.getDate()) - new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) / DIA_MS),
-				cu = n <= 0 ? "Hoy" : n === 1 ? "Mañana" : `El ${fdate(t0, { weekday: "long", day: "numeric" })}, dentro de ${n} días`,
-				qn = tks.length === 1 ? `paga ${esc((dia[0].name || dia[0].ticker || "").trim())}` : `pagan ${tks.length} empresas`,
-				lg = tks
-					.slice(0, 4)
-					.map(t => logoBare((dia.find(r => r.ticker === t) || {}).name, t))
-					.join("");
-			cobro = `<h3 class="bt-t">Próximo cobro</h3><div class="bt-n"><span class="pv">${eur(sm)}</span></div><p class="bt-f">${cu}: ${qn}.</p><div class="bt-lgs">${lg}${tks.length > 4 ? `<span class="bt-mas">+${tks.length - 4}</span>` : ""}</div>`;
-		} else cobro = `<h3 class="bt-t">Próximo cobro</h3><div class="bt-n bt-0">—</div><p class="bt-f">No tienes cobros apuntados con fecha.</p>`;
-		B.innerHTML = `<div class="bt-2"><section class="panel bt" id="bt-cobro">${cobro}</section><section class="panel bt" id="bt-res"></section></div><div class="bt-2"><section class="panel bt" id="bt-idx"></section><section class="panel bt" id="bt-div"></section></div>`;
-		btRes(k.ret, k.aport, k.value + (k.liquidez || 0), null);
-		btIdx(k.tir, isNum(k.tir) && isNum(k.vsIdx) ? k.tir - k.vsIdx : null);
-		const dv = d.dvm,
-			prev = dv ? dv.paidY + dv.schedY : 0;
-		$("bt-div").innerHTML =
-			dv && prev > 0
-				? `<h3 class="bt-t">Dividendos ${dv.curY}</h3><div class="bt-n"><span class="pv">${eur(dv.paidY)}</span></div><p class="bt-f">Cobrado el ${nf(0).format(Math.round((dv.paidY / prev) * 100))}\u202F% de lo previsto${dv.schedY >= 0.5 ? `; faltan <span class="pv">${eur(dv.schedY)}</span>` : ""}.</p><div class="bt-bar"><i style="width:${Math.min(100, (dv.paidY / prev) * 100).toFixed(1)}%"></i></div><div class="bt-leg"><span>cobrado</span><span class="pv">${eur(prev)}</span></div>`
-				: `<h3 class="bt-t">Dividendos ${new Date().getFullYear()}</h3><div class="bt-n bt-0">—</div><p class="bt-f">Aún no tienes dividendos este año.</p>`;
-		B.hidden = false;
-	}
-	// «Desde el inicio»: lo ganado y la barra aportado / ganado (mes: al deslizar por la Evolución, ese mes)
-	function btRes(res, ap, val, mes) {
-		const E = $("bt-res");
-		if (!E) return;
-		if (!isNum(res) || !isNum(ap)) {
-			E.innerHTML = `<h3 class="bt-t">Desde el inicio</h3><div class="bt-n bt-0">—</div>`;
-			return;
-		}
-		const c = cls(res),
-			fr = val > 0 ? Math.max(0, Math.min(1, ap / val)) : 1;
-		E.innerHTML = `<h3 class="bt-t">${mes ? "Resultado en " + mes : "Desde el inicio"}</h3><div class="bt-n ${c}"><span class="pv">${seur(res) || eur(0)}</span></div><p class="bt-f">Un <b class="${c}">${pct(ap > 0 ? res / ap : 0, 1, true) || "0,0\u202F%"}</b> ${res < 0 ? "menos de" : "sobre"} los <span class="pv">${eur(ap)}</span> que ${mes ? "habías" : "has"} puesto.</p><div class="bt-bar"><i style="width:${(fr * 100).toFixed(1)}%"></i></div><div class="bt-leg"><span>aportado</span><span>${res < 0 ? "perdido" : "ganado"}</span></div>`;
-	}
-	// «Contra el MSCI World»: tu TIR y la del índice con tus mismas aportaciones (mes: el valor de ese mes frente al del índice)
-	function btIdx(tu, ix, mes) {
-		const E = $("bt-idx");
-		if (!E) return;
-		if (mes) {
-			const { v, i } = mes,
-				dif = v - i,
-				mx = Math.max(v, i) || 1;
-			E.innerHTML = `<h3 class="bt-t">Contra el MSCI World en ${mes.t}</h3><div class="bt-n"><span class="pv">${eur(v)}</span></div><p class="bt-f">${Math.abs(dif) < 1 ? "Lo mismo que el índice con tus mismas aportaciones." : `<span class="pv">${eur(Math.abs(dif))}</span> ${dif > 0 ? "por encima" : "por debajo"} del índice con tus mismas aportaciones.`}</p><div class="bt-h"><span>Tú</span><i><b style="width:${((v / mx) * 100).toFixed(1)}%"></b></i><span class="pv">${eur(v)}</span><span>MSCI</span><i><b class="g" style="width:${((i / mx) * 100).toFixed(1)}%"></b></i><span class="pv">${eur(i)}</span></div>`;
-			return;
-		}
-		if (!isNum(tu)) {
-			E.innerHTML = `<h3 class="bt-t">Contra el MSCI World</h3><div class="bt-n bt-0">—</div>`;
-			return;
-		}
-		const pt = isNum(ix) ? tu - ix : null,
-			mx = Math.max(tu, ix || 0, 1e-9) * 1.15,
-			w = x => ((Math.max(0, x) / mx) * 100).toFixed(1);
-		E.innerHTML = `<h3 class="bt-t">Contra el MSCI World</h3><div class="bt-n">${pct(tu, 1)}</div><p class="bt-f">${
-			!isNum(pt)
-				? "Tu TIR anual."
-				: Math.abs(pt) < 0.0005
-					? "Tu TIR anual va igual que el índice."
-					: `Tu TIR anual ${pt > 0 ? "le saca" : "va"} ${nf(1).format(Math.abs(pt) * 100)} puntos ${pt > 0 ? "al índice" : "por detrás del índice"}.`
-		}</p>${isNum(ix) ? `<div class="bt-h"><span>Tú</span><i><b style="width:${w(tu)}%"></b></i><span>${pct(tu, 1)}</span><span>MSCI</span><i><b class="g" style="width:${w(ix)}%"></b></i><span>${pct(ix, 1)}</span></div>` : ""}`;
-	}
 	// Evolución (PC): deslizar por la gráfica. Con el ratón encima de un mes, «Resultado» y «TIR» pasan a contar ese mes; al salir, vuelven
 	let evoScrub = -1;
 	function evoDesliza(i, rows) {
@@ -4876,22 +4766,6 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		if (i === rows.length - 1 || !r || !isNum(r.v) || !isNum(r.a)) i = -1;
 		if (i === evoScrub) return;
 		evoScrub = i;
-		const B = $("bento");
-		if (B && !B.hidden && B.getClientRects().length) {
-			const k = DATA.kpi;
-			if (i < 0) {
-				btRes(k.ret, k.aport, k.value + (k.liquidez || 0), null);
-				btIdx(k.tir, isNum(k.tir) && isNum(k.vsIdx) ? k.tir - k.vsIdx : null);
-				return;
-			}
-			const t = day(r.d),
-				m = t.getDate() === 1 ? MESES[t.getMonth()] + " de " + t.getFullYear() : fechaCorta(t),
-				v = Math.round(r.v),
-				a = Math.round(r.a);
-			btRes(v - a, a, v, m);
-			if (isNum(r.i)) btIdx(null, null, { v, i: Math.round(r.i), t: m });
-			return;
-		}
 		const rt = R1("hk-ret"),
 			ti = R1("hk-tir");
 		if (!rt || !ti) return;
@@ -5244,7 +5118,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		});
 		return out;
 	}
-	const VER = "v861"; // la versión publicada, en el pie
+	const VER = "v862"; // la versión publicada, en el pie
 	// supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 	let traySup = null,
 		traySup0 = null,
@@ -12720,7 +12594,6 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		zfMapa();
 		zfEvoKw();
 		zfR1Frase();
-		btPinta();
 	}
 	function zfMapa() {
 		const T = $("tmap");
@@ -19869,7 +19742,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 	// modo sin conexión: sin cobertura, la app abre con la última copia guardada (sw.js; con cobertura, siempre la versión nueva)
 	if ("serviceWorker" in navigator && location.protocol === "https:")
 		addEventListener("load", () => {
-			navigator.serviceWorker.register("sw.js?v861").catch(e => console.warn("Cartera · modo sin conexión:", e));
+			navigator.serviceWorker.register("sw.js?v862").catch(e => console.warn("Cartera · modo sin conexión:", e));
 		});
 })();
 </script>
