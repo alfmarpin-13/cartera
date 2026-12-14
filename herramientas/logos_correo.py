@@ -10,7 +10,7 @@
   (228 × 60), sacado de las dos capas en PNG del CSS de .zf-logo (la palabra y el punto).
 
 Solo reescribe un PNG si cambian sus píxeles, y borra los de logos que ya no existen. Lo ejecuta solo
-.github/workflows/logos-correo.yml cada vez que cambia algo en logos/ (o index.html) en main.
+.github/workflows/logos-correo.yml cada vez que cambia algo en logos/ (o lo que este programa lee de index.html) en main.
 Uso: python3 herramientas/logos_correo.py   (desde la raíz del repositorio)
 """
 import base64, io, json, os, re, sys
