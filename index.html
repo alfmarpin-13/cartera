@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qTNsHzajkZ9NpvxUQMTBB3aYqqrzMWsQOc2m6T/fhes=' 'sha256-+1ycw2PEampD17F4pYFCaX++DdBK0VobLO9EawNdjcE=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qTNsHzajkZ9NpvxUQMTBB3aYqqrzMWsQOc2m6T/fhes=' 'sha256-Wh0RcvJ1emjy88ObeFfpKfwDSiSelLJLDW/gB28Tpts=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v860">
+<link rel="manifest" href="manifest.webmanifest?v861">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v860">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v860">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v860">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v860">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v860">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v861">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v861">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v861">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v861">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v861">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(window.top!==window.self) document.documentElement.style.display="none";   /* dentro de un marco de otra web, no se enseña */
   /* el tema queda SIEMPRE escrito en data-theme («dark» o «light»): el que eligió la persona o, si no eligió, el del sistema (y lo sigue si cambia).
@@ -1708,7 +1708,7 @@ body:has(#dot.busy) :is(.marca-l,.nav-logo) circle:last-child{transform-box:fill
   #t-pos tr > .zp-va:last-child{padding-right:16px!important}
   /* el bloque de «hoy» empieza 16 px antes de la cifra de Hoy más a la izquierda y acaba 16 px después de la de Cotización */
   #t-pos :is(th,td).zp-vh.zp-gi{--zo:var(--zoh,0px)}
-  #t-pos :is(th,td).zp-vh:is([data-k="y3"],[data-l="3 años"]){padding-right:16px!important}
+  #t-pos :is(th,td).zp-vh:is([data-k="price"],[data-l="Cotización"]){padding-right:16px!important}
 }
 /* Posiciones (PC): columnas que respiran. Con --ex = 260 (columna de 1.440 px) cada cabecera cabe con su flecha de ordenar y 8 px de aire;
    de 0 a 260 crecen poco a poco desde los anchos de siempre. Sale de TIR (le sobraban 28 px), de Empresa (sin bajar del nombre más largo)
@@ -2676,14 +2676,6 @@ h1,h2,h3{text-wrap:balance}
 .bt-h b{display:block;height:100%;border-radius:4px;background:var(--pos)} .bt-h b.g{background:var(--g3)}
 /* la ficha del móvil, a media pantalla: con las esquinas de arriba redondeadas, como una hoja */
 #ma>#m-fi[data-media]{border-radius:16px 16px 0 0}
-/* revelado suave: en Análisis y Universo, cada bloque aparece con un leve fundido y 12 px de subida al entrar en pantalla, sin JavaScript.
-   Solo mientras entra (después no queda ningún efecto puesto); donde no hay animation-timeline, o con «reducir movimiento», quietos como siempre */
-@keyframes revela{from{opacity:0;translate:0 12px}to{opacity:1;translate:none}}
-@supports (animation-timeline:view()){
-  @media screen and (prefers-reduced-motion:no-preference){
-    :is(#v-analisis,#v-universo)>section,:is(#m-pg-ana,#m-pg-uni)>:is(.m-sec,.m-list,.m-tiles){animation:revela linear backwards;animation-timeline:view();animation-range:entry 0% entry 60%}
-  }
-}
 /* cifras que ruedan: todas las piezas, cajas de 1em alineadas arriba (la cifra no sube ni baja al empezar a rodar) */
 .odo{display:inline-flex;align-items:flex-start;line-height:1;vertical-align:top}
 .odo-s{display:inline-block;height:1em;line-height:1;white-space:pre;flex:none;letter-spacing:0;text-align:center}
@@ -2691,16 +2683,6 @@ h1,h2,h3{text-wrap:balance}
 .odo-c{display:flex;flex-direction:column;transform:translateY(calc(var(--d) * -1em));transition:transform .9s cubic-bezier(.2,.9,.25,1) calc(var(--i) * 25ms)}
 .odo-c>span{height:1em;line-height:1}
 @media (prefers-reduced-motion:reduce){.odo-c{transition:none}}
-/* la ficha que sale de su casilla: 0,42 s, sin su entrada de siempre */
-#sheet.vt{animation:none!important}
-::view-transition-group(ficha){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-::view-transition-old(ficha),::view-transition-new(ficha){height:100%;width:100%;object-fit:cover;object-position:top left}
-::view-transition-old(ficha){animation-duration:.17s}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.42s}
-/* minigráficas de 3 años: en el móvil, todas en la misma vertical */
-#ma .m-f1{position:relative}
-#ma .m-f1 .spk{position:absolute;left:164px;top:50%;transform:translateY(-50%)}
-#t-pos .spk{display:inline-block;vertical-align:middle}
 .zen #ma #m-pg-res :is(.m-sec:has(#m-mapa-t),#m-mapa,#m-mapa-l,.m-sel[aria-label="Vista"]){display:none}
 #ma :is(#m-pg-ana,#m-pg-mov,#m-pg-cal,#m-pg-uni,#m-pg-calc,#m-pg-cq) :is(.m-st2,.m-pila>:nth-child(3),.m-pila>:nth-child(4)){position:relative;top:1px}
 
@@ -3006,11 +2988,11 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
     <div class="tablewrap">
       <table id="t-pos" class="rt">
         <thead><tr>
-          <th data-k="name"><button type="button" class="thb">Empresa</button></th><th data-k="price" class="hide-t"><button type="button" class="thb">Cotización</button></th><th data-k="y3" class="hide-t" title="La cotización de los últimos 3 años"><button type="button" class="thb">3 años</button></th><th data-k="avg" class="hide-m"><button type="button" class="thb">Precio medio</button></th><th data-k="shares" class="hide-m"><button type="button" class="thb">Acciones</button></th><th data-k="today"><button type="button" class="thb">Hoy</button></th><th data-k="todayEur" class="hide-m"><button type="button" class="thb">Hoy €</button></th>
+          <th data-k="name"><button type="button" class="thb">Empresa</button></th><th data-k="price" class="hide-t"><button type="button" class="thb">Cotización</button></th><th data-k="avg" class="hide-m"><button type="button" class="thb">Precio medio</button></th><th data-k="shares" class="hide-m"><button type="button" class="thb">Acciones</button></th><th data-k="today"><button type="button" class="thb">Hoy</button></th><th data-k="todayEur" class="hide-m"><button type="button" class="thb">Hoy €</button></th>
           <th data-k="value"><button type="button" class="thb">Valor</button></th><th data-k="weight"><button type="button" class="thb">Peso</button></th><th data-k="totalPct"><button type="button" class="thb">Rentabilidad</button></th>
-          <th data-k="totalEur" class="hide-n"><button type="button" class="thb">Resultado</button></th><th data-k="irr"><button type="button" class="thb">TIR</button></th><th data-k="years" class="hide-t" title="Antigüedad media de la posición, ponderada por lo invertido en cada compra"><button type="button" class="thb">Años</button></th><th data-k="yov" title="Dividendo anual sobre el valor de hoy"><button type="button" class="thb">Dividendo</button></th>
+          <th data-k="totalEur" class="hide-n"><button type="button" class="thb">Resultado</button></th><th data-k="irr"><button type="button" class="thb">TIR</button></th><th data-k="years" class="hide-t" title="Antigüedad media de la posición, ponderada por lo invertido en cada compra"><button type="button" class="thb">Años (media)</button></th><th data-k="yov" title="Dividendo anual sobre el valor de hoy"><button type="button" class="thb">Dividendo</button></th>
         </tr></thead>
-        <tbody id="pos-body"><tr><td colspan="14"><span class="skel">Cargando posiciones de la hoja…</span></td></tr></tbody>
+        <tbody id="pos-body"><tr><td colspan="13"><span class="skel">Cargando posiciones de la hoja…</span></td></tr></tbody>
       </table>
     </div>
 
@@ -5262,7 +5244,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		});
 		return out;
 	}
-	const VER = "v860"; // la versión publicada, en el pie
+	const VER = "v861"; // la versión publicada, en el pie
 	// supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 	let traySup = null,
 		traySup0 = null,
@@ -5485,36 +5467,9 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 			lf = LOGO_K.get(src);
 		return `<span class="lgb${c}${LOGO_DK.has(src) ? " dk" + (LOGO_FINO.has(t) ? " fino" : "") : ""}${kv ? " kv" : ""}${LOGO_GRIS.has(t) ? " gr" : ""}"${lf ? ` style="--lf:${lf}"` : ""}><img src="${src}" alt="">${kv ? `<img class="kd" src="${kv}" alt="">` : ""}</span>`;
 	};
-	// minigráfica de 3 años: la cotización de entonces se rehace con las variaciones que trae la hoja (3 años, 1 año, 6, 3 y 1 mes, 1 semana) y la de hoy
-	const SPK_P = [
-		["y3", 1095],
-		["y1", 365],
-		["m6", 182],
-		["m3", 91],
-		["m1", 30],
-		["w1", 7]
-	];
-	function spk(p, w, h) {
-		const m = p && p.meta;
-		if (!m || p.isOption || p.atCost || !isNum(p.price) || !isNum(m.y3) || m.y3 <= -1) return "";
-		const pts = SPK_P.filter(([k]) => isNum(m[k]) && m[k] > -1).map(([k, d]) => [-d, p.price / (1 + m[k])]);
-		pts.push([0, p.price]);
-		if (pts.length < 3) return "";
-		const ys = pts.map(q => q[1]),
-			lo = Math.min(...ys),
-			hi = Math.max(...ys),
-			x0 = pts[0][0],
-			X = d => 1 + ((d - x0) / -x0) * (w - 5),
-			Y = v => 2 + (h - 4) * (1 - (v - lo) / (hi - lo || 1)),
-			sube = m.y3 >= 0,
-			col = sube ? "var(--pos)" : "var(--neg)",
-			b = Y(pts[0][1]).toFixed(1);
-		return `<svg class="spk" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="3 años: ${sube ? "sube" : "baja"} un ${pct(Math.abs(m.y3), 0)}"><line x1="0" x2="${w}" y1="${b}" y2="${b}" stroke="var(--line)" stroke-dasharray="2 2"/><path d="${pts.map((q, i) => (i ? "L" : "M") + X(q[0]).toFixed(1) + " " + Y(q[1]).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(0).toFixed(1)}" cy="${Y(p.price).toFixed(1)}" r="2.2" fill="${col}"/></svg>`;
-	}
 	function renderPositions() {
 		DATA.pos.forEach(p => {
 			p.todayEur = !p.atCost && isNum(p.today) ? (p.value * p.today) / (1 + p.today) : null;
-			p.y3 = p.meta && isNum(p.meta.y3) && !p.isOption && !p.atCost ? p.meta.y3 : null; // para ordenar por «3 años»
 		});
 		const sk = sortK,
 			sd = sortDir;
@@ -5535,7 +5490,6 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 			return `<tr class="pr${open ? " open" : ""}" data-t="${esc(p.ticker)}" tabindex="0" aria-haspopup="dialog">
       <td class="r-main" data-l="Empresa"><div class="co">${logoBare(p.name, p.ticker)}<b title="${esc(p.ticker)}">${esc(p.name)}</b></div></td>
       <td class="num hide-t" data-l="Cotización">${p.isOption ? `<span class="mute">a coste</span>` : p.atCost ? "" : precioVisible(p.price, p.cur)}</td>
-      <td class="num hide-t spk-td" data-l="3 años">${spk(p, 64, 20)}</td>
       <td class="num hide-m" data-l="Pr. medio">${p.isOption ? money(p.avg, p.cur) : p.atCost ? "" : money(p.avg, p.cur)}</td>
       <td class="num hide-m" data-l="Acciones">${!p.shares ? "" : `<span class="pv pvn">${nf(0).format(p.shares)}</span>`}</td>
       <td class="num r-meta" data-l="Hoy">${p.isOption ? `<span class="mute sdg">—</span>` : `<span class="tpill ${isNum(p.today) && Math.abs(p.today) >= QUIETO ? cls(p.today) : ""}">${p.atCost ? "" : isNum(p.today) ? pct(p.today, 1, true) : `<span class="mute sdg">—</span>`}</span>`}</td>
@@ -5551,7 +5505,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		const st = ps.filter(p => !p.isOption),
 			ot = ps.filter(p => p.isOption);
 		$("pos-body").innerHTML =
-			st.map(rowOf).join("") + (ot.length ? `<tr class="grp-row"><td colspan="14">Otros instrumentos · opciones</td></tr>` + ot.map(rowOf).join("") : "");
+			st.map(rowOf).join("") + (ot.length ? `<tr class="grp-row"><td colspan="13">Otros instrumentos · opciones</td></tr>` + ot.map(rowOf).join("") : "");
 	}
 
 	let chkShow = false; // el cuadre, si todo cuadra, solo se abre desde el pie
@@ -7097,49 +7051,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		return box ? [...new Set([...box.querySelectorAll("[data-t]")].map(x => x.dataset.t))] : [];
 	};
 	let sheetFrom = null; // lo que tenía el foco al abrir la ficha
-	// la ficha sale de la casilla o la fila que se ha pulsado (View Transitions). Sin soporte o con «reducir movimiento», se abre como siempre
-	let vtDe = null,
-		vtT = 0;
-	addEventListener(
-		"click",
-		e => {
-			const el = e.target.closest && e.target.closest("#tmap .gx-t2[data-t], #pos-body tr.pr, #v-universo .gx-t2[data-t], #p-body tr.pr");
-			if (el) {
-				vtDe = el;
-				vtT = performance.now();
-			}
-		},
-		true
-	);
 	function openSheet(tab, t, list) {
-		const el = vtDe;
-		vtDe = null;
-		if (
-			!sheet &&
-			el &&
-			el.isConnected &&
-			performance.now() - vtT < 400 &&
-			document.startViewTransition &&
-			!document.documentElement.classList.contains("m-app") &&
-			!matchMedia("(prefers-reduced-motion: reduce)").matches
-		) {
-			const S = $("sheet");
-			el.style.viewTransitionName = "ficha";
-			const vt = document.startViewTransition(() => {
-				el.style.viewTransitionName = "";
-				S.classList.add("vt");
-				openSheet0(tab, t, list);
-				S.style.viewTransitionName = "ficha";
-			});
-			vt.finished.finally(() => {
-				S.style.viewTransitionName = "";
-				S.classList.remove("vt");
-			});
-			return;
-		}
-		openSheet0(tab, t, list);
-	}
-	function openSheet0(tab, t, list) {
 		if (!sheet) {
 			const a = document.activeElement;
 			sheetFrom = a && a !== document.body && !a.closest("#sheet") ? a : null;
@@ -13381,7 +13293,6 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 	const ZF_POS_L = {
 		"Empresa": "name",
 		"Cotización": "price",
-		"3 años": "y3",
 		"Pr. medio": "avg",
 		"Acciones": "shares",
 		"Hoy": "today",
@@ -13394,10 +13305,10 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		"Años": "years",
 		"Dividendo": "yov"
 	};
-	const ZF_POS_PC = ["name", "today", "todayEur", "price", "y3", "shares", "avg", "value", "weight", "totalPct", "totalEur", "irr", "years", "yov"]; // hoy (Hoy, Hoy €, Cotización) · lo que tienes (Acciones, Precio medio, Valor, Peso) · cómo te va
+	const ZF_POS_PC = ["name", "today", "todayEur", "price", "shares", "avg", "value", "weight", "totalPct", "totalEur", "irr", "years", "yov"]; // hoy (Hoy, Hoy €, Cotización) · lo que tienes (Acciones, Precio medio, Valor, Peso) · cómo te va
 	const ZF_POS_GRUPO = { today: "g1", shares: "g2", totalPct: "g3" },
 		ZF_POS_VA = new Set(["totalPct", "totalEur", "irr", "years", "yov"]),
-		ZF_POS_VH = new Set(["today", "todayEur", "price", "y3"]); // también «hoy» con sombra · Rentabilidad, fuera de la sombra (sus recuadros de color ya tienen fondo)
+		ZF_POS_VH = new Set(["today", "todayEur", "price"]); // también «hoy» con sombra · Rentabilidad, fuera de la sombra (sus recuadros de color ya tienen fondo)
 	function zfPosOrden() {
 		const t = $("t-pos");
 		if (!t) return;
@@ -13471,8 +13382,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				l = ZF_POS_K2L[k],
 				tds = filas.map(tr => [...tr.children].find(c => c.dataset.l === l)).filter(Boolean),
 				b = th.querySelector(":scope > button") || th;
-			const v = Math.ceil(Math.max(0, ...tds.map(ancho)));
-			return { k, l, h: Math.ceil(ancho(b)), v: k === "weight" ? Math.max(v, 92) : v }; // la barra del peso, de 44 px como poco (si no, la columna nueva se la comía)
+			return { k, l, h: Math.ceil(ancho(b)), v: Math.ceil(Math.max(0, ...tds.map(ancho))) };
 		});
 		const nm = cols[0],
 			cs = getComputedStyle(filas[0].children[0]),
@@ -14360,12 +14270,6 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 	function maPar(l, v) {
 		return `<span class="m-lab">${maEsc(l)}</span><span class="m-v">${maEsc(v)}</span>`;
 	}
-	const MA_SPK_X = 164;
-	const maNomAncho = t => {
-		const c = (maNomAncho.c = maNomAncho.c || document.createElement("canvas").getContext("2d"));
-		c.font = `500 13px ${FONT}`;
-		return c.measureText(String(t || "")).width;
-	};
 	function maFila(p) {
 		if (!MA.L) {
 			try {
@@ -14392,8 +14296,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		const izq =
 			maAcc(`${maNf(p.shares || 0, 0)} ${p.isOption ? "opciones" : "acciones"}`) +
 			` a ${maPr(tot ? p.price : p.avg, p.cur)}`; /* con «Total», arriba el valor de tu posición y aquí la cotización (con «Hoy», la cotización arriba y aquí tu precio medio) */
-		const sp = maNomAncho(p.name) <= MA_SPK_X - 8 ? spk(p, 52, 18) : ""; // la minigráfica, siempre en la misma vertical; si el nombre llega hasta ella, sin minigráfica
-		return `<div class="m-row" data-t="${maEsc(p.ticker)}"><span class="m-lg">${lg}</span><span class="m-cu"><span class="m-f1"><b class="m-n">${maEsc(p.name)}</b>${sp}<b class="num">${tot ? maEur(p.value) : maPr(p.price, p.cur)}</b></span><span class="m-f2"><small class="num">${izq}</small><span class="m-l2 num">${der}</span></span></span></div>`;
+		return `<div class="m-row" data-t="${maEsc(p.ticker)}"><span class="m-lg">${lg}</span><span class="m-cu"><span class="m-f1"><b class="m-n">${maEsc(p.name)}</b><b class="num">${tot ? maEur(p.value) : maPr(p.price, p.cur)}</b></span><span class="m-f2"><small class="num">${izq}</small><span class="m-l2 num">${der}</span></span></span></div>`;
 	}
 	const maMide = (ar, t) => {
 		const mw = t ? 56 : 30,
@@ -19966,7 +19869,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 	// modo sin conexión: sin cobertura, la app abre con la última copia guardada (sw.js; con cobertura, siempre la versión nueva)
 	if ("serviceWorker" in navigator && location.protocol === "https:")
 		addEventListener("load", () => {
-			navigator.serviceWorker.register("sw.js?v860").catch(e => console.warn("Cartera · modo sin conexión:", e));
+			navigator.serviceWorker.register("sw.js?v861").catch(e => console.warn("Cartera · modo sin conexión:", e));
 		});
 })();
 </script>
