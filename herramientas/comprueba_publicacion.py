@@ -10,7 +10,7 @@ R = sys.argv[1] if len(sys.argv) > 1 else '.'
 t = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
 mal = []
 v_txt = open(os.path.join(R, 'version.txt')).read().strip()
-m = re.search(r'const VER="(v\d+)"', t); v_js = m and m.group(1)
+m = re.search(r'const VER\s*=\s*"(v\d+)"', t); v_js = m and m.group(1)
 qs = set(re.findall(r'\?(v\d+)"', t))
 if v_js != v_txt: mal.append(f'version.txt dice {v_txt} y const VER dice {v_js}')
 if qs != {v_txt}: mal.append(f'los ?vNNN de index.html son {sorted(qs)} y version.txt dice {v_txt}')

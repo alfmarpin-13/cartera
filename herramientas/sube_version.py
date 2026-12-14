@@ -6,7 +6,7 @@ R = sys.argv[1] if len(sys.argv) > 1 else '.'
 p = os.path.join(R, 'index.html'); t = open(p, encoding='utf-8').read()
 v0 = open(os.path.join(R, 'version.txt')).read().strip()
 v = sys.argv[2] if len(sys.argv) > 2 else f'v{int(v0[1:]) + 1}'
-t = re.sub(r'const VER="v\d+"', f'const VER="{v}"', t, count=1)
+t = re.sub(r'const VER(\s*)=(\s*)"v\d+"', lambda m: f'const VER{m.group(1)}={m.group(2)}"{v}"', t, count=1)
 t = re.sub(r'\?v\d+"', f'?{v}"', t)
 hs = [base64.b64encode(hashlib.sha256(c.encode('utf-8')).digest()).decode()
       for at, c in re.findall(r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>', t, re.S) if 'application/json' not in at]
