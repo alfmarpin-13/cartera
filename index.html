@@ -2,26 +2,33 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>/* v729 · en el móvil, el fondo verde de la cabecera desde el primer byte, antes del bloque grande de estilos: en el vídeo de las 14:23, al abrir, la pantalla se aclaraba dos fotogramas (1,18–1,20 s), como si se viera el blanco de serie antes de que la página pintara */@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6l3TT854e3SVYiV0jSOoLw26QuUwiPstiYsCvloNmqs=' 'sha256-KSO6VOjnGFNbWTXyNBfA66RtP3yVQRUTOKzE3e+hiCU=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xMEoik9yOVg8KalDDMFchVc0ZYyiDb9iKoGEes0mtlc=' 'sha256-8QJx7xeD6hx3GprUNpJHnInQeTTZ+IGTinpjfhn823M=' 'self'; worker-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v854">
+<link rel="manifest" href="manifest.webmanifest?v855">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v854">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v854">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v854">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v854">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v854">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v855">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v855">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v855">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v855">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v855">
 <title>Cartera</title>
-<script>document.documentElement.lang="es"; if(Math.min(screen.width,screen.height)<=520){ const R=document.documentElement, m=document.getElementById("m-vp"); m.content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"; R.classList.add("m-tel","m-bar-on"); R.style.setProperty("--m-sw",Math.min(screen.width,screen.height)); { R.classList.add("m-app","m-splash"); try{ const s=localStorage.getItem("cartera-snap"); if(s) window.MA_PRE=[...new Set(s.match(/logos\/[\w.-]+\.webp/g)||[])].slice(0,60).map(u=>{ const i=new Image(); i.decoding="async"; i.src=u; return i; }); }catch{} requestAnimationFrame(()=>{ window.MA_SP0=performance.now(); }); let t=null; try{ t=localStorage.getItem("theme"); }catch{} const osc=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches; document.querySelectorAll("meta[name=theme-color]").forEach(x=>{ x.dataset.o=x.content; x.content=osc?"#2B2B29":"#18211C"; }); } } if(!document.documentElement.classList.contains("m-tel")&&matchMedia("(pointer:coarse)").matches){ const vp=document.getElementById("m-vp"), sw=screen.width, sh=screen.height, tab=()=>{ const w=matchMedia("(orientation:landscape)").matches?Math.max(sw,sh):Math.min(sw,sh); vp.content=w<1000?"width=1024,viewport-fit=cover":"width=device-width,initial-scale=1,viewport-fit=cover"; }; tab(); matchMedia("(orientation:landscape)").addEventListener("change",tab); }   /* tabletas (iPad mini, iPad en vertical): el diseño del PC a 1024 de ancho, encogido para caber; a su ancho real, la barra y los titulares se rompían */ try{ const t=localStorage.getItem("theme"); if(t==="dark"||t==="light") document.documentElement.dataset.theme=t; }catch{}</script>
+<script>document.documentElement.lang="es"; if(Math.min(screen.width,screen.height)<=520){ const R=document.documentElement, m=document.getElementById("m-vp"); m.content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"; R.classList.add("m-tel","m-bar-on"); R.style.setProperty("--m-sw",Math.min(screen.width,screen.height)); { R.classList.add("m-app","m-splash"); try{ const s=localStorage.getItem("cartera-snap"); if(s) window.MA_PRE=[...new Set(s.match(/logos\/[\w.-]+\.webp/g)||[])].slice(0,60).map(u=>{ const i=new Image(); i.decoding="async"; i.src=u; return i; }); }catch{} requestAnimationFrame(()=>{ window.MA_SP0=performance.now(); }); let t=null; try{ t=localStorage.getItem("theme"); }catch{} const osc=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches; document.querySelectorAll("meta[name=theme-color]").forEach(x=>{ x.dataset.o=x.content; x.content=osc?"#2B2B29":"#18211C"; }); } } if(!document.documentElement.classList.contains("m-tel")&&matchMedia("(pointer:coarse)").matches){ const vp=document.getElementById("m-vp"), sw=screen.width, sh=screen.height, tab=()=>{ const w=matchMedia("(orientation:landscape)").matches?Math.max(sw,sh):Math.min(sw,sh); vp.content=w<1000?"width=1024,viewport-fit=cover":"width=device-width,initial-scale=1,viewport-fit=cover"; }; tab(); matchMedia("(orientation:landscape)").addEventListener("change",tab); }   /* tabletas (iPad mini, iPad en vertical): el diseño del PC a 1024 de ancho, encogido para caber; a su ancho real, la barra y los titulares se rompían */
+  /* v855 · ventanas del PC de menos de 760 px: el mismo diseño a 1024 de ancho, encogido (como en el iPad), en lugar de cortarse. El navegador del PC no hace caso
+     al «viewport», así que se encoge con «zoom» y las reglas @media de anchos se recalculan a esa escala (si no, a 600 px saltaría el diseño antiguo de pantallas estrechas) */
+  if(!document.documentElement.classList.contains("m-tel")&&!matchMedia("(pointer:coarse)").matches){ const R=document.documentElement, BASE=1024, LIM=760, orig=new WeakMap();
+    const medias=z=>{ for(const sh of document.styleSheets){ let rs; try{ rs=sh.cssRules; }catch{ continue; } for(const r of rs){ if(!(r instanceof CSSMediaRule)) continue; let o=orig.get(r); if(o===undefined){ o=/width/.test(r.media.mediaText)?r.media.mediaText:""; orig.set(r,o); } if(!o) continue;
+      const t=z===1?o:o.replace(/(m(?:in|ax)-width)\s*:\s*([\d.]+)px/g,(m,k,n)=>`${k}: ${(n*z).toFixed(3)}px`); if(r.media.mediaText!==t) r.media.mediaText=t; } } };
+    const ajusta=()=>{ const w=innerWidth, z=w<LIM?w/BASE:1; if(z===(window.PCZ||1)&&!(z!==1&&R.style.zoom==="")) { if(z!==1) medias(z); return; } R.style.zoom=z===1?"":String(z); R.classList.toggle("pc-z",z!==1); window.PCZ=z; medias(z); };
+    ajusta(); addEventListener("DOMContentLoaded",()=>medias(window.PCZ||1)); addEventListener("resize",ajusta); } try{ const t=localStorage.getItem("theme"); if(t==="dark"||t==="light") document.documentElement.dataset.theme=t; }catch{}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-display-UcCo3FwrK3iLTcviYwY.woff2" as="font" type="font/woff2" crossorigin>
@@ -1587,7 +1594,7 @@ body:has(#dot.busy) :is(.marca-l,.nav-logo) circle:last-child{transform-box:fill
   /* v482 · la agenda del Calendario */
   .gxag{display:block}
   /* v480: el detalle vuelve a su ancho (el de la columna de la app, 1440 px como mucho), igual que la portada */
-  .gx-t{margin:0 0 40px;font-size:clamp(26px,calc(10px + 1.95vw),38px);line-height:1.21;height:2.42em;overflow:visible;font-weight:600;letter-spacing:-.028em;max-width:none;color:var(--ink)}
+  .gx-t{margin:0 0 40px;font-size:clamp(26px,calc(10px + 1.95vw),38px);font-size:round(nearest,clamp(26px,calc(10px + 1.95vw),38px),1px);line-height:1.21;height:2.42em;overflow:visible;font-weight:600;letter-spacing:-.028em;max-width:none;color:var(--ink)}
   .gx-t .l1,.gx-t .l2{display:block;white-space:nowrap;line-height:1.21;height:1.21em}
   .gx-t .l1 :not(.kw-m,.kw-m *),.gx-t .l2 *{line-height:inherit}   /* v479: nada dentro del titular (importes del modo privado incluidos) agranda la línea */
   .gx-t .l2{color:var(--ink3)}
@@ -1740,7 +1747,7 @@ body:has(#dot.busy) :is(.marca-l,.nav-logo) circle:last-child{transform-box:fill
 @media (min-width:700.99px){
   .gxan{display:block;background:var(--panel);border-radius:20px;padding:48px 48px 44px;margin:0 0 16px;color:var(--ink);box-sizing:border-box}
   .gxan-x{display:block}
-  .gxan-t{margin:0 0 40px;font-size:clamp(20px,calc(8px + 1.45vw),28px);line-height:1.25;font-weight:600;letter-spacing:-.022em;color:var(--ink)}
+  .gxan-t{margin:0 0 40px;font-size:clamp(20px,calc(8px + 1.45vw),28px);font-size:round(nearest,clamp(20px,calc(8px + 1.45vw),28px),1px);   /* v855 · H-30: titulares en píxeles enteros (a 1.280 px salían 34,96 y 26,56: algo borrosos sin retina) */line-height:1.25;font-weight:600;letter-spacing:-.022em;color:var(--ink)}
   .gxan-t > span{display:block;white-space:nowrap}.gxan-t > span + span{color:var(--ink3)}
   .gxan svg,#gxtr-c svg{display:block;overflow:visible}
   .gxan svg text,#gxtr-c svg text{font-family:inherit;font-variant-numeric:tabular-nums}
@@ -1881,6 +1888,7 @@ body:has(#dot.busy) :is(.marca-l,.nav-logo) circle:last-child{transform-box:fill
 .zpq1{font-size:12.5px;line-height:20px;color:var(--ink3)}
 .zpq2{font-size:17px;line-height:24px;font-weight:600;color:var(--ink)}
 .zpq3{font-size:calc(13px * var(--k,1));line-height:calc(20px * var(--k,1));color:var(--ink2);white-space:normal;text-wrap:pretty}
+.zpqs{display:flex;flex-direction:column;gap:8px;white-space:normal} .zpqt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden} .zpqt b{font-weight:600} .zpqt.pro b{color:var(--pos)} .zpqt.con b{color:var(--neg)}   /* v855 · H-23: tu tesis en «Por qué», hasta tres razones por lado, de dos líneas como mucho */
 .zls{position:absolute;display:flex;flex-direction:column;white-space:normal}
 .zls>div{display:grid;grid-template-columns:30px 1fr;font-size:calc(13px * var(--k,1));line-height:calc(20px * var(--k,1))}
 .zls .n{font-weight:600}
@@ -2357,7 +2365,7 @@ html body .top .zf-nbv{display:none!important}
   .gxan-h{font-size:17px}                                       /* 15 → 17: subtítulos de Análisis */
   .gxan-pg b{font-size:13px}                                    /* 15 → 13: importes de «Quién te paga más» */
   .gx-t2 b{font-size:15px}                                      /* 15 → 17 → 15 (v800): cifra de las casillas del mosaico, como en el radar */
-  #v-universo .gx-t2 b{font-size:15px}                          /* v794: 17 → 15 en el radar del Universo (el paso anterior de la escala) */
+  #v-universo .gx-t2 b{font-size:13px}                          /* v794: 17 → 15 en el radar del Universo. v855 · H-30: 15 → 13, dentro de la escala de la web (38, 28, 17, 13 y 12) */
   #zf-unikw,#zf-unikw > .kwr,#zf-unikw > .kwr > .kw{font-size:17px;line-height:22px}    /* 15 → 17: filtro de Universo, como los demás filtros */
   #v-analisis svg text[font-size="15"]{font-size:13px}          /* 15 → 13: cifras sobre las barras, como las demás */
   #v-resumen .zr .zr-ot span{font-size:17px}                    /* 15 → 17: casilla «Otras» del mapa */
@@ -2628,7 +2636,7 @@ html.m-tel[data-theme="dark"]{--m-tl:brightness(0) invert(1);--m-tlo:.9;--m-tlg:
 /* v707 · el año bajo el primer mes y bajo cada enero, y una raya fina donde empieza el año */
 #ma .m-cl{padding-bottom:13px}
 #ma .m-cl span{position:relative}
-#ma .m-cl span em{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-style:normal;font-weight:400;font-size:10px;line-height:12px;color:var(--m-ink3);white-space:nowrap}
+#ma .m-cl span em{position:absolute;left:0;top:14px;transform:none;font-style:normal;font-weight:400;font-size:10px;line-height:12px;color:var(--m-ink3);white-space:nowrap}
 #ma .m-cols>span{position:relative}
 #ma .m-cols>span.a::before{content:"";position:absolute;left:-2px;top:0;bottom:-1px;border-left:1px dashed var(--m-line)}
 #ma .m-ley{display:flex;flex-direction:column;gap:8px;margin-top:14px}
@@ -3277,6 +3285,12 @@ html.m-sub #ma .m-bar .m-lt{display:none}
 html.m-sub #m-lens{opacity:0}
 html.m-sub #ma-tabs button.on{color:inherit;font-weight:inherit}
 html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
+/* Lote 4 de la auditoría (v855) */
+/* H-14 · La flecha de las palabras que despliegan un menú: trazo proporcional a la letra (antes, 3 px fijos: en los títulos pequeños era una mancha) y algo más de aire */
+.kw i{border-right-width:max(1.5px,.08em);border-bottom-width:max(1.5px,.08em);margin-left:.24em}
+/* H-02 · Calendario: los días pasados, atenuados sin «opacity» en la casilla entera (la opacidad de grupo dejaba franjas de distinto tono) */
+.gx-d.pas{opacity:1;background:color-mix(in srgb,var(--gx-tile) 62%,transparent)}
+.gx-d.pas > *{opacity:.65}
 </style>
 
 <div id="m-sp" aria-hidden="true"><img class="sp-c" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' preserveAspectRatio='none'%3E%3Crect width='4' height='4' fill='%2318211C'/%3E%3C/svg%3E"><img class="sp-o" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' preserveAspectRatio='none'%3E%3Crect width='4' height='4' fill='%232B2B29'/%3E%3C/svg%3E"></div>
@@ -3972,7 +3986,8 @@ function drawEvo(){
   o.plugins.tooltip.itemSort=(a,b)=>a.datasetIndex-b.datasetIndex;
   const last=rows.map((_,i)=>i===rows.length-1?3.5:0);
   // HI-03 · la primera vez que el valor cruzó 50.000 € y 100.000 €: un punto hueco y la cifra en gris (si cae dentro del periodo)
-  const hitos=[50000,100000].map(T=>{ const i=all.findIndex((r,n)=>n>0&&r.v>=T&&all[n-1].v<T); const j=i>0?rows.indexOf(all[i]):-1; return j>=0?{j,T,t:(T/1000)+" mil\u202F€"}:null; }).filter(Boolean);
+  /* v855 · H-13: los mismos hitos que en Movimientos (movHitos), todos con su cifra; antes solo 50 y 100 mil, y el de 100 sin rótulo */
+  const hitos=movHitos(Math.max(0,...all.map(r=>r.v||0))).map(T=>{ const i=all.findIndex((r,n)=>n>0&&r.v>=T&&all[n-1].v<T); const j=i>0?rows.indexOf(all[i]):-1; return j>=0?{j,T,t:nf(0).format(T/1000)+" mil\u202F€"}:null; }).filter(Boolean);
   // v509: dónde cruza de verdad la curva dibujada (la misma curva de Bézier que pinta Chart.js entre los dos cierres de mes) la altura de la cifra
   const evoCruce=(p0,p1,yT)=>{ if(!p0) return p1; const c1x=p0.cp2x??p0.x, c1y=p0.cp2y??p0.y, c2x=p1.cp1x??p1.x, c2y=p1.cp1y??p1.y, B=(a,b,c,d,t)=>{ const u=1-t; return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d; };
     let ta=0, ya=p0.y; for(let k=1;k<=400;k++){ const t=k/400, y=B(p0.y,c1y,c2y,p1.y,t); if(y<=yT){ const f=ya===y?0:(ya-yT)/(ya-y), tt=ta+(t-ta)*f; return {x:B(p0.x,c1x,c2x,p1.x,tt),y:yT}; } ta=t; ya=y; } return p1; };
@@ -3980,7 +3995,7 @@ function drawEvo(){
     beforeDatasetsDraw(c){ const p=c.$p??1; if(p>=1) return; const a=c.chartArea; c.ctx.save(); c.ctx.beginPath(); c.ctx.rect(0,0,a.left+(a.right-a.left+8)*p,c.height); c.ctx.clip(); },
     afterDatasetsDraw(c){ const m=c.getDatasetMeta(0), x=c.ctx, a=c.chartArea;
       hitos.forEach(h=>{ const p1=m.data[h.j]; if(!p1) return; const pt=evoCruce(m.data[h.j-1],p1,c.scales.y.getPixelForValue(h.T)); x.save(); x.beginPath(); x.arc(pt.x,pt.y,3.5,0,Math.PI*2); x.fillStyle=varCss("--panel"); x.fill(); x.lineWidth=1.5; x.strokeStyle=varCss("--ink3"); x.stroke();
-        if(!c.scales.y.ticks.some(k=>Math.abs(k.value-h.T)<.5)){ x.font=`500 11px ${FONT}`; x.fillStyle=varCss("--ink3"); const w=x.measureText(h.t).width;
+        { x.font=`500 11px ${FONT}`; x.fillStyle=varCss("--ink3"); const w=x.measureText(h.t).width;
         // arriba a la izquierda del punto (la línea llega desde abajo); si no cabe, encima y centrada
         if(pt.x-8-w>=a.left&&pt.y-16>=a.top){ x.textBaseline="bottom"; x.fillText(h.t,pt.x-8-w,pt.y-5); }
         else { const tx=Math.max(a.left,Math.min(pt.x-w/2,a.right-w)); x.textBaseline=pt.y-14>a.top?"bottom":"top"; x.fillText(h.t,tx,pt.y-14>a.top?pt.y-8:pt.y+8); } }
@@ -4016,7 +4031,7 @@ function trayProj(s){ const T=DATA.tray, h=DATA.horizon, cur=DATA.curYear, until
     const p=out[i-1], ini=p&&isNum(p.val)?p.val:0, g=r.y<=until&&isNum(r.divs)?r.divs:ini*s.dy, k=tax(g), re=s.stop===0||r.y<s.stop, val=ini*(1+s.growth)+s.saving+(re?g*(1-k):0);
     out.push({y:r.y, age:r.age, acc:(p&&isNum(p.acc)?p.acc:0)+s.saving, val, divs:g, net:g/12*(1-k), ti:ini?(val-s.saving)/ini-1:null, re}); });
   return out; }
-const VER="v854";   // la versión publicada, en el pie
+const VER="v855";   // la versión publicada, en el pie
 // supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 let traySup=null, traySup0=null, trayRaf=0, trayArrastre=false, trayPendiente=false;
 // COD-14: mientras arrastras un deslizador, la recarga no lo sustituye; al soltarlo, se pone al día
@@ -4206,6 +4221,8 @@ const coCell=(name,tk,extra="")=>{ name=cname(tk,name); const b=`<b title="${esc
 const shares=v=>isNum(v)?nf(v%1?2:0).format(v):"";
 // precio de mercado (o tu valor razonable por acción): no dice cuánto tienes, así que el modo privado no lo tapa
 const precioVisible=(v,cur)=>{ const s=money(v,cur); return s?`<span class="npv">${s}</span>`:""; };
+// v855 · H-20: en la tabla de Universo, sin céntimos de 1.000 en adelante («13.419 CHF»), como los euros de Resumen, para que la cifra no toque la columna de al lado
+const precioTabla=(v,cur)=>{ const s=money(v,cur,isNum(v)&&Math.abs(v)>=1000?0:2); return s?`<span class="npv">${s}</span>`:""; };
 const infoBtn=(note,k)=>note?`<button type="button" class="info" data-note="${esc(note)}" data-k="${esc(k)}" aria-label="Ver comentario"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 5.4v3.4M6 3.3v.05" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`:"";
 // «Todo»: compras, ventas (una por orden, aunque cierre varias compras), dividendos ya cobrados, aportaciones y ajustes, por fecha
 const MESL=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
@@ -4380,10 +4397,10 @@ const PCOLS=[
   {k:"name",l:"Empresa",r:"main",left:1,f:r=>`<div class="co">${logoBare(r.name,r.ticker)}<b title="${esc(r.ticker)}">${esc(r.name||r.ticker)}</b></div>`},
   {k:"country",l:"País",ctr:1,f:r=>r.country?`<span title="${esc(ctryN(r.country))}">${flagHtml(r.country)}<span class="vh">${esc(ctryN(r.country))}</span></span>`:""},
   {k:"ind",l:"Industria",left:1,f:r=>esc(r.ind||"")},
-  {k:"price",l:"Cotización",r:"sub",g:"real",f:r=>precioVisible(r.price,r.cur)},
+  {k:"price",l:"Cotización",r:"sub",g:"real",f:r=>precioTabla(r.price,r.cur)},
   {k:"multNow",l:"Múltiplo hoy",hs:1,g:"real",cab:1,sv:r=>{ const m=r.val&&r.val.multNow; return isNum(m)?m:null; },f:r=>{ const m=r.val&&r.val.multNow; return isNum(m)?multiplo(m):""; }},   /* v753: el múltiplo de hoy, tal cual sale en tu hoja (Valoración); sin dato o con error, raya */
   {k:"today",l:()=>sesion().closed?"Sesión":"Hoy",g:"real",mx:1,f:r=>pctSigno(r.today)},
-  {k:"fv",l:"Valor",hs:1,g:"est",sep:1,f:r=>precioVisible(r.fv,r.cur)},
+  {k:"fv",l:"Valor",hs:1,g:"est",sep:1,f:r=>precioTabla(r.fv,r.cur)},
   {k:"irrExp",l:"TIR",g:"est",mx:1,f:r=>tirP(r.irrExp)},
   {k:"req",l:"Exigida",hs:1,g:"est",f:r=>r.req>0?pct(r.req):""},
   {k:"margin",l:"Margen",r:"amt",g:"est",f:r=>!isNum(r.margin)?`<span class="mute">—</span>`:`<span class="mg-c">${margenBarra(r.margin)}<span class="mg-n ${clsM(r.margin)}">${puntosPct(r.margin)}</span></span>`},
@@ -4778,7 +4795,7 @@ renderAct=()=>{ calSync(); gxPinta(); };   // v698: sin el calendario antiguo de
 const tabY={};   // cada pestaña recuerda hasta dónde habías bajado (pulsar la que ya estás, arriba del todo)
 // v478 · GC-01 (v479: altura fija a cualquier ancho y con cualquier opción; Universo con 15 por lado y colores según el periodo; v481: escalones por periodo y nombre al pasar el ratón): en el PC, cada pestaña abre con su portada (un titular de dos líneas como mucho y un dibujo propio), en blanco y a todo
 // lo ancho; debajo, el detalle en crema a 1200 px. La palabra subrayada del titular es el selector
-const GX_NEG={};   /* v735: vacío; American Express ya tiene logo de solo letras (v486: «solo las letras» para el mosaico) */
+const GX_NEG={"NYSE:MA":"logos/nyse-ma-circulos.webp"};   /* v735: American Express ya tiene logo de solo letras (v486: «solo las letras» para el mosaico). v855 · H-25: Mastercard, en los mosaicos, solo sus dos círculos (el izquierdo entero y el derecho a media tinta), del color del texto: con el texto «mastercard» era un punto gris con letras que no se leían */
 const gxSrc=t=>GX_NEG[t]||logoSrc(t), gxF=t=>GX_NEG[t]?1:logoF(t);
 const LOGO_R={"logos/nyse-nu-ancho.webp":1.81,"logos/etr-sap-ancho.webp":2.02,"logos/nyse-dis-ancho.webp":2.37,"logos/nasdaq-wmt-ancho.webp":4.25,"logos/swx-lisp-ancho.webp":3.48,"logos/sto-atco-a-ancho.webp":2.08,"logos/swx-cfr-ancho.webp":16.18,"logos/nasdaq-amd-ancho.webp":4.19,"logos/nyse-apo-ancho.webp":6.08,"logos/nasdaq-ant-ancho.webp":8.87,"logos/nasdaq-isrg-ancho.webp":3.72,"logos/lon-bats-ancho.webp":2.93,"logos/bme-itx-ancho.webp":4.95,"logos/nyse-jnj-ancho.webp":10.68,"logos/nyse-mcd-ancho.webp":1.46,"logos/nasdaq-sbux-ancho.webp":4.02,"logos/epa-el-ancho.webp":9.18,"logos/tse-cp-ancho.webp":4.71,"logos/epa-ker-ancho.webp":2.99,"logos/etr-db1-ancho.webp":3.57,"logos/nasdaq-lin-ancho.webp":3.47,"logos/bit-cpr-ancho.webp":12.79,"logos/nyse-el-ancho.webp":1.67,"logos/ams-micc-ancho.webp":2.89,"logos/nyse-hsy-ancho.webp":3.53,"logos/bme-puig-ancho.webp":3.45,"logos/tse-cnq-ancho.webp":2.27,"logos/nyse-baba-ancho.webp":7.76,"logos/nasdaq-cost-ancho.webp":3.61,"logos/nyse-dhr-ancho.webp":1.84,"logos/epa-bn-ancho.webp":3.17,"logos/bit-race-ancho.webp":4.49,"logos/tse-ffh-ancho.webp":2.74,"logos/nyse-lmt-ancho.webp":4.15,"logos/nyse-ma-ancho.webp":1.29,"logos/nyse-mco-ancho.webp":6.0,"logos/nasdaq-mdlz-ancho.webp":4.17,"logos/nasdaq-nflx-ancho.webp":3.7,"logos/ams-una-ancho.webp":4.66,"logos/nyse-mkl-ancho.webp":5.96,"logos/bme-red-ancho.webp":3.91,"logos/bme-ibe-ancho.webp":4.04,"logos/epa-ri-ancho.webp":2.72,"logos/hel-sampo-ancho.webp":8.18,"logos/epa-su-ancho.webp":3.38,"logos/nyse-tdg-ancho.webp":5.18,"logos/nyse-tmo-ancho.webp":4.66,"logos/epa-saf-ancho.webp":4.76,"logos/nyse-stvn-ancho.webp":4.43,"logos/nyse-mtd-ancho.webp":8.65,"logos/epa-erf-ancho.webp":5.06,"logos/etr-muv2-ancho.webp":4.31,"logos/nasdaq-pep-ancho.webp":3.28,"logos/bme-log-ancho.webp":3.98,"logos/nyse-spot-ancho.webp":3.2,"logos/nasdaq-tsla-ancho.webp":0.77,"logos/lon-rr-ancho.webp":0.62,"logos/lon-wosg-ancho.webp":0.93,"logos/nyse-zts-ancho.webp":2.65,"logos/nasdaq-pool-ancho.webp":7.89,"logos/nasdaq-spcx-ancho.webp":8.11,"logos/bme-fer-ancho.webp":4.57,"logos/nasdaq-ibkr-ancho.webp":3.47,"logos/nasdaq-msft-ancho.webp":4.69,"logos/nyse-bam-ancho.webp":3.67,"logos/eli-cor-ancho.webp":6.04,"logos/nasdaq-cme-ancho.webp":6.72,"logos/nyse-ba-ancho.webp":4.37,"logos/bme-ams-ancho.webp":7.44,"logos/etr-alv-ancho.webp":4.02,"logos/epa-air-ancho.webp":5.39,"logos/nasdaq-abnb-ancho.webp":3.2,"logos/epa-ai-ancho.webp":5.2,"logos/bme-aena-ancho.webp":2.12,"logos/etr-ads-ancho.webp":1.49,"logos/nasdaq-meli-ancho.webp":3.95,"logos/ams-wkl-ancho.webp":6.25,"logos/nyse-mo-ancho.webp":2.63,"logos/nyse-ge-ancho.webp":4.25,"logos/tse-csu-ancho.webp":3.24,"logos/nyse-de-ancho.webp":1.51,"logos/nasdaq-bkng-ancho.webp":6.0,"logos/nyse-pm-ancho.webp":4.35,"logos/nasdaq-nvda-ancho.webp":5.26,"logos/nyse-axp-ancho.webp":3.08,"logos/bit-bc-ancho.webp":3.38,"logos/nyse-hei-a-ancho.webp":6.43,"logos/swx-nesn-ancho.webp":3.53,"logos/lon-lseg-ancho.webp":3.0,"logos/nasdaq-adbe-ancho.webp":3.98,"logos/nasdaq-amzn-ancho.webp":3.32,"logos/ams-asml-ancho.webp":3.57,"logos/nasdaq-asts-ancho.webp":2.1,"logos/bme-bbva-ancho.webp":3.35,"logos/nyse-bn-ancho.webp":6.67,"logos/lon-dge-ancho.webp":4.66,"logos/nasdaq-googl-ancho.webp":3.03,"logos/nyse-ko-ancho.webp":3.18,"logos/epa-mc-ancho.webp":4.21,"logos/nasdaq-meta-ancho.webp":4.97,"logos/vie-nto-ancho.webp":4.05,"logos/epa-or-ancho.webp":5.52,"logos/epa-rms-ancho.webp":1.72,"logos/nyse-spgi-ancho.webp":4.62,"logos/nasdaq-txn-ancho.webp":8.04,"logos/nyse-uber-ancho.webp":2.88,"logos/bme-vid-ancho.webp":4.31,"logos/bme-vis-ancho.webp":2.32};   // v494: proporción ancho/alto de cada logo ancho
 const LOGO_TI={"logos/nyse-nu-ancho.webp":0.501,"logos/etr-sap-ancho.webp":0.459,"logos/nyse-dis-ancho.webp":0.24,"logos/nasdaq-wmt-ancho.webp":0.27,"logos/swx-lisp-ancho.webp":0.156,"logos/sto-atco-a-ancho.webp":0.562,"logos/swx-cfr-ancho.webp":0.253,"logos/nasdaq-amd-ancho.webp":0.499,"logos/nyse-apo-ancho.webp":0.223,"logos/nasdaq-ant-ancho.webp":0.469,"logos/nasdaq-isrg-ancho.webp":0.176,"logos/lon-bats-ancho.webp":0.27,"logos/bme-itx-ancho.webp":0.526,"logos/nyse-jnj-ancho.webp":0.397,"logos/nyse-mcd-ancho.webp":0.332,"logos/nasdaq-sbux-ancho.webp":0.25,"logos/epa-el-ancho.webp":0.443,"logos/tse-cp-ancho.webp":0.633,"logos/epa-ker-ancho.webp":0.086,"logos/etr-db1-ancho.webp":0.345,"logos/nasdaq-lin-ancho.webp":0.338,"logos/bit-cpr-ancho.webp":0.559,"logos/nyse-el-ancho.webp":0.183,"logos/ams-micc-ancho.webp":0.253,"logos/nyse-hsy-ancho.webp":0.591,"logos/bme-puig-ancho.webp":0.306,"logos/tse-cnq-ancho.webp":0.31,"logos/nyse-baba-ancho.webp":0.475,"logos/nasdaq-cost-ancho.webp":0.608,"logos/nyse-dhr-ancho.webp":0.27,"logos/epa-bn-ancho.webp":0.392,"logos/bit-race-ancho.webp":0.488,"logos/tse-ffh-ancho.webp":0.175,"logos/nyse-lmt-ancho.webp":0.1,"logos/nyse-ma-ancho.webp":0.722,"logos/nyse-mco-ancho.webp":0.63,"logos/nasdaq-mdlz-ancho.webp":0.408,"logos/nasdaq-nflx-ancho.webp":0.457,"logos/ams-una-ancho.webp":0.303,"logos/nyse-mkl-ancho.webp":0.393,"logos/bme-red-ancho.webp":0.35,"logos/bme-ibe-ancho.webp":0.288,"logos/epa-ri-ancho.webp":0.16,"logos/hel-sampo-ancho.webp":0.343,"logos/epa-su-ancho.webp":0.34,"logos/nyse-tdg-ancho.webp":0.387,"logos/nyse-tmo-ancho.webp":0.335,"logos/epa-saf-ancho.webp":0.261,"logos/nyse-stvn-ancho.webp":0.157,"logos/nyse-mtd-ancho.webp":0.591,"logos/epa-erf-ancho.webp":0.266,"logos/etr-muv2-ancho.webp":0.285,"logos/nasdaq-pep-ancho.webp":0.288,"logos/bme-log-ancho.webp":0.269,"logos/nyse-spot-ancho.webp":0.357,"logos/nasdaq-tsla-ancho.webp":0.199,"logos/lon-rr-ancho.webp":0.709,"logos/lon-wosg-ancho.webp":0.218,"logos/nyse-zts-ancho.webp":0.339,"logos/nasdaq-pool-ancho.webp":0.544,"logos/nasdaq-spcx-ancho.webp":0.251,"logos/bme-fer-ancho.webp":0.385,"logos/nasdaq-ibkr-ancho.webp":0.315,"logos/nasdaq-msft-ancho.webp":0.382,"logos/nyse-bam-ancho.webp":0.341,"logos/eli-cor-ancho.webp":0.356,"logos/nasdaq-cme-ancho.webp":0.338,"logos/nyse-ba-ancho.webp":0.234,"logos/bme-ams-ancho.webp":0.488,"logos/etr-alv-ancho.webp":0.368,"logos/epa-air-ancho.webp":0.566,"logos/nasdaq-abnb-ancho.webp":0.247,"logos/epa-ai-ancho.webp":0.33,"logos/bme-aena-ancho.webp":0.222,"logos/etr-ads-ancho.webp":0.388,"logos/nasdaq-meli-ancho.webp":0.365,"logos/ams-wkl-ancho.webp":0.202,"logos/nyse-mo-ancho.webp":0.48,"logos/nyse-ge-ancho.webp":0.235,"logos/tse-csu-ancho.webp":0.372,"logos/nyse-de-ancho.webp":0.346,"logos/nasdaq-bkng-ancho.webp":0.38,"logos/nyse-pm-ancho.webp":0.262,"logos/nasdaq-nvda-ancho.webp":0.415,"logos/nyse-axp-ancho.webp":0.398,"logos/bit-bc-ancho.webp":0.087,"logos/nyse-hei-a-ancho.webp":0.669,"logos/swx-nesn-ancho.webp":0.293,"logos/lon-lseg-ancho.webp":0.317,"logos/nasdaq-adbe-ancho.webp":0.567,"logos/nasdaq-amzn-ancho.webp":0.41,"logos/ams-asml-ancho.webp":0.545,"logos/nasdaq-asts-ancho.webp":0.422,"logos/bme-bbva-ancho.webp":0.391,"logos/nyse-bn-ancho.webp":0.499,"logos/lon-dge-ancho.webp":0.456,"logos/nasdaq-googl-ancho.webp":0.297,"logos/nyse-ko-ancho.webp":0.364,"logos/epa-mc-ancho.webp":0.307,"logos/nasdaq-meta-ancho.webp":0.403,"logos/vie-nto-ancho.webp":0.468,"logos/epa-or-ancho.webp":0.278,"logos/epa-rms-ancho.webp":0.224,"logos/nyse-spgi-ancho.webp":0.424,"logos/nasdaq-txn-ancho.webp":0.241,"logos/nyse-uber-ancho.webp":0.389,"logos/bme-vid-ancho.webp":0.34,"logos/bme-vis-ancho.webp":0.221};   // v829: la tinta de cada logo ancho (gxTinta), medida de antemano; así se pinta a su tamaño desde el principio, sin salir grande y encogerse. Si falta, se mide al cargarlo
@@ -4806,14 +4823,14 @@ function gxSolK(src,im,so){ try{ const R=im.naturalWidth/im.naturalHeight||1, w=
 function gxSilH(src,t,W,H){ const so=gxSol(src,t), k=so&&gxSolC.get(src);
   if(so&&!k) return `<img class="gxsol sol-${so}" src="${src}" alt="" style="width:${W}px;height:${H}px">`;
   return k?`<span class="gxsil ${k}" style="width:${W}px;height:${H}px"></span>`:`<span class="gxsil" style="width:${W}px;height:${H}px;-webkit-mask-image:url('${src}');mask-image:url('${src}')"></span>`; }
-const gxSolM=new Map(); let gxSolT=0; const GX_SIL=new Set(["NYSE:BN","NYSE:BAM","NASDAQ:MSFT"]);   // v485: logos que van siempre como silueta (la barra de Brookfield). v853: y los cuatro cuadros de Microsoft, de un solo color (con el corte de contraste salían en cuatro grises)
+const gxSolM=new Map(); let gxSolT=0; const GX_SIL=new Set(["NYSE:BN","NYSE:BAM","NASDAQ:MSFT","NYSE:MA"]);   // v485: logos que van siempre como silueta (la barra de Brookfield). v853: y los cuatro cuadros de Microsoft, de un solo color (con el corte de contraste salían en cuatro grises)
 function gxSol(src,t){ if(!src||GX_SIL.has(t)) return false; if(gxSolM.has(src)) return gxSolM.get(src); gxSolM.set(src,false); const im=new Image();
   im.onload=()=>{ try{ const c=document.createElement("canvas"), w=c.width=48, h=c.height=48, x=c.getContext("2d"); x.drawImage(im,0,0,w,h); const d=x.getImageData(0,0,w,h).data;
     let x0=w,x1=-1,y0=h,y1=-1; for(let y=0;y<h;y++) for(let i=0;i<w;i++) if(d[(y*w+i)*4+3]>40){ if(i<x0)x0=i; if(i>x1)x1=i; if(y<y0)y0=y; if(y>y1)y1=y; }
     let op=0,tot=0,lum=0; for(let y=y0;y<=y1;y++) for(let i=x0;i<=x1;i++){ tot++; const q=(y*w+i)*4; if(d[q+3]>40){ op++; lum+=(.2126*d[q]+.7152*d[q+1]+.0722*d[q+2])/255; } }
     if(tot&&op/tot>0.62){ const so=lum/op<.45?"d":"l"; gxSolK(src,im,so); gxSolM.set(src,so);   // v481: relleno oscuro o claro
  clearTimeout(gxSolT); gxSolT=setTimeout(()=>{ gxPinta(); try{ zfMapa(); }catch(_){} try{ maMapa(); }catch(_){} },80); } /* v843: también los mosaicos del día (PC y móvil) */ }catch(e){} }; im.src=src; return false; }
-function gxLogo(t,w,h,{ancho=false,cls="",sinF=false}={}){ const wide=ancho&&LOGO_ANCHO[t], src=wide||gxSrc(t); if(!src) return "";
+function gxLogo(t,w,h,{ancho=false,cls="",sinF=false}={}){ const wide=ancho&&!GX_NEG[t]&&LOGO_ANCHO[t], src=wide||gxSrc(t); if(!src) return "";
   const lf=wide||sinF?1:gxF(t); const so=gxSol(src,t); return `<span class="gxl ${so?"sol sol-"+so:""} ${cls}" style="width:${w}px;height:${h}px"><img src="${src}" alt="" style="transform:scale(${lf})"></span>`; }
 function gxSil(t,w,h,mw,mh){ const src=gxSrc(t); if(!src) return ""; const lf=gxF(t);   // el logo en el color del texto de su casilla, como en el mapa de Resumen
   // v500: la corrección óptica de cada logo entra en su tamaño y nunca pasa del hueco que le queda (antes se aplicaba después y podía salirse)
@@ -4839,8 +4856,8 @@ function gxSilA(t,w,h,mw,mh,cw,ch,pq){ return (cw&&gxSilW(t,Math.min(cw-20,150),
 function gxKw(id,txt,ops){ return `<span class="kwr"><button type="button" class="kw" data-kw="${id}" aria-haspopup="menu" aria-expanded="false">${txt}<i aria-hidden="true"></i></button><span class="kw-m" role="menu" hidden>${ops.map(o=>`<button type="button" role="menuitemradio" data-kw="${id}" data-o="${o.k}" aria-checked="${!!o.on}"${o.dis?" disabled":""}>${o.t}<em>${o.n??""}</em></button>`).join("")}</span></span>`; }
 const gxH=(l1,l2)=>`<h2 class="gx-t"><span class="l1">${l1}</span><span class="l2">${l2}</span></h2>`;   // v479: siempre dos líneas
 function gxSec(vid){ const v=$(vid); let s=v.querySelector(":scope > .gx3"); if(!s){ s=document.createElement("section"); s.className="gx3"; v.prepend(s); }
-  v.classList.add("gxv"); const w=document.querySelector(".wrap").getBoundingClientRect(), dw=document.documentElement.clientWidth;
-  s.style.marginLeft=-w.left+"px"; s.style.marginRight=-(dw-w.right)+"px"; s.style.paddingLeft=w.left+"px"; s.style.paddingRight=(dw-w.right)+"px"; return s; }
+  v.classList.add("gxv"); const w=document.querySelector(".wrap").getBoundingClientRect(), dw=document.documentElement.clientWidth, k=window.PCZ||1;   // v855: con la ventana estrecha encogida, las medidas de la pantalla, a la escala del diseño
+  const L=w.left/k, Rr=(dw-w.right)/k; s.style.marginLeft=-L+"px"; s.style.marginRight=-Rr+"px"; s.style.paddingLeft=L+"px"; s.style.paddingRight=Rr+"px"; return s; }
 function gxPega(s){ const hd=document.querySelector(".top"); if(!hd) return; if(scrollY===0){ s.style.marginTop="0px"; const g=s.getBoundingClientRect().top-hd.getBoundingClientRect().bottom; if(g>0&&g<60) GX.gap=g; }   // la portada, pegada a la barra de arriba
   if(GX.gap!=null) s.style.marginTop=-GX.gap+"px"; }
 
@@ -4868,7 +4885,7 @@ function gxAna(){ const s=gxSec("v-analisis"), pos=DATA.pos.filter(p=>!p.isOptio
   let html="";
   baldas.forEach((B,bi)=>{ let x=0; const y=bi*SH;
     B.forEach(G=>{ const x0=x, base=sum(G.ps,p=>wd(p,k)), fx=(gws(G,k)-(G.ps.length-1)*GT)/base;
-      G.ps.forEach((p,i)=>{ const w=wd(p,k)*fx, pc=gxP(p.weight/tw,1), lw0=Math.min(160,Math.round(w*.8)), lh0=/RMS/.test(p.ticker)?44:30, wide=LOGO_ANCHO[p.ticker]&&w>=90&&Math.min(lh0,lw0/(LOGO_R[LOGO_ANCHO[p.ticker]]||3))>=15, lw=wide?lw0:57, lh=wide?lh0:33;   // v494: el ancho solo si el logo queda con 15 px de alto o más (Hermès, apilado, algo más alto)
+      G.ps.forEach((p,i)=>{ const w=wd(p,k)*fx, pc=gxP(p.weight/tw,1), lw0=Math.min(160,Math.round(w*.8)), lh0=/RMS/.test(p.ticker)?44:30, wide=!GX_NEG[p.ticker]&&LOGO_ANCHO[p.ticker]&&w>=90&&Math.min(lh0,lw0/(LOGO_R[LOGO_ANCHO[p.ticker]]||3))>=15, lw=wide?lw0:57, lh=wide?lh0:33;   // v494: el ancho solo si el logo queda con 15 px de alto o más (Hermès, apilado, algo más alto)
         html+=`<button type="button" class="gx-tile" data-t="${esc(p.ticker)}" title="${esc(p.name)} · ${pc}" style="left:${x.toFixed(1)}px;top:${y}px;width:${w.toFixed(1)}px;height:${TH}px">${gxLogo(p.ticker,lw,lh,{ancho:wide})}<em>${pc}</em></button>`;
         x+=w+(i<G.ps.length-1?GT:0); });
       html+=`<div class="gx-rule" style="left:${x0.toFixed(1)}px;top:${y+TH+10}px;width:${(x-x0).toFixed(1)}px"></div><div class="gx-grp" style="left:${x0.toFixed(1)}px;top:${y+TH+17}px;width:${Math.min(x-x0+GG,W-x0).toFixed(1)}px">${esc(G.k)}<span>${gxP(G.w,1)}</span></div>`;
@@ -5286,7 +5303,7 @@ const zfOpcion=t=>{ const o=DATA.pos.find(x=>x.ticker===t&&x.isOption); if(!o) r
   const sub=o.meta&&o.meta.ticker?DATA.pre.find(x=>x.ticker===o.meta.ticker)||o.meta:null;
   return {o,sub,tipo:m?m[2].toUpperCase():null,strike:m?parseFloat(m[3].replace(",",".")):null,vence:m?new Date(2000+ +m[6],MS.indexOf(m[5].toUpperCase())/3,+m[4]):null}; };
 // medidas: la ventana mide siempre 1600 × 980; si la pantalla es más pequeña, se ve entera a escala (nunca cambia el reparto)
-const zfDim=()=>{ const tb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||0; const z=Math.max(.5,Math.min(1,(innerWidth-48)/1600,(innerHeight-32)/980)); return {z,alto:false,sube:Math.round(980*z)>innerHeight-tb-48}; };
+const zfDim=()=>{ const tb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||0; const z=Math.max(.5,Math.min(1,(innerWidth/(window.PCZ||1)-48)/1600,(innerHeight/(window.PCZ||1)-32)/980));   /* v855: en una ventana estrecha del PC (encogida con zoom), con el ancho a esa escala */ return {z,alto:false,sube:Math.round(980*z)>innerHeight-tb-48}; };
 let zfCv=null; const zfMide=(s,px=13,w=400)=>{ zfCv=zfCv||document.createElement("canvas").getContext("2d"); zfCv.font=`${w} ${px}px ${getComputedStyle(document.body).fontFamily}`; return zfCv.measureText(zfTx(s).replace(/&nbsp;/g," ")).width; };
 
 // logos: hueco fijo de 200 × 80, siempre en tinta. Logo ancho si su proporción es de 5:1 o menos; si es más alargado y tiene símbolo
@@ -5587,18 +5604,28 @@ function zfFicha(t,D){
     const b2=zfBarras(RX0,T1,RW,"Múltiplo",caja,"",[["Hoy",isNum(V.multNow)&&V.multNow>0?V.multNow:null,"fg"],["Tu salida",mult,"fi"]],v=>multiplo(v));
     h+=b1.h+b2.h; g+=b1.g+b2.g;
     h+=zC(LX0,Y2,FW,H2,"Por qué"); const colw=(FW-56-48)/2;
+    /* v855 · H-23: si los dos textos son cortos y dejan media tarjeta vacía, abajo va lo principal de tu tesis (la primera razón a favor y el mayor
+       riesgo, de la pestaña Tesis de tu hoja). Se calcula cuántas líneas ocupan (unos 6,6 px por letra a 13 px) y solo entra si sobra sitio de verdad */
+    const cpl=Math.max(20,Math.floor(colw/6.6)), lin=tx=>zfLineas(tx).reduce((t,l)=>t+Math.max(1,Math.ceil(l.length/cpl)),0);
+    const txH=Math.max(1,lin(V.multTxt),lin(V.retTxt))*20, yT=Y2+118+txH+44, libre=txH+20, conTes=(pro.length||con.length)&&ZG.YB-28-yT>=46+2*48;
     [["Múltiplo de salida",multiplo(mult),V.multTxt],["TIR exigida",tipoPct(req),V.retTxt]].forEach(([k,f,tx],i)=>{ const x=LX0+28+i*(colw+48);
-      h+=zT(x,Y2+64,k,"zpq1")+zT(x,Y2+84,f||"—","zpq2")+`<div class="zq zpq3 zfit" data-h="${ZG.YB-28-(Y2+118)}" style="left:${zr(x)}px;top:${Y2+118}px;width:${zr(colw)}px">${tx?zfLineas(tx).map(esc).join("<br>"):'<span class="zvac">Sin escribir</span>'}</div>`; });
+      h+=zT(x,Y2+64,k,"zpq1")+zT(x,Y2+84,f||"—","zpq2")+`<div class="zq zpq3 zfit" data-h="${conTes?libre:ZG.YB-28-(Y2+118)}" style="left:${zr(x)}px;top:${Y2+118}px;width:${zr(colw)}px">${tx?zfLineas(tx).map(esc).join("<br>"):'<span class="zvac">Sin escribir</span>'}</div>`; });
+    if(conTes){ const par=t=>{ const p=zfPartes(t); return p.t?`<b>${esc(p.t)}.</b> ${esc(p.x)}`:esc(p.x); };
+      h+=`<div class="zsep" style="left:${LX0+28}px;width:${FW-56}px;top:${yT}px"></div>`;
+      const nMax=Math.max(1,Math.min(3,Math.floor((ZG.YB-28-(yT+46))/48)));   // hasta tres razones por lado, de dos líneas como mucho
+      [["A favor, de tu tesis",pro,"pro"],["En contra",con,"con"]].forEach(([k,xs,c],i)=>{ const x=LX0+28+i*(colw+48);
+        h+=zT(x,yT+20,k,"zpq1")+`<div class="zq zpqs" style="left:${zr(x)}px;top:${yT+46}px;width:${zr(colw)}px">${xs.length?xs.slice(0,nMax).map(t=>`<div class="zpq3 zpqt ${c}">${par(t)}</div>`).join(""):'<span class="zvac">Sin escribir</span>'}</div>`; }); }
     S.val=zFr(l1,l2)+h+zSvg(g); }
 
   // ── Proyección: la tabla de la hoja, lo que valdría cada año y la cuenta hasta el último año
   if(hay.pj){ let h="", g=""; const C=PJ.cols, isC=i=>/^CAGR/i.test(C[i]), ly=Math.max(...C.map((c,i)=>isC(i)?-1:i)), li=i=>/^LTM(\s|$)/i.test(String(C[i]).trim());
     const etq=l=>String(l).trim().replace(/^Free Cash Flow/i,"Flujo de caja").replace(/\s*\/\s*Acci[oó]n$/i," por acción").replace(/^Crecimiento YoY$/i,"Crecimiento").replace(/^Dividendos Descontados$/i,"Dividendo descontado").replace(/^Dividendos$/i,"Dividendo por acción").replace(/^Margen Free Cash Flow$/i,"Margen de flujo de caja");
     const sec=l=>/^(crecimiento|margen|dividendos? descontad)|\/\s*acci[oó]n$/i.test(String(l).trim()), pctR=l=>/^(crecimiento|margen)/i.test(String(l).trim()), porAc=l=>/\/\s*acci[oó]n$|^dividendos?( descontados?)?$/i.test(String(l).trim());
-    const hip=l=>/^(ventas|margen|acciones|dividendos?$)/i.test(String(l).trim());   // tus hipótesis: su CAGR, en verde
     const uni=l=>pctR(l)?"%":/^acciones/i.test(String(l).trim())?"millones":porAc(l)?sym:"M"+sym;
     const fm=(l,x,i)=>!isNum(x)?"":isC(i)?(pctR(l)?pct(x,1):sec(l)&&!porAc(l)?"":pct(x,1,true)):pctR(l)?pct(x,1):porAc(l)?numSigno(x,2):numSigno(x);
     const filas=PJ.rows.filter(o=>o.v.some((x,i)=>!isC(i)&&isNum(x)&&x!==0)), yr=Y2v?esc(String(Y2v.year??"")):esc(String(C[ly]||"")).split(/\s+/)[0];
+    /* v855 · H-23: la tarjeta de la tabla, del alto de la tabla (antes, 395 px fijos y la tabla acababa a la mitad); lo que sobra, para las dos de abajo */
+    const H1p=Math.min(H1,Math.max(200,58+46+filas.length*33+28)), Y2p=T1+H1p+(Y2-T1-H1), H2p=ZG.YB-Y2p;
     const prim=filas.filter(o=>!sec(o.l)), ps=[...filas].reverse().find(o=>/\/\s*acci[oó]n$/i.test(o.l)), vy=ps?ps.v[ly]:null, up=Y2v&&isNum(Y2v.price)&&isNum(price)?Y2v.price/price-1:null;
     const cuadra=Y2v&&isNum(vy)&&isNum(mult)&&isNum(Y2v.price)&&Math.abs(mult*vy-Y2v.price)/Math.abs(Y2v.price)<.03;
     let l1,l2="";
@@ -5606,29 +5633,31 @@ function zfFicha(t,D){
       l2=`${cuadra?`${esc(etq(ps.l))} de ${money(vy,cur,2)} por ${multiplo(mult)}: `:""}${isNum(Y2v.irr)?`un ${pct(Y2v.irr,1)} al año${isNum(Y2v.irrDiv)?`, un ${pct(Y2v.irrDiv,1)} con dividendos`:""}`:""}.`; l2=l2.charAt(0).toUpperCase()+l2.slice(1); if(l2===".") l2=""; }
     else l1=`Tu proyección para ${nom} hasta ${yr}.`;
     // la tabla: parejas (principal y secundaria en cursiva gris), raya fina solo entre parejas, columna de los últimos doce meses algo más oscura
-    const cab=(c,i)=>{ const s=String(c).trim(); if(isC(i)) return `<div>Crec. anual</div><div>${esc(s.replace(/^CAGR\s*/i,"").replace(/^(\d+)\s*Y$/i,"$1 años"))||"anual"}</div>`; if(li(i)){ const r=s.replace(/^LTM\s*/i,""); return `<div>Últ. 12 meses</div><div>${r?esc(r):""}</div>`; } return `<div>${esc(s)}</div><div>${i===ly?"objetivo":"estimado"}</div>`; };
+    // v855 · H-24: debajo de «Crec. anual», los años que abarca («2026–2031») en lugar de repetir «anual»
+    const anos=C.map((c,i)=>isC(i)?null:(String(c).match(/(19|20)\d\d/)||[])[0]).filter(Boolean).map(Number), tramo=anos.length>1?`${Math.min(...anos)}–${Math.max(...anos)}`:"";
+    const cab=(c,i)=>{ const s=String(c).trim(); if(isC(i)) return `<div>Crec. anual</div><div>${tramo||esc(s.replace(/^CAGR\s*/i,"").replace(/^(\d+)\s*Y$/i,"$1 años"))||"&nbsp;"}</div>`; if(li(i)){ const r=s.replace(/^LTM\s*/i,""); return `<div>Últ. 12 meses</div><div>${r?esc(r):""}</div>`; } return `<div>${esc(s)}</div><div>${i===ly?"objetivo":"estimado"}</div>`; };
     const NW=Math.floor((FW-56-240-96)/C.length);
     const tb=`<table class="zpj"><colgroup><col style="width:240px"><col style="width:96px">${C.map(()=>`<col style="width:${NW}px">`).join("")}</colgroup><thead><tr><th><div>Concepto</div></th><th><div>Unidad</div></th>${C.map((c,i)=>`<th${li(i)?' class="l"':""}>${cab(c,i)}</th>`).join("")}</tr></thead><tbody>${filas.map((o,n)=>{ const s=sec(o.l);
-      return `<tr class="${s?"s":n?"t":""}"><td class="c">${esc(etq(o.l))}</td><td class="u">${uni(o.l)}</td>${o.v.map((x,i)=>`<td class="${li(i)?"l":""}${isC(i)&&hip(o.l)&&isNum(x)?" v":""}">${fm(o.l,x,i)}</td>`).join("")}</tr>`; }).join("")}</tbody></table>`;
-    h+=zC(LX0,T1,FW,H1,"Proyección año a año",fvDate?`valorada el ${zfFecha(fvDate)}`:"")+`<div class="zq" style="left:${LX0+28}px;top:${T1+58}px;width:${FW-56}px;white-space:normal">${tb}</div>`;
+      return `<tr class="${s?"s":n?"t":""}"><td class="c">${esc(etq(o.l))}</td><td class="u">${uni(o.l)}</td>${o.v.map((x,i)=>`<td class="${li(i)?"l":""}${isC(i)&&isNum(x)&&x>0&&fm(o.l,x,i)?" v":""}">${fm(o.l,x,i)}</td>`).join("")}</tr>`; }).join("")}</tbody></table>`;
+    h+=zC(LX0,T1,FW,H1p,"Proyección año a año",fvDate?`valorada el ${zfFecha(fvDate)}`:"")+`<div class="zq" style="left:${LX0+28}px;top:${T1+58}px;width:${FW-56}px;white-space:normal">${tb}</div>`;
     // lo que valdría cada año: el beneficio por acción de cada año por tu múltiplo, frente al precio de hoy
     const yc=C.map((c,i)=>i).filter(i=>!isC(i)), base=ps&&isNum(mult)?ps:null;
-    h+=zC(LX0,Y2,LW,H2,base?`Lo que valdría cada año a ${multiplo(mult)}`:"Lo que valdría cada año");
+    h+=zC(LX0,Y2p,LW,H2p,base?`Lo que valdría cada año a ${multiplo(mult)}`:"Lo que valdría cada año");
     const pts=base?yc.map(i=>({l:li(i)?"Últ. 12 meses":String(C[i]).trim().split(/\s+/)[0],v:isNum(base.v[i])?base.v[i]*mult:null,i})).filter(o=>isNum(o.v)):[];
-    if(pts.length>1&&isNum(price)){ const X0=LX0+28, X1=LX0+LW-28, Y0=Y2+96, YA=Y2+H2-80, lo3=Math.min(...pts.map(o=>o.v),price), hi3=Math.max(...pts.map(o=>o.v),price), yv=q=>(YA-40)-(q-lo3)/((hi3-lo3)||1)*((YA-40)-Y0), cw=(X1-X0)/pts.length, xs=pts.map((o,i)=>X0+cw*i+cw/2);
+    if(pts.length>1&&isNum(price)){ const X0=LX0+28, X1=LX0+LW-28, Y0=Y2p+96, YA=Y2p+H2p-80, lo3=Math.min(...pts.map(o=>o.v),price), hi3=Math.max(...pts.map(o=>o.v),price), yv=q=>(YA-40)-(q-lo3)/((hi3-lo3)||1)*((YA-40)-Y0), cw=(X1-X0)/pts.length, xs=pts.map((o,i)=>X0+cw*i+cw/2);
       g+=zL(X0,YA,X1,YA,"e"); const yh=yv(price); g+=zL(X0,yh,X1,yh,"l3",'stroke-opacity=".55"');
       g+=`<polyline points="${pts.map((o,i)=>`${zr(xs[i])},${zr(yv(o.v))}`).join(" ")}" fill="none" class="l3" stroke-width="1.5" stroke-linejoin="round"/>`;
-      pts.forEach((o,i)=>{ const x=xs[i], y=yv(o.v); g+=`<circle cx="${zr(x)}" cy="${zr(y)}" r="5.5" class="${li(o.i)||i===0&&!yc.some(j=>li(j))?"fp":o.v>=price?"fv":"fr"}"/>`+zTx(x,o.v<price?y+24:y-13,zfTx(PX(o.v,o.v>=1000?0:2)),"k2",'text-anchor="middle" font-size="12" font-weight="500"')+zL(x,YA,x,YA+5,"e")+zTx(x,Y2+H2-56,esc(o.l),"k2",'text-anchor="middle" font-size="12"'); });
+      pts.forEach((o,i)=>{ const x=xs[i], y=yv(o.v); g+=`<circle cx="${zr(x)}" cy="${zr(y)}" r="5.5" class="${li(o.i)||i===0&&!yc.some(j=>li(j))?"fp":o.v>=price?"fv":"fr"}"/>`+zTx(x,o.v<price?y+24:y-13,zfTx(PX(o.v,o.v>=1000?0:2)),"k2",'text-anchor="middle" font-size="12" font-weight="500"')+zL(x,YA,x,YA+5,"e")+zTx(x,Y2p+H2p-56,esc(o.l),"k2",'text-anchor="middle" font-size="12"'); });
       g+=zTx(X1,yh+21,`Hoy ${zfTx(PX(price))}`,"k3",'text-anchor="end" font-size="12.5"'); }
-    else h+=zVac(LX0,Y2,"Sin beneficio por acción para calcularlo");
+    else h+=zVac(LX0,Y2p,"Sin beneficio por acción para calcularlo");
     // la cuenta hasta el último año: la suma arriba y, debajo, la rentabilidad al año frente a la que exiges
-    h+=zC(RX0,Y2,RW,H2,`La cuenta hasta ${yr}`);
-    if(Y2v&&isNum(Y2v.price)){ const cx0=RX0+28, cx1=RX0+RW-28, CWc=cx1-cx0; let yc2=Y2+64; const fila=(a,b,ca="g",cb="n")=>{ h+=zT(cx0,yc2,a,"zr1 "+ca)+zT(cx0,yc2,b,"zr2 "+cb,`width:${CWc}px`); yc2+=28; };
+    h+=zC(RX0,Y2p,RW,H2p,`La cuenta hasta ${yr}`);
+    if(Y2v&&isNum(Y2v.price)){ const cx0=RX0+28, cx1=RX0+RW-28, CWc=cx1-cx0; let yc2=Y2p+64; const fila=(a,b,ca="g",cb="n")=>{ h+=zT(cx0,yc2,a,"zr1 "+ca)+zT(cx0,yc2,b,"zr2 "+cb,`width:${CWc}px`); yc2+=28; };
       if(cuadra){ fila(`${esc(etq(ps.l))} en ${yr}`,money(vy,cur,2)); fila("Por el múltiplo que le das",multiplo(mult)); h+=`<div class="zsep" style="left:${cx0}px;width:${CWc}px;top:${yc2+3}px"></div>`; yc2+=7; }
       fila(`Precio en ${yr}`,PX(Y2v.price),"g1","");
       if(isNum(up)) fila(`Desde los ${PX(price)} de hoy`,pct(up,1,true),"g3","g3");
       const tp=Y2v.irr, te=isNum(Y2v.irrDiv)?Y2v.irrDiv:tp, tx=req;
-      if(isNum(tp)){ const esc0=Math.max(te,tp,isNum(tx)?tx:0,.0001), X=v=>cx0+Math.max(0,v)/esc0*CWc, BY=Y2+295, BH=24;
+      if(isNum(tp)){ const esc0=Math.max(te,tp,isNum(tx)?tx:0,.0001), X=v=>cx0+Math.max(0,v)/esc0*CWc, BY=Y2p+H2p-100, BH=24;
         if(tp>0) g+=`<rect x="${cx0}" y="${BY}" width="${zr(X(tp)-cx0)}" height="${BH}" rx="4" class="fg"/>`;
         if(te>tp) g+=`<rect x="${zr(X(tp)+(tp>0?2:0))}" y="${BY}" width="${zr(Math.max(1,X(te)-X(tp)-(tp>0?2:0)))}" height="${BH}" rx="4" class="fv"/>`;
         if(isNum(tx)&&te<tx) g+=`<rect x="${zr(X(te)+2)}" y="${BY}" width="${zr(Math.max(1,X(tx)-X(te)-2))}" height="${BH}" rx="4" class="fr" fill-opacity=".28"/>`;
@@ -5641,7 +5670,7 @@ function zfFicha(t,D){
         if(te>tp){ const xd=X(te)-8; if(xd-wDiv>=cx0+wPor+12){ g+=zTx(xd,BY+BH+20,"con dividendos","k3",'text-anchor="end" font-size="12"'); fin2=xd; } else { g+=zTx(cx0+wPor+12,BY+BH+20,"con dividendos","k3",'font-size="12"'); fin2=cx0+wPor+12+wDiv; } }
         if(isNum(tx)&&Math.abs(te-tx)>=.0005){ const s=`${te<tx?"−":"+"}${ptos(te-tx)}`, ws=zfMide(s,12,500), xe=Math.min(cx1,Math.max(te<tx?X(tx):cx1,cx0+ws));
           g+=zTx(xe,xe-ws>fin2+12?BY+BH+20:BY+BH+40,s,te<tx?"kn":"kp",'text-anchor="end" font-size="12" font-weight="500"'); } } }
-    else h+=zVac(RX0,Y2,"Sin precio objetivo");
+    else h+=zVac(RX0,Y2p,"Sin precio objetivo");
     S.pj=zFr(l1,l2)+h+zSvg(g); }
 
   // ── Tesis: las razones a favor y en contra y tus notas (título en negrita y en su color; la explicación, en gris)
@@ -5818,16 +5847,20 @@ function zfCuadre(){
   let l2=bad.length?`No ${bad.length===1?"cuadra":"cuadran"}: ${yL(bad.map(c=>esc(lw(c.l))))}.`:"Las cifras de tu cartera y los datos de cada pestaña dicen lo mismo en las dos.";
   if(bad.length>2&&zfMide(l2,24,600)>1290) l2=`No cuadran ${bad.length}: ${esc(lw(bad[0].l))}, ${esc(lw(bad[1].l))} y ${bad.length-2} más.`;
   { const ca=bad.map(c=>c.causa).filter(Boolean); if(ca.length){ const s=`Revisa en tu hoja ${yL(ca.map(esc))}.`; if(zfMide(s,24,600)<=1290) l2=s; } }   /* v826: si se sabe la causa, qué revisar */
+  let yFin=0;   // v855 · H-22: hasta dónde llega cada tabla, para que su tarjeta mida lo que lleva (antes, todo el alto)
   const tabla=(X,W,rows,cab,cuenta)=>{ const fon=[], cel=cab.map((v,k)=>`<div class="h${k?" r":""}" style="height:42px;line-height:42px">${v}</div>`); let y=T1+66+42;
     rows.forEach((c,n)=>{ const nl=c.note?Math.min(6,Math.ceil(zfMide(c.note,12,400)*1.35/Math.max(120,W-56-(cuenta?150:330)))):0, RH=nl>1?24+nl*15:40;   /* v826: la explicación entera, en las líneas que necesite (hasta 6); v846: con algo más de margen, que las notas largas se salían */
       if(n%2===0) fon.push(`<div class="zz" style="left:${X+16}px;top:${y+1}px;width:${W-32}px;height:${RH-2}px"></div>`); y+=RH;
       const nota=c.note?`<span class="zcq-n${nl>1?" zcq-n2":""}" title="${esc(c.note)}">${esc(c.note)}</span>`:"";   /* v826: tal cual (antes en minúscula y con la primera letra en mayúscula por CSS, que en varias líneas no funciona: «viscofán») */
-      const vs=c.kind==="n"&&!cuenta?[`${cf(c,c.a)} de ${cf(c,c.b)}`,""]:[cf(c,c.a),`<span class="q">${cf(c,c.b)}</span>`];   /* «20 de 21 cuadran», no 20 en la web y 21 en la hoja */
+      const vs=c.kind==="n"&&!cuenta?[cf(c,c.a),`<span class="q">de ${cf(c,c.b)}</span>`]:[cf(c,c.a),`<span class="q">${cf(c,c.b)}</span>`];   /* v855 · H-22: «20 | de 20», una cifra en cada columna (antes, «20 de 20» en Web y Hoja vacía) */   /* «20 de 21 cuadran», no 20 en la web y 21 en la hoja */
       [nota?`<span class="zcq-l">${esc(c.l)}</span>${nota}`:esc(c.l),...vs,dif(c)].forEach((v,k)=>cel.push(`<div class="${k?"r":""}${c.ok===false&&!k?" b":""}" style="height:${RH}px;line-height:${nl>1&&k?RH+"px":RH+"px"}">${v}</div>`)); });
-    return fon.join("")+`<div class="zgr zcq" style="left:${X+28}px;top:${T1+66}px;width:${W-56}px;grid-template-columns:minmax(0,1fr) repeat(3,max-content);column-gap:20px">${cel.join("")}</div>`; };   /* v773: la primera columna se ajusta a la tarjeta */
+    yFin=y; return fon.join("")+`<div class="zgr zcq" style="left:${X+28}px;top:${T1+66}px;width:${W-56}px;grid-template-columns:minmax(0,1fr) repeat(3,max-content);column-gap:20px">${cel.join("")}</div>`; };   /* v773: la primera columna se ajusta a la tarjeta */
   const nb=a=>a.filter(c=>c.ok===false).length;
-  let h=zC(LX0,T1,LW,YB-T1,"Tus cifras",nb(cif)?`${nb(cif)} no ${nb(cif)===1?"cuadra":"cuadran"}`:`${cif.length} comprobaciones`,{mc:nb(cif)?"w":""})+tabla(LX0,LW,cif,["","Web","Hoja","Diferencia"]);
-  h+=zC(RX0,T1,RW,YB-T1,"Datos de tu hoja",nb(dat)?`${nb(dat)} por revisar`:`${dat.length} comprobaciones`,{mc:nb(dat)?"w":""})+(dat.length?tabla(RX0,RW,dat,["","Bien","De",""],1):zVac(RX0,T1,"Sin comprobaciones"));
+  const alto=()=>Math.min(YB-T1,Math.max(200,yFin+28-T1));
+  const t1=tabla(LX0,LW,cif,["","Web","Hoja","Diferencia"]), a1=alto(); yFin=0;
+  const t2=dat.length?tabla(RX0,RW,dat,["","Bien","De","Estado"],1):"", a2=dat.length?alto():YB-T1;   /* v855 · H-22: la columna de «cuadra», con su título */
+  let h=zC(LX0,T1,LW,a1,"Tus cifras",nb(cif)?`${nb(cif)} no ${nb(cif)===1?"cuadra":"cuadran"}`:`${cif.length} comprobaciones`,{mc:nb(cif)?"w":""})+t1;
+  h+=zC(RX0,T1,RW,a2,"Datos de tu hoja",nb(dat)?`${nb(dat)} por revisar`:`${dat.length} comprobaciones`,{mc:nb(dat)?"w":""})+(dat.length?t2:zVac(RX0,T1,"Sin comprobaciones"));
   return `<div class="zf zfq"><main class="zf-main"><div class="zf-s">${zFr(l1,l2)}${h}</div></main><button type="button" class="zf-x" data-zf="cerrar" aria-label="Cerrar" title="Cerrar (Esc)">${ZF_IC.x}</button></div>`;
 }
 
@@ -6091,8 +6124,11 @@ document.addEventListener("click",e=>{ const op=e.target.closest('.kw-m [data-kw
   if(id==="c-evo"){ try{ const d=cfg.data.datasets[0], cs=getComputedStyle(document.documentElement), ink=cs.getPropertyValue("--gx-in").trim(), gid=cs.getPropertyValue("--gx-id").trim();
     if(d&&ink&&gid){ d.borderColor=ink; d.pointBackgroundColor=ink; if(d.fill&&typeof d.fill==="object") d.fill={...d.fill,above:gid+"55"}; } }catch(e){} }
   if(id==="c-evo"){ try{ const vs=cfg.data.datasets.flatMap(d=>d.data.map(p=>p.y)).filter(isNum), mx=Math.max(...vs), mn=Math.min(...vs), y=cfg.options.scales.y;
+    /* v855 · H-13: con el eje desde 0, rayas cada 50 mil (cada 100 mil si no caben) y siempre una por encima del valor más alto */
+    const s2=mx/50000>6?100000:50000;
     if(mx>0){ y.max=Math.ceil(mx*1.04/1000)*1000; let st=0; if(mn>mx*.3){ y.min=Math.floor(mn*.96/1000)*1000; st=[10000,20000,25000,50000,100000].find(k=>(y.max-y.min)/k<=4)||0; }   // en «Último año», sin hueco debajo de la línea más baja
-    y.afterBuildTicks=sc=>{ if(st){ const t=[]; for(let v=Math.ceil(sc.min/st)*st;v<sc.max;v+=st) t.push({value:v}); sc.ticks=t; } else sc.ticks=sc.ticks.filter(k=>k.value!==sc.max&&(k.value!==sc.min||sc.min===0)); }; } }catch(e){ console.warn("Cartera · eje de Evolución:",e); } }
+    y.afterBuildTicks=sc=>{ if(st){ const t=[]; for(let v=Math.ceil(sc.min/st)*st;v<sc.max;v+=st) t.push({value:v}); sc.ticks=t; } else { const t=[]; for(let v=Math.ceil(sc.min/s2)*s2;v<=sc.max+1;v+=s2) t.push({value:v}); sc.ticks=t; } };
+    if(!st&&!(y.min>0)) y.max=Math.ceil(mx*1.01/s2)*s2; } }catch(e){ console.warn("Cartera · eje de Evolución:",e); } }
   return _mk.apply(this,arguments); }; }
 // v552 · Posiciones (PC) abre con una frase con datos, como Dividendos, Trayectoria o la lista de Universo
 // v555 · la frase va cambiando cada día entre cuatro: cuántas ganan y cuántas pierden, la mejor y la peor, en positivo y negativo con la antigüedad, y posiciones con antigüedad
@@ -6434,7 +6470,8 @@ function maLogos(){ document.querySelectorAll("#ma .m-lg img,#ma .m-tile img").f
 const maAZ=(a,b)=>String(a.name||"").localeCompare(String(b.name||""),"es",{sensitivity:"base"});   // v635: siempre por orden alfabético
 function maLista(){ if(!DATA) return; const pos=DATA.pos||[], P=pos.filter(p=>!p.isOption), op=pos.filter(p=>p.isOption), ok=v=>v!=null&&isFinite(v), tot=MA.modo==="total";
   document.querySelectorAll("#m-pg-res .m-sel button").forEach((b,i)=>b.setAttribute("aria-pressed",String((i===1)===tot)));
-  { const con=P.filter(p=>ok(p.today)).sort(maAZ), sin=P.filter(p=>!ok(p.today)).sort(maAZ);   // v637: en Total, el mismo orden que en Hoy (las sin cotizar, también abajo)
+  /* v855 · H-29: por valor, de mayor a menor, como la tabla del PC (antes, por orden alfabético) */
+  { const porValor=(a,b)=>(b.value||0)-(a.value||0)||maAZ(a,b), con=P.filter(p=>ok(p.today)).sort(porValor), sin=P.filter(p=>!ok(p.today)).sort(porValor);   // v637: en Total, el mismo orden que en Hoy (las sin cotizar, también abajo)
     $("m-l1").innerHTML=con.map(maFila).join(""); $("m-s2").textContent=sin.length?"Sin cotizar hoy":""; $("m-l2").innerHTML=sin.map(maFila).join(""); }
   $("m-s3").textContent=op.length?"Opciones":""; $("m-l3").innerHTML=op.slice().sort(maAZ).map(maFila).join(""); maLogos(); }
 function maPinta(){ if(!DATA||!$("ma")) return; const k=DATA.kpi||{}, cl=v=>v<0?"n":"p", ok=v=>v!=null&&isFinite(v), fRes=MA.pg==="res"?maFoto("res"):null;   /* v648: la foto de las cifras de Resumen, antes de escribirlas */
@@ -6846,11 +6883,11 @@ function maAnaRep(){ const k=MA.aRep; maSelMarca("arep",k); const A=(DATA[k]||[]
 function maTk(name){ const n=String(name||"").toLowerCase(), p=(DATA.pre||[]).find(r=>String(r.name||"").toLowerCase()===n)||(DATA.pos||[]).find(r=>String(r.name||"").toLowerCase()===n); return p?p.ticker:""; }
 function maAnaDiv(){ const v=MA.aDiv, E=$("m-a-div"); maSelMarca("adiv",v);
   if(v==="mes"){ const hoy=new Date(), c=hoy.getFullYear()*12+hoy.getMonth(), M=new Map();
-    (DATA.dv||[]).forEach(r=>{ const t=day(r.d); if(!t||!isNum(r.gross)) return; const k=t.getFullYear()*12+t.getMonth(); if(k<c-11||k>c+11) return; const o=M.get(k)||{p:0,s:0}; DATA.isPaid(r)?o.p+=r.gross:o.s+=r.gross; M.set(k,o); });
-    const ks=[]; for(let k=c-11;k<=c+11;k++) ks.push(k); const mx=Math.max(...ks.map(k=>{ const o=M.get(k); return o?o.p+o.s:0; }),1e-9);
+    (DATA.dv||[]).forEach(r=>{ const t=day(r.d); if(!t||!isNum(r.gross)) return; const k=t.getFullYear()*12+t.getMonth(); if(k<c-12||k>c+11) return;   /* v855 · H-26: los mismos 24 meses que el PC (los 12 últimos y los 12 siguientes) */ const o=M.get(k)||{p:0,s:0}; DATA.isPaid(r)?o.p+=r.gross:o.s+=r.gross; M.set(k,o); });
+    const ks=[]; for(let k=c-12;k<=c+11;k++) ks.push(k); const mx=Math.max(...ks.map(k=>{ const o=M.get(k); return o?o.p+o.s:0; }),1e-9);
     const y0=hoy.getFullYear()*12, P=ks.filter(k=>k>=y0&&k<y0+12).reduce((s,k)=>s+(M.get(k)?.p||0),0), S=ks.filter(k=>k>=y0&&k<y0+12).reduce((s,k)=>s+(M.get(k)?.s||0),0)+P;   /* v668 · G-06: por año natural, como el PC («cobrado este año», «previsto este año»); antes, doce meses atrás y doce adelante */
     E.innerHTML=`<div class="m-chart"><div class="m-cols" role="img" aria-label="Dividendos por mes: este año, cobrado ${maEur(P)} de ${maEur(S)} previstos">${ks.map(k=>{ const o=M.get(k)||{p:0,s:0}; return `<span class="${k===c?"hoy":""}${k%12===0?" a":""}"><i style="height:${(o.p/mx*100).toFixed(1)}%"></i><i class="p" style="height:${(o.s/mx*100).toFixed(1)}%"></i></span>`; }).join("")}</div>
-      <div class="m-cl" aria-hidden="true">${ks.map(k=>`<span${k===c?' class="hoy"':""}>${MA_MES[k%12][0].toUpperCase()}${k%12===0||(k===c-11&&k%12<=9)?`<em>${Math.floor(k/12)}</em>`:""}</span>`).join("")}</div>
+      <div class="m-cl" aria-hidden="true">${ks.map(k=>`<span${k===c?' class="hoy"':""}>${MA_MES[k%12][0].toUpperCase()}${k%12===0||(k===c-12&&k%12<=9)?`<em>${Math.floor(k/12)}</em>`:""}</span>`).join("")}</div>
       <div class="m-ley"><span><i></i>Cobrado este año<b>${maEur(P)}</b></span><span><i class="p"></i>Por cobrar este año<b>${maEur(S-P)}</b></span></div></div>`; }
   else if(v==="ano"){ const Y=(DATA.dvm&&DATA.dvm.years)||[], G=new Map((DATA.years||[]).map(x=>[x.y,x.g])), mx=Math.max(...Y.map(x=>(x.paid||0)+(x.sched||0)),1e-9);
     E.innerHTML=Y.map(x=>{ const t=(x.paid||0)+(x.sched||0), g=G.get(x.y), sm=!x.paid&&x.sched?"previsto":isNum(g)?maP(g,0,true):"";
