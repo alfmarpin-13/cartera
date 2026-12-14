@@ -4,7 +4,7 @@
 - correo/<nombre>.png: cada logo ancho de logos/ (bme-vid-ancho.webp → correo/bme-vid.png), pintado como en las
   listas de la web en modo claro:
     · normal: filter: brightness(0) opacity(.82)  → negro con el 82 % de su opacidad (index.html, html.lmono … .lgb img)
-    · de dos tonos (algún ticker suyo en LOGO_GRIS): filter: grayscale(1) brightness(.8)  (… .lgb.gr img)
+    · de dos tonos (algún ticker suyo con «gris» en logos-datos): filter: grayscale(1) brightness(.8)  (… .lgb.gr img)
   Lienzo transparente de 288 × 168 px (96 × 56 a 3x), logo centrado y sin salirse de la caja, conservando la proporción.
 - correo/cartera.png: el logotipo «Cartera.» de la barra del PC (crema con el punto menta), a 3x de 76 × 20 px
   (228 × 60), sacado de las dos capas en PNG del CSS de .zf-logo (la palabra y el punto).
@@ -26,12 +26,11 @@ BRILLO_GRIS = 0.8        # grayscale(1) brightness(.8)
 
 def lee_web():
     t = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
-    m_ancho = re.search(r'LOGO_ANCHO=(\{[^}]*\})', t)                                # ticker → logos/xxx-ancho.webp
-    if not m_ancho: sys.exit('No encuentro LOGO_ANCHO={…} en index.html')
-    ancho = json.loads(m_ancho.group(1))
-    m_gris = re.search(r'LOGO_GRIS=new Set\(\[([^\]]*)\]\)', t)
-    if not m_gris: sys.exit('No encuentro LOGO_GRIS=new Set([…]) en index.html')
-    gris = set(json.loads('[' + m_gris.group(1) + ']'))
+    m_datos = re.search(r'<script type="application/json" id="logos-datos">(.*?)</script>', t, re.S)   # lo que se ajusta a mano de cada logo
+    if not m_datos: sys.exit('No encuentro <script id="logos-datos"> en index.html')
+    empresas = json.loads(m_datos.group(1))['empresas']
+    ancho = {tk: o['ancho'] for tk, o in empresas.items() if o.get('ancho')}                # ticker → logos/xxx-ancho.webp
+    gris = {tk for tk, o in empresas.items() if o.get('gris')}                              # logos de dos tonos
     archivos_gris = {os.path.basename(f) for tk, f in ancho.items() if tk in gris}
     capas = []
     for pat in (r'\.zf-logo\{[^}]*?url\(data:image/png;base64,([A-Za-z0-9+/=]+)\) 3x',      # la palabra «Cartera»
