@@ -1,4 +1,4 @@
-# Comprobación antes de publicar: en cada PR y en cada push a main, mira que la versión esté lista.
+# Comprobación antes de publicar: en cada PR y en cada push a main, mira que la versión esté lista y que la web abre sin errores.
 # Si version.txt, const VER y los ?vNNN no dicen lo mismo, o si falta en la CSP la huella de algún <script> (lo que dejaría
 # la web en blanco), el PR sale en rojo. No cambia nada: solo avisa. Para preparar una versión: python3 herramientas/sube_version.py
 name: Comprueba la publicación
@@ -18,3 +18,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Versión, huellas de la CSP, SRI y logos
         run: python3 herramientas/comprueba_publicacion.py .
+
+  # v856 · L-37 · T-32: la prueba de humo abre la web de verdad (con su CSP) en un PC y en un móvil, con una hoja inventada,
+  # recorre las cinco secciones y la ficha, y sale en rojo si hay algún error o si un nombre de la hoja se cuela como HTML. Tarda un par de minutos
+  prueba-de-humo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright con Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Prueba de humo
+        run: node herramientas/prueba/prueba_humo.js .
