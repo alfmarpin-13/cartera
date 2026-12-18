@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iePbAMIoQzEGVq6vr43L1lr1O6rzFn5yZsMCl/3qrws=' 'sha256-So7GDPNxt16+tj32UmUeDQGICJSV3/FjKdoFiWncsRs=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iePbAMIoQzEGVq6vr43L1lr1O6rzFn5yZsMCl/3qrws=' 'sha256-8cSZwCAvMMnAjuhHNp2kYRu+h4XcBKK6tqgf4HL5CU4=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v868">
+<link rel="manifest" href="manifest.webmanifest?v869">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v868">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v868">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v868">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v868">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v868">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v869">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v869">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v869">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v869">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v869">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(window.top!==window.self) document.documentElement.style.display="none";   /* dentro de un marco de otra web, no se enseña */
   /* el tema queda SIEMPRE escrito en data-theme («dark» o «light»): el que eligió la persona o, si no eligió, el del sistema (y lo sigue si cambia).
@@ -1756,6 +1756,8 @@ body:has(#dot.busy) :is(.marca-l,.nav-logo) circle:last-child{transform-box:fill
 #s-mov .grp-row .gx{display:none}
 /* tampoco «N movimientos»: la cabecera de mes, solo con el mes */
 #s-mov .grp-row .gn{display:none}
+/* al buscar, la cabecera de cada bloque (compras y ventas, dividendos…) sí dice cuántos hay y cuánto suman, en gris */
+#s-mov .rt tr.grp-row .gt{color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
 /* «Dividendo», en el verde del dinero que entra */
 /* sin colores fuera de los importes: los tipos y estados, en el gris de siempre */
 #s-mov .tag:is(.mt-div,.mt-sell,.acc),.tag.mt-div{color:var(--ink2)}
@@ -5105,7 +5107,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		});
 		return out;
 	}
-	const VER = "v868"; // la versión publicada, en el pie
+	const VER = "v869"; // la versión publicada, en el pie
 	// supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 	let traySup = null,
 		traySup0 = null,
@@ -6066,6 +6068,15 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				up = rs.filter(r => !DATA.isPaid(r));
 			rs.splice(0, rs.length, ...pd, ...up);
 		}
+		// en «Todo», al buscar (una empresa, un bróker…): cada tipo en su bloque, en vez de un mes por cabecera: compras y ventas, dividendos,
+		// aportaciones y retiradas, y ajustes; dentro de cada bloque, el orden elegido
+		const porTipo = mtab === "todo" && !!$("m-q").value.trim(),
+			bloque = r => (r.ty === "Compra" || r.ty === "Venta" ? 0 : r.dv ? 1 : r.g === "adj" ? 3 : 2);
+		if (porTipo) {
+			const b = [[], [], [], []];
+			rs.forEach(r => b[bloque(r)].push(r));
+			rs.splice(0, rs.length, ...b.flat());
+		}
 		$("m-head").innerHTML =
 			"<tr>" +
 			c.cols
@@ -6098,7 +6109,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				const t = day(r.d);
 				return t.getFullYear() * 12 + t.getMonth();
 			},
-			byM = mtab === "todo" && sk === "d",
+			byM = mtab === "todo" && sk === "d" && !porTipo,
 			cnt = new Map();
 		let mo = null;
 		movMes = byM;
@@ -6113,9 +6124,31 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				flu.set(mk(r), o);
 			});
 		// la cabecera del mes ocupa solo las columnas que se ven (si no, la tabla gana una columna vacía al estrechar la pantalla)
-		const span = byM || fromToday ? [...$("m-head").querySelectorAll("th")].filter(t => getComputedStyle(t).display !== "none").length || c.cols.length : 0;
-		let st = null;
+		const span = byM || fromToday || porTipo ? [...$("m-head").querySelectorAll("th")].filter(t => getComputedStyle(t).display !== "none").length || c.cols.length : 0;
+		let st = null,
+			bq = -1;
+		// la cabecera de cada bloque: su nombre y, a la derecha, cuántos hay y el dinero de todo el bloque (no solo de lo que se ve)
+		const bTot = porTipo ? [0, 1, 2, 3].map(i => rs.filter(r => bloque(r) === i)) : [],
+			nDe = (n, uno, varios) => `${nf(0).format(n)} ${n === 1 ? uno : varios}`,
+			bResumen = (i, a) => {
+				const S = f => a.filter(f).reduce((s, r) => s + (+r.v || 0), 0);
+				if (i === 0) {
+					const c = a.filter(r => r.ty === "Compra"),
+						v = a.filter(r => r.ty === "Venta");
+					return [c.length && `${nDe(c.length, "compra", "compras")} por ${eur(S(r => r.ty === "Compra"))}`, v.length && `${nDe(v.length, "venta", "ventas")} por ${eur(S(r => r.ty === "Venta"))}`]
+						.filter(Boolean)
+						.join(" · ");
+				}
+				if (i === 1) return `${nDe(a.length, "cobro", "cobros")} · ${eur(S(() => true))} en total`;
+				return nDe(a.length, "movimiento", "movimientos");
+			};
 		const mHead = r => {
+			if (porTipo) {
+				const i = bloque(r);
+				if (i === bq) return "";
+				bq = i;
+				return `<tr class="grp-row grp-tipo"><td colspan="${span}"><div class="gh"><span class="gm">${["Compras y ventas", "Dividendos", "Aportaciones y retiradas", "Ajustes"][i]}</span><span class="gt">${bResumen(i, bTot[i])}</span></div></td></tr>`;
+			}
 			if (fromToday) {
 				const k = DATA.isPaid(r) ? "p" : "u";
 				if (k === st) return "";
@@ -19609,7 +19642,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 	// modo sin conexión: sin cobertura, la app abre con la última copia guardada (sw.js; con cobertura, siempre la versión nueva)
 	if ("serviceWorker" in navigator && location.protocol === "https:")
 		addEventListener("load", () => {
-			navigator.serviceWorker.register("sw.js?v868").catch(e => console.warn("Cartera · modo sin conexión:", e));
+			navigator.serviceWorker.register("sw.js?v869").catch(e => console.warn("Cartera · modo sin conexión:", e));
 		});
 })();
 </script>
