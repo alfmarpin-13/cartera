@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iePbAMIoQzEGVq6vr43L1lr1O6rzFn5yZsMCl/3qrws=' 'sha256-So7GDPNxt16+tj32UmUeDQGICJSV3/FjKdoFiWncsRs=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iePbAMIoQzEGVq6vr43L1lr1O6rzFn5yZsMCl/3qrws=' 'sha256-gO0zCG5CaReiyD+LJr+bjt+J7FTMJpIvIgvuGtY2tc0=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v868">
+<link rel="manifest" href="manifest.webmanifest?v869">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v868">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v868">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v868">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v868">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v868">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v869">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v869">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v869">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v869">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v869">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(window.top!==window.self) document.documentElement.style.display="none";   /* dentro de un marco de otra web, no se enseña */
   /* el tema queda SIEMPRE escrito en data-theme («dark» o «light»): el que eligió la persona o, si no eligió, el del sistema (y lo sigue si cambia).
@@ -1756,6 +1756,12 @@ body:has(#dot.busy) :is(.marca-l,.nav-logo) circle:last-child{transform-box:fill
 #s-mov .grp-row .gx{display:none}
 /* tampoco «N movimientos»: la cabecera de mes, solo con el mes */
 #s-mov .grp-row .gn{display:none}
+/* al buscar en «Todo»: cada tipo con su tabla completa y su título encima */
+#m-split[hidden],#s-mov .tablewrap[hidden]{display:none}
+#m-split .tablewrap{min-height:0}
+#m-split .m-split-b+.m-split-b{margin-top:40px}
+#m-split .m-split-t{display:flex;align-items:baseline;gap:10px;margin:8px 0 6px;font-size:17px;line-height:22px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}
+#m-split .m-split-t span{font-size:var(--fs-13);font-weight:400;color:var(--ink3);font-variant-numeric:tabular-nums}
 /* «Dividendo», en el verde del dinero que entra */
 /* sin colores fuera de los importes: los tipos y estados, en el gris de siempre */
 #s-mov .tag:is(.mt-div,.mt-sell,.acc),.tag.mt-div{color:var(--ink2)}
@@ -2987,6 +2993,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
       <button type="button" class="btn m-rst" id="m-rst" title="Quitar todos los filtros" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-rehace"/></svg><span>Restablecer</span></button>
     </div>
     <div class="tablewrap"><table class="rt"><thead id="m-head"></thead><tbody id="m-body"></tbody></table></div>
+    <div id="m-split" hidden></div>
     <button type="button" class="btn m-more" id="m-more" hidden></button>
   </section>
   </div>
@@ -5105,7 +5112,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		});
 		return out;
 	}
-	const VER = "v868"; // la versión publicada, en el pie
+	const VER = "v869"; // la versión publicada, en el pie
 	// supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 	let traySup = null,
 		traySup0 = null,
@@ -6017,6 +6024,96 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 					(!q || fold(c.text(r)).includes(q)) && (!y || c.years(r).includes(y)) && (!b || r.broker === b) && (noState || !c.states || !st || c.stateFn(r, st))
 			);
 	}
+	const isNil = h =>
+		/^(–|)$/.test(
+			String(h)
+				.replace(/<[^>]*>/g, "")
+				.trim()
+		);
+	const cell = (x, r) => {
+		const h = x.f(r),
+			nil = isNil(h),
+			tt =
+				x.wrap && !nil
+					? String(h)
+							.replace(/<[^>]+>/g, "")
+							.replace(/&nbsp;/g, " ")
+							.trim()
+					: "";
+		return `<td class="${x.wrap ? "wrapc " : x.left ? "l " : "num "}${x.sec ? "sec " : ""}${nil ? "nil " : ""}r-${x.r || "meta"}" data-k="${x.k}" data-l="${x.l}"${tt ? ` title="${tt.replace(/"/g, "&quot;")}"` : ""}>${x.wrap && !nil ? `<span class="wcl">${h}</span>` : h}</td>`;
+	};
+	// ordena las filas de una lista según su columna (y la dirección: 1 o −1)
+	function movOrdena(c, rs, sk, sd) {
+		const col = c.cols.find(x => x.k === sk) || c.cols[0],
+			sv = col.sv || (r => r[sk]);
+		rs.sort((a, b) => {
+			let x = sv(a),
+				y = sv(b);
+			if (x instanceof Date) x = x.getTime();
+			if (y instanceof Date) y = y.getTime();
+			if (typeof x === "string" || typeof y === "string") return sd * String(x ?? "").localeCompare(String(y ?? ""), "es");
+			return sd * ((x ?? -1e18) - (y ?? -1e18));
+		});
+	}
+	/* al buscar en «Todo» (una empresa, un bróker…): en vez de la lista por meses, cada tipo con su tabla completa, la misma de su pestaña:
+	   transacciones (acciones, precio, importe, estado, venta y resultado), dividendos (acciones, por acción, bruto, retención…), y si hay,
+	   aportaciones y ajustes. Buscar solo filtra: no se pierde ninguna columna */
+	const MOV_SPLIT = [
+		["transacciones", "Transacciones", "lot"],
+		["dividendos", "Dividendos", "dv"],
+		["aportaciones", "Aportaciones y retiradas", "ap"],
+		["ajustes", "Ajustes", "aj"]
+	];
+	const msortS = {};
+	function movSplit() {
+		const q = fold($("m-q").value.trim()),
+			y = +$("m-year").value || 0,
+			b = $("m-broker").value;
+		mvVis = [];
+		let h = "";
+		MOV_SPLIT.forEach(([tab, titulo, kind]) => {
+			const c = MOV[tab],
+				rs = c.rows().filter(r => fold(c.text(r)).includes(q) && (!y || c.years(r).includes(y)) && (!b || r.broker === b));
+			if (!rs.length) return;
+			const [sk, sd] = msortS[tab] || c.sort;
+			movOrdena(c, rs, sk, sd);
+			if (!msortS[tab] && tab === "transacciones") {
+				const ab = rs.filter(r => !r.sd).sort((a, b) => b.bd - a.bd),
+					ce = rs.filter(r => r.sd).sort((a, b) => b.sd - a.sd);
+				rs.splice(0, rs.length, ...ab, ...ce);
+			}
+			if (!msortS[tab] && tab === "dividendos") {
+				const pd = rs.filter(r => DATA.isPaid(r)),
+					up = rs.filter(r => !DATA.isPaid(r));
+				rs.splice(0, rs.length, ...pd, ...up);
+			}
+			const fijo = !msortS[tab] && (tab === "transacciones" || tab === "dividendos"),
+				th = c.cols
+					.map(
+						x =>
+							`<th data-k="${x.k}"${x.w ? ` style="width:${x.w}px"` : ""} class="${x.left || x.wrap ? "l " : ""}"${x.k === sk && !fijo ? ` aria-sort="${sd > 0 ? "ascending" : "descending"}"` : ""}><button type="button" class="thb">${x.l}</button></th>`
+					)
+					.join(""),
+				tb = rs
+					.map(r => {
+						const i = mvVis.push({ k: kind, r }) - 1;
+						return `<tr${c.rc ? ` class="${c.rc(r)}"` : ""} data-mi="${i}" tabindex="0">` + c.cols.map(x => cell(x, r)).join("") + "</tr>";
+					})
+					.join("");
+			h += `<div class="m-split-b" data-t="${tab}"><h2 class="st m-split-t">${titulo}<span>${nf(0).format(rs.length)}</span></h2><div class="tablewrap"><table class="rt"><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div></div>`;
+		});
+		$("m-split").innerHTML = h || `<div class="tablewrap"><table class="rt"><tbody><tr><td class="empty">Nada coincide con los filtros</td></tr></tbody></table></div>`;
+		$("m-split").hidden = false;
+	}
+	$("m-split").addEventListener("click", e => {
+		const th = e.target.closest("thead th");
+		if (!th) return;
+		const tab = th.closest(".m-split-b").dataset.t,
+			[k, d] = msortS[tab] || MOV[tab].sort;
+		msortS[tab] = [th.dataset.k, k === th.dataset.k ? -d : /^(name|broker|type|note)$/.test(th.dataset.k) ? 1 : -1];
+		movSplit();
+		markRows();
+	});
 	let movMes = false; // : las filas van bajo la cabecera de su mes («Noviembre 2026»): basta «4 nov»
 	function renderMov(refill) {
 		const c = MOV[mtab],
@@ -6040,18 +6137,21 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				mshowTab = mtab;
 			}
 		}
+		const porTipo = mtab === "todo" && !!$("m-q").value.trim();
+		$("m-body").closest(".tablewrap").hidden = porTipo;
+		$("s-mov").classList.toggle("m-buscando", porTipo);
+		if (porTipo) {
+			movSplit();
+			$("m-more").hidden = true;
+			$("m-rst").disabled = false;
+			markRows();
+			return;
+		}
+		$("m-split").hidden = true;
+		$("m-split").innerHTML = "";
 		const rs = movRows(),
-			[sk, sd] = msort[mtab] || c.sort,
-			col = c.cols.find(x => x.k === sk) || c.cols[0],
-			sv = col.sv || (r => r[sk]);
-		rs.sort((a, b) => {
-			let x = sv(a),
-				y = sv(b);
-			if (x instanceof Date) x = x.getTime();
-			if (y instanceof Date) y = y.getTime();
-			if (typeof x === "string" || typeof y === "string") return sd * String(x ?? "").localeCompare(String(y ?? ""), "es");
-			return sd * ((x ?? -1e18) - (y ?? -1e18));
-		});
+			[sk, sd] = msort[mtab] || c.sort;
+		movOrdena(c, rs, sk, sd);
 		// Dividendos, por defecto: lo cobrado delante y los previstos al final, cada parte por fecha, del más reciente al más antiguo (ya vienen así ordenadas)
 		const fromToday = mtab === "dividendos" && !msort[mtab],
 			txOrden = mtab === "transacciones" && !msort[mtab];
@@ -6075,24 +6175,6 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				)
 				.join("") +
 			"</tr>";
-		const isNil = h =>
-			/^(–|)$/.test(
-				String(h)
-					.replace(/<[^>]*>/g, "")
-					.trim()
-			);
-		const cell = (x, r) => {
-			const h = x.f(r),
-				nil = isNil(h),
-				tt =
-					x.wrap && !nil
-						? String(h)
-								.replace(/<[^>]+>/g, "")
-								.replace(/&nbsp;/g, " ")
-								.trim()
-						: "";
-			return `<td class="${x.wrap ? "wrapc " : x.left ? "l " : "num "}${x.sec ? "sec " : ""}${nil ? "nil " : ""}r-${x.r || "meta"}" data-k="${x.k}" data-l="${x.l}"${tt ? ` title="${tt.replace(/"/g, "&quot;")}"` : ""}>${x.wrap && !nil ? `<span class="wcl">${h}</span>` : h}</td>`;
-		};
 		// en «Todo», por fecha: cada mes con su cabecera y cuántos movimientos tiene
 		const mk = r => {
 				const t = day(r.d);
@@ -6238,6 +6320,18 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 				mvSnap.map((_, j) => "__mv:" + j)
 			);
 		};
+		$("m-split").addEventListener("click", e => {
+			if (e.target.closest("a,button,input,select,summary,thead")) return;
+			const tr = e.target.closest("tr[data-mi]");
+			if (tr) abre(tr);
+		});
+		$("m-split").addEventListener("keydown", e => {
+			if (e.key !== "Enter" && e.key !== " ") return;
+			const tr = e.target.closest("tr[data-mi]");
+			if (!tr || e.target !== tr) return;
+			e.preventDefault();
+			abre(tr);
+		});
 		$("m-body").addEventListener("click", e => {
 			if (e.target.closest("a,button,input,select,summary")) return;
 			const tr = e.target.closest("tr[data-mi]");
@@ -6830,7 +6924,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 			tr.classList.toggle("open", o);
 		});
 		const mo = sheet && String(sheet.t).startsWith("__mv:") ? mvSnap[+String(sheet.t).slice(5)] : null;
-		document.querySelectorAll("#m-body tr[data-mi]").forEach(tr => {
+		document.querySelectorAll("#m-body tr[data-mi],#m-split tr[data-mi]").forEach(tr => {
 			const v = mvVis[+tr.dataset.mi];
 			tr.classList.toggle("open", !!mo && !!v && v.r === mo.r);
 		});
@@ -19609,7 +19703,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 	// modo sin conexión: sin cobertura, la app abre con la última copia guardada (sw.js; con cobertura, siempre la versión nueva)
 	if ("serviceWorker" in navigator && location.protocol === "https:")
 		addEventListener("load", () => {
-			navigator.serviceWorker.register("sw.js?v868").catch(e => console.warn("Cartera · modo sin conexión:", e));
+			navigator.serviceWorker.register("sw.js?v869").catch(e => console.warn("Cartera · modo sin conexión:", e));
 		});
 })();
 </script>
