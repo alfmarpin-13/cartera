@@ -2,24 +2,24 @@
 <html lang="es">
 <meta charset="utf-8">
 <style>@media (max-width:520px){html{background:#18211C}@media (prefers-color-scheme:dark){html{background:#2B2B29}}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iePbAMIoQzEGVq6vr43L1lr1O6rzFn5yZsMCl/3qrws=' 'sha256-KA8X02JJUSoKlRDkATgauWv52wfrsknarQ+i81R7C70=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iePbAMIoQzEGVq6vr43L1lr1O6rzFn5yZsMCl/3qrws=' 'sha256-d/rF8GxEksc8KiL0qoeu7sbBjfzaRVYMxUD0CFLkGJs=' 'self'; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest?v870">
+<link rel="manifest" href="manifest.webmanifest?v871">
 <meta name="viewport" id="m-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18211C" media="(max-device-width: 520px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#2B2B29" media="(max-device-width: 520px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E2DC" media="(min-device-width: 521px) and (prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(min-device-width: 521px) and (prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v870">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v870">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v870">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v870">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v870">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v871">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v871">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v871">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="arranque-claro-1206x2622.png?v871">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="arranque-oscuro-1206x2622.png?v871">
 <title>Cartera</title>
 <script>document.documentElement.lang="es"; if(window.top!==window.self) document.documentElement.style.display="none";   /* dentro de un marco de otra web, no se enseña */
   /* el tema queda SIEMPRE escrito en data-theme («dark» o «light»): el que eligió la persona o, si no eligió, el del sistema (y lo sigue si cambia).
@@ -5112,7 +5112,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		});
 		return out;
 	}
-	const VER = "v870"; // la versión publicada, en el pie
+	const VER = "v871"; // la versión publicada, en el pie
 	// supuestos de Trayectoria: empiezan en los de tu hoja; moverlos solo cambia lo que ves aquí, nunca tu hoja
 	let traySup = null,
 		traySup0 = null,
@@ -14778,7 +14778,36 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 					an = null;
 				})
 				.catch(() => {});
+			/* red de seguridad: si Safari no avisa de que el vuelo ha terminado (pasa al volver de otra app), la burbuja se asienta igual */
+			yo.tf = setTimeout(() => {
+				if (an === yo) asentada();
+			}, d + 500);
 			an = yo;
+		};
+		// la burbuja quieta en su pestaña, sin dedo, sin vuelo y como cápsula oscura (la usan los rescates de abajo)
+		const asentada = () => {
+			if (raf) {
+				cancelAnimationFrame(raf);
+				raf = 0;
+			}
+			if (an) {
+				an.A.forEach(a => a.cancel());
+				clearTimeout(an.tv);
+				clearTimeout(an.tf);
+				an = null;
+			}
+			clearTimeout(suT);
+			pid = null;
+			arr = arrastra = vuela = sube = false;
+			bar.classList.remove("drag", "act");
+			lens.classList.remove("held", "vuela");
+			T.forEach(b => b.classList.remove("cerca"));
+			sel = deVista();
+			x = xt = pos(sel);
+			v = vs = 0;
+			s = st = 1;
+			marca(sel);
+			pinta();
 		};
 		const toca = () => {
 			clearTimeout(suT);
@@ -14929,6 +14958,26 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 		};
 		bar.addEventListener("pointerup", suelta);
 		bar.addEventListener("pointercancel", suelta);
+		/* LA BURBUJA PILLADA: si el iPhone se queda con el dedo sin avisar de que lo has levantado (cambias de app, bloqueas la pantalla,
+       un gesto del sistema en el borde de abajo…), la burbuja se quedaba grande y a medio camino para siempre. Ahora se asienta en su
+       pestaña: si se pierde el dedo, al salir o volver a la app y si tocas la pantalla fuera del menú con el dedo aún «puesto» en él */
+		bar.addEventListener("lostpointercapture", e => {
+			if (e.pointerId === pid) suelta(Object.assign(new Event("pointercancel"), { pointerId: pid, clientX: x0 }));
+		});
+		const rescata = () => {
+			if (pid !== null || arrastra || an || raf || bar.classList.contains("act")) asentada();
+		};
+		document.addEventListener("visibilitychange", rescata);
+		addEventListener("pagehide", rescata);
+		addEventListener("pageshow", rescata);
+		addEventListener("blur", rescata);
+		document.addEventListener(
+			"pointerdown",
+			e => {
+				if (pid !== null && e.pointerId !== pid && !bar.contains(e.target)) asentada();
+			},
+			true
+		);
 		bar.addEventListener("keydown", e => {
 			const b = e.target.closest("button");
 			if (b && (e.key === "Enter" || e.key === " ")) {
@@ -19703,7 +19752,7 @@ html.m-sub #ma-tabs button.on svg{stroke-width:inherit}
 	// modo sin conexión: sin cobertura, la app abre con la última copia guardada (sw.js; con cobertura, siempre la versión nueva)
 	if ("serviceWorker" in navigator && location.protocol === "https:")
 		addEventListener("load", () => {
-			navigator.serviceWorker.register("sw.js?v870").catch(e => console.warn("Cartera · modo sin conexión:", e));
+			navigator.serviceWorker.register("sw.js?v871").catch(e => console.warn("Cartera · modo sin conexión:", e));
 		});
 })();
 </script>
